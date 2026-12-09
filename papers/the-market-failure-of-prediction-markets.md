@@ -7,9 +7,9 @@
 
 Prediction markets are frequently justified on the grounds that they aggregate dispersed information and produce accurate forecasts of uncertain events. However, the commercial incentives governing these markets need not align with the social objective of information production. This paper develops a conceptual framework in which speculative demand influences prediction markets along three margins: the selection of events for which markets are created, the allocation of resources toward different forms of information acquisition, and the determination of equilibrium prices.
 
-First, commercial prediction markets may disproportionately emerge around events that generate speculative interest rather than those for which accurate forecasts have the greatest social value. Second, participants may rationally devote resources to predicting the behavior of other traders rather than the outcomes of underlying events. Third, speculative resale opportunities and nonpecuniary benefits from participation may cause equilibrium prices to diverge from fundamental probabilities.
+First, commercial prediction markets may disproportionately emerge around events that generate speculative interest rather than those for which accurate forecasts have the greatest social value. Because a dollar of demand for cheap, low-probability contracts generates more fee revenue than a dollar of demand for expensive ones, operators may also have an incentive to design contract menus (multi-leg combinations, wide strike ladders, low minimum prices) that expand trading at extreme prices, where calibration is weakest. Second, participants may rationally devote resources to predicting the behavior of other traders rather than the outcomes of underlying events. Third, speculative resale opportunities and nonpecuniary benefits from participation may cause equilibrium prices to diverge from fundamental probabilities.
 
-Algorithmic trading may amplify these mechanisms by reducing the cost of acquiring and exploiting information about market participants. Together, these mechanisms suggest that improvements in the commercial viability and financial sophistication of prediction markets need not translate into improvements in their informational value. The framework motivates an examination of alternative market designs that better align private trading incentives with the social returns to forecasting.
+Algorithmic trading may amplify these mechanisms by reducing the cost of acquiring and exploiting information about market participants. Together, these mechanisms suggest that improvements in the commercial viability and financial sophistication of prediction markets need not translate into improvements in their informational value. We review recent transaction-level evidence from Kalshi, present preliminary evidence that late-game NBA underdog contracts are overpriced, and propose tests of the market-design incentive using public exchange filings and trade data. The framework motivates an examination of alternative market designs that better align private trading incentives with the social returns to forecasting.
 
 ## 1. Introduction
 
@@ -41,15 +41,27 @@ The informational performance of prediction markets must therefore be evaluated 
 
 This paper draws on several established strands of economic research.
 
-The first concerns the interpretation of prediction market prices. Manski (2006) demonstrates that equilibrium prices need not identify the average beliefs of market participants, even under relatively restrictive assumptions. Subsequent research has investigated the conditions under which prediction market prices approximate underlying event probabilities and the circumstances under which systematic deviations arise.
+The first concerns the interpretation of prediction market prices. Manski (2006) shows that when traders are risk-neutral and have equal budgets, the equilibrium price is a quantile of the distribution of traders' beliefs rather than its mean, so the price can lie far from the average belief. Wolfers and Zitzewitz (2006) show that under other assumptions, notably log utility, the price does equal the mean belief, and that in practice the gap is usually small except near the extremes of the price range. Page and Clemen (2013) find that Intrade prices were reasonably calibrated for near-term events but showed a favorite-longshot pattern for events far in the future.
 
 The second concerns speculative asset pricing. Harrison and Kreps (1978) and Scheinkman and Xiong (2003) demonstrate how heterogeneous expectations and opportunities for resale can generate asset prices that exceed fundamental valuations. De Long et al. (1990) further demonstrate that rational speculators may amplify the behavior of noise traders rather than correct the distortions they introduce.
 
-The third concerns the favorite-longshot bias. A substantial literature documents the systematic overpricing of securities associated with low-probability outcomes. Explanations include heterogeneous beliefs, probability weighting, preferences for positively skewed payoffs, and institutional constraints.
+The third concerns the favorite-longshot bias. A substantial literature, beginning with racetrack betting, documents the systematic overpricing of securities associated with low-probability outcomes. Explanations include heterogeneous beliefs (Gandhi and Serrano-Padial, 2015), probability misperception or weighting (Snowberg and Wolfers, 2010), preferences for positively skewed payoffs, and institutional constraints; Ottaviani and Sørensen (2008) survey the main explanations. Recent transaction-level studies confirm the pattern on Kalshi (Bürgi, Deng and Whelan, 2026; Becker, 2026) and are reviewed in Section 2.1.
 
 The fourth concerns the economics of information production. Arrow (1962) establishes that the private returns to information production need not coincide with its social returns. Grossman and Stiglitz (1980) demonstrate that informational efficiency must be understood in conjunction with the incentives facing individuals who incur costs to acquire information.
 
-The proposed contribution of this paper is to integrate these mechanisms into a framework in which both the existence of prediction markets and the nature of information acquired by participants are endogenous.
+A fifth, closely related strand concerns how gambling operators design products around bettors' biases. Levitt (2004) shows that sportsbooks do not simply balance their books but set prices to exploit predictable bettor preferences. Parlays, which compound several bets into one low-probability, high-payout ticket, are the clearest example of a product whose appeal rests on the overweighting of small probabilities. To our knowledge this supply-side perspective has not been applied to the menu of contracts listed by prediction market exchanges, which is the focus of Section 3.4.
+
+### 2.1 Recent evidence from commercial prediction markets
+
+Several recent studies document where commercial prediction market prices depart from realized frequencies.
+
+- Bürgi, Deng and Whelan (2026) study 46,282 Kalshi contracts from 2021 to April 2025. Contracts costing 10 cents or less lose over 60% of the money invested, while contracts priced above roughly 70 cents earn small positive returns. Traders who take liquidity lose 31.5% on average, compared with 9.6% for those who provide it.
+- Becker (2026) studies 72.1 million Kalshi trades through November 2025. Contracts priced at 5 cents win 4.18% of the time, all price levels below 20 cents underperform, and the gap between liquidity takers and providers is smallest in finance markets and largest in entertainment, media, and world events.
+- Moshrefi (2026) studies roughly 23 million Kalshi NBA, MLB, and NHL moneyline trades from March to May 2026. Prices are close to calibrated from roughly 30 minutes to four hours before a market closes but break down in the final ten minutes. Cross-game parlays are overpriced relative to the product of their leg prices, with the markup rising by about 3% per additional leg.
+- An analysis of Kalshi fills published by DefiLlama (2026) finds that the share of trades at prices below 10 cents doubled from 9.2% in October 2025 to 18.6% in September 2026, a period in which Kalshi introduced multi-leg combination contracts, 15-minute cryptocurrency contracts, finer price increments, and a lower minimum price. About 55% of combination-contract trades occur below 10 cents.
+- Our own preliminary analysis of 404 Kalshi NBA game markets settled between October 4 and December 7, 2026 (Section 8.4) finds that minute-by-minute prices are close to calibrated in the first 70 minutes after tip-off, while in the final stretch of games underdog contracts priced near 7 cents win only 3.2% of the time.
+
+Together these results suggest that commercial prediction market prices are informative in the middle of the price range but distorted at the extremes and near expiry, and that the share of trading occurring at the extremes has grown. of this paper is to integrate these mechanisms into a framework in which both the existence of prediction markets and the nature of information acquired by participants are endogenous.
 
 Rather than treating prediction markets as exogenously provided institutions whose performance can be evaluated through observed price calibration, the paper examines the incentives governing the production of forecasts themselves.
 
@@ -113,7 +125,22 @@ The existence of a listed contract does not imply the existence of an informativ
 
 Commercial prediction markets may therefore exhibit endogenous selection along both an extensive margin, determining which markets exist, and an intensive margin, determining which markets receive sufficient resources to produce informative prices.
 
-### 3.4 Implications for empirical evaluations
+### 3.4 Volume incentives and the menu of contracts
+
+The selection problem has a sharper form when the demand that generates volume is itself a source of mispricing.
+
+An exchange-style operator does not take the other side of trades, so it does not profit directly from mispricing. It profits from activity. Kalshi's general trading fee, for example, is 0.07 × C × P × (1 − P), rounded up to the next cent, where C is the number of contracts and P is the price in dollars. Measured per contract, this fee is largest at 50 cents. Measured per dollar a buyer spends, it equals 0.07 × (1 − P), so it is about 6.7% of the stake for a 5-cent contract and about 2.1% for a 70-cent contract. A dollar of demand for cheap contracts therefore generates more fee revenue than a dollar of demand for expensive ones.
+
+If demand for low-probability, high-payout contracts is a large and growing source of volume, an operator choosing which events to list, how many strike levels to offer, whether to allow multi-leg combinations, and how low the minimum tick should be has an incentive to choose a menu that caters to that demand. Each of these choices mechanically increases the number of contracts trading at extreme prices. A combination contract with several legs is priced near zero by construction; a ladder of strike levels extending far from the current value of an index creates many contracts priced at one or two cents.
+
+The hypothesis has two versions, which have different welfare implications and can be distinguished empirically:
+
+1. **Catering.** The operator adds longshot-heavy products, which attract new volume at extreme prices, but calibration within pre-existing markets is unchanged.
+2. **Spillover.** The new products change who participates on the platform, so that calibration in pre-existing markets also deteriorates.
+
+Under either version, studies that pool all listed contracts will find that the average calibration of the platform worsens over time as its product mix shifts, even if no individual market becomes less efficient. Operators also face countervailing incentives, including the value of being cited as an accurate forecaster and regulatory scrutiny of products that resemble gambling, so the net effect is an empirical question. Section 8.1 proposes tests.
+
+### 3.5 Implications for empirical evaluations
 
 The endogenous selection of prediction markets complicates empirical evaluations of their forecasting performance.
 
@@ -175,6 +202,8 @@ Importantly, the presence of such demand does not establish that equilibrium pri
 
 Whether distortions persist depends on the costs and risks of taking opposing positions, collateral requirements, liquidity, and the incentives to acquire fundamental information.
 
+Collateral is especially important at the extremes. A trader who believes a 5-cent contract is worth only 3 cents corrects the price by buying the opposite side at 95 cents, committing 95 cents of capital to earn an expected 2 cents. The capital required to correct a given mispricing rises sharply as prices approach zero or one, which is one reason distortions concentrate there.
+
 ## 6. Algorithmic Trading and Information Production
 
 The introduction of algorithmic trading changes the costs of acquiring and acting upon both fundamental and strategic information.
@@ -185,7 +214,7 @@ However, algorithms can be designed to predict order flow, identify behavioral r
 
 If technological improvements disproportionately reduce the cost of acquiring strategic information, they may increase its relative profitability.
 
-For example, an algorithm that identifies systematic recreational demand for low-probability sporting outcomes may profit by anticipating that demand rather than correcting the resulting mispricing.
+For example, an algorithm that detects a predictable surge of recreational demand for underdog contracts late in sporting events could buy those contracts shortly before the surge and resell them into it. Such a strategy profits from forecasting order flow and adds to the overpricing while it lasts. By contrast, an algorithm that simply sells overpriced longshot contracts and holds to settlement profits by pushing prices toward realized frequencies. The two strategies can look similar in aggregate data, which is why distinguishing them requires account-level holding periods (Section 8.2).
 
 The possibility of such strategies suggests that improvements in trading technology need not monotonically improve informational efficiency.
 
@@ -201,7 +230,8 @@ Potential interventions include:
 
 - Subsidizing markets with high social informational value but limited commercial appeal.
 - Altering resale opportunities or trading frequency.
-- Reducing collateral constraints that prevent informed traders from correcting mispricing.
+- Reducing collateral constraints that prevent informed traders from correcting mispricing, for example through portfolio margining or interest paid on posted collateral.
+- Publishing a recalibrated probability alongside the traded price, using the platform's own history of prices and outcomes (in the spirit of Snowberg and Wolfers, 2010), and reporting the best bid and ask rather than the last trade.
 - Rewarding forecasting accuracy independently of trading profitability.
 - Separating forecasting mechanisms from speculative trading mechanisms.
 
@@ -221,6 +251,12 @@ Construct a universe of potentially forecastable events independently of existin
 
 Examine whether market formation, liquidity, and trading volume are associated with measures of speculative appeal after accounting for forecastability, resolution costs, public relevance, and the availability of information.
 
+The volume-incentive hypothesis of Section 3.4 can be tested with public data. Kalshi, as a CFTC-registered exchange, self-certifies each new contract type with the CFTC, and these filings are public and dated. Combined with Kalshi's public market and trade data, they allow three tests.
+
+1. **Product-launch event study.** Date each product change that expands the menu of extreme-price contracts, such as the introduction of combination contracts, new short-horizon contract series, finer price increments, and reductions in the minimum price. For each change, compare the weeks before and after in (a) the share of volume at prices below 10 cents, (b) the calibration gap at those prices, and (c) estimated fee revenue per dollar traded. Categories and contract series not affected by the change serve as a comparison group.
+2. **Catering versus spillover.** Restrict attention to contract series that existed before a given launch and test whether their calibration changes afterward. Unchanged calibration with new volume elsewhere supports catering; deteriorating calibration in pre-existing series supports spillover.
+3. **Strike-ladder design.** For recurring contracts with a ladder of strike levels, such as index, cryptocurrency, and weather contracts, measure over time how far the listed strikes extend from the prevailing value, and the share of strikes whose opening price is below 5 cents. Test whether ladders widen beyond what is needed to cover plausible outcomes, and whether the widest strikes show the largest calibration gaps and fee revenue per dollar.
+
 ### 8.2 Information acquisition and trading behavior
 
 Use transaction-level data to distinguish trading strategies associated with forecasting settlement outcomes from strategies associated with forecasting subsequent price movements.
@@ -237,6 +273,14 @@ Potential treatments include resale restrictions, differences in collateral requ
 
 Such experiments could help identify the causal effects of market design on information acquisition, trading activity, and forecast accuracy.
 
+### 8.4 Preliminary evidence: Kalshi NBA game markets
+
+As a first look at in-game pricing, we collected minute-by-minute best bid and ask prices from Kalshi's public API for 404 NBA game markets settled between October 4 and December 7, 2026, one contract per game, and compared each minute's bid-ask midpoint with the game's outcome. Tip-off was estimated as the first minute the price moved 4 cents from its pregame level. Minutes with a bid-ask spread above 10 cents and prices at 1 or 99 cents were excluded.
+
+In the first 70 minutes after tip-off, prices were close to realized win rates: contracts priced around 15 cents won 14.9% of the time and contracts around 25 cents won 25.7%. From 105 minutes after tip-off onward, underdog contracts were overpriced: contracts around 7 cents won 3.2% of the time, around 15 cents 10.8%, and around 25 cents 20.2%. These results are preliminary. The sample is one partial season, confidence intervals for the cheapest contracts are wide, midpoints rather than transaction prices are used, and fees are ignored. The script and chart are in this repository (`kalshi_nba_calibration.py`, `nba_longshot_calibration.png`).
+
+A natural extension compares pregame closing prices with in-game prices for the same games, and pregame calibration across periods in which the set of available products differed. Kalshi has offered in-game trading on sports since it introduced sports contracts in January 2025, so the introduction of in-game trading itself falls outside the period of most available data; later product changes listed in Section 8.1 provide more usable variation.
+
 ## 9. Conclusion
 
 Prediction markets are often presented as institutions capable of transforming private financial incentives into publicly valuable information.
@@ -251,18 +295,36 @@ The central question is therefore not simply whether prediction markets work, bu
 
 ## Preliminary References
 
-Arrow, K. J. (1962). Economic Welfare and the Allocation of Resources for Invention.
+Arrow, K. J. (1962). Economic Welfare and the Allocation of Resources for Invention. In R. R. Nelson (Ed.), *The Rate and Direction of Inventive Activity* (pp. 609–626). Princeton University Press.
 
-De Long, J. B., Shleifer, A., Summers, L. H., & Waldmann, R. J. (1990). Positive Feedback Investment Strategies and Destabilizing Rational Speculation. *Journal of Finance*.
+Becker, J. (2026). The Microstructure of Wealth Transfer in Prediction Markets. Working paper. https://www.jbecker.dev/research/prediction-market-microstructure
 
-Grossman, S. J., & Stiglitz, J. E. (1980). On the Impossibility of Informationally Efficient Markets. *American Economic Review*.
+Bürgi, C., Deng, W., & Whelan, K. (2026). Makers and Takers: The Economics of the Kalshi Prediction Market. CEPR Discussion Paper 20631. https://www2.gwu.edu/~forcpgm/2026-001.pdf
 
-Harrison, J. M., & Kreps, D. M. (1978). Speculative Investor Behavior in a Stock Market with Heterogeneous Expectations. *Quarterly Journal of Economics*.
+De Long, J. B., Shleifer, A., Summers, L. H., & Waldmann, R. J. (1990). Positive Feedback Investment Strategies and Destabilizing Rational Speculation. *Journal of Finance*, 45(2), 379–395.
 
-Manski, C. F. (2006). Interpreting the Predictions of Prediction Markets. *Economics Letters*.
+DefiLlama Research (2026). Prediction or Roulette? Kalshi's Trades Are Moving to the Edges of the Price Curve. https://defillama.com/research/spotlight/kalshi-trades-moving-edges-price-curve
 
-Ottaviani, M., & Sørensen, P. N. (2015). Does Belief Heterogeneity Explain Asset Prices: The Case of the Longshot Bias. *Review of Economic Studies*.
+Gandhi, A., & Serrano-Padial, R. (2015). Does Belief Heterogeneity Explain Asset Prices: The Case of the Longshot Bias. *Review of Economic Studies*, 82(1), 156–186.
 
-Page, L., & Clemen, R. T. (2013). Do Prediction Markets Produce Well-Calibrated Probability Forecasts? *Economic Journal*.
+Grossman, S. J., & Stiglitz, J. E. (1980). On the Impossibility of Informationally Efficient Markets. *American Economic Review*, 70(3), 393–408.
 
-Scheinkman, J. A., & Xiong, W. (2003). Overconfidence and Speculative Bubbles. *Journal of Political Economy*.
+Harrison, J. M., & Kreps, D. M. (1978). Speculative Investor Behavior in a Stock Market with Heterogeneous Expectations. *Quarterly Journal of Economics*, 92(2), 323–336.
+
+Kalshi (2026). Fee Schedule. https://kalshi.com/docs/kalshi-fee-schedule.pdf
+
+Levitt, S. D. (2004). Why Are Gambling Markets Organised So Differently from Financial Markets? *Economic Journal*, 114(495), F223–F246.
+
+Manski, C. F. (2006). Interpreting the Predictions of Prediction Markets. *Economics Letters*, 91(3), 425–429.
+
+Moshrefi, N. (2026). Prices, Probabilities, and Parlays: Systematic Bias in Sports Prediction Markets. arXiv:2607.14430.
+
+Ottaviani, M., & Sørensen, P. N. (2008). The Favorite-Longshot Bias: An Overview of the Main Explanations. In D. B. Hausch & W. T. Ziemba (Eds.), *Handbook of Sports and Lottery Markets*. Elsevier.
+
+Page, L., & Clemen, R. T. (2013). Do Prediction Markets Produce Well-Calibrated Probability Forecasts? *Economic Journal*, 123(568), 491–513.
+
+Scheinkman, J. A., & Xiong, W. (2003). Overconfidence and Speculative Bubbles. *Journal of Political Economy*, 111(6), 1183–1219.
+
+Snowberg, E., & Wolfers, J. (2010). Explaining the Favorite–Long Shot Bias: Is It Risk-Love or Misperceptions? *Journal of Political Economy*, 118(4), 723–746.
+
+Wolfers, J., & Zitzewitz, E. (2006). Interpreting Prediction Market Prices as Probabilities. NBER Working Paper 12200.

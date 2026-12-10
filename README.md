@@ -11,6 +11,7 @@ The short version: in the first part of NBA games, Kalshi prices line up closely
 | `prediction-market-odds.md` | The essay, ready to post |
 | `nba_longshot_calibration.png` | The chart the essay uses |
 | `kalshi_nba_calibration.py` | Script that rebuilds the chart from Kalshi's public API |
+| `kalshi_nba_ladder_tests.py` | Tests whether far-out pregame spread and total lines are overpriced (research branch) |
 
 ## Run the analysis
 

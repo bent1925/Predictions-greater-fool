@@ -523,5 +523,50 @@
     4.17
    ]
   }
+ },
+ "parlay_leg_overlap": {
+  "note": "Test C rerun on a fresh pull of 2,457 parlay adopters. Single-game buys within 3 days of a parlay are 'market' (same market as a leg) or 'game' (other market in a leg's game); rest 'other'. Effects in percentage points, 95% wallet-bootstrap CIs (1000 draws).",
+  "effect_all": {
+   "n": 1521,
+   "est": 2.02,
+   "ci": [
+    1.35,
+    2.7
+   ]
+  },
+  "effect_excl_own_leg_markets": {
+   "n": 1515,
+   "est": 2.18,
+   "ci": [
+    1.55,
+    2.87
+   ]
+  },
+  "effect_excl_own_parlay_games": {
+   "n": 1500,
+   "est": 1.66,
+   "ci": [
+    1.01,
+    2.3
+   ]
+  },
+  "post_longshot_dollar_split": {
+   "market": 0.04,
+   "game": 0.09,
+   "other": 0.871,
+   "total_usd": 3824156
+  },
+  "post_all_dollar_split": {
+   "market": 0.044,
+   "game": 0.027,
+   "other": 0.929
+  },
+  "combos_with_leg_buy_within_2min": {
+   "combos": 95829,
+   "with_leg_buy": 4025,
+   "share": 0.042,
+   "leg_buy_usd": 1071108,
+   "combo_usd": 13200753
+  }
  }
 }

@@ -8,7 +8,7 @@ Think of combos as a new slot machine placed in a casino that already has card t
 
 - **Volume: no sign of combos replacing single-game betting.** On Kalshi, straight NFL contracts grew 57% year over year on comparable Sundays while combos were added on top. Polymarket NFL core lines also grew. Combos look like new money, not money moved from other markets.
 - **People: yes, there is a shared crowd.** On Polymarket, wallets that buy combos put about 1.3 times as much of their single-game money into longshots (under 20¢) as wallets that never buy combos. They make up 32% of single-game dollars but 41% of single-game longshot dollars. Longshots are still only about 2% of single-game money, though.
-- **Combos seem to change people rather than attract risky ones.** In a sample of about 11,000 Polymarket wallets across seven leagues, people who joined after combos launched are no more longshot-heavy than earlier users, and staying longer barely changes anyone. But after someone buys their first parlay, their single-game longshot share rises by about 45% (+2.0 points on a \~4.5% base, range +1.4 to +2.7) and stays up. There's only a small rise beforehand. Two checks back this up: a first bet in some other new kind of market doesn't raise longshot share (it dips slightly), and the heaviest parlay users shift the most (+3.6 points vs +1.1 for light users).
+- **Combos seem to change people rather than attract risky ones.** In a sample of about 11,000 Polymarket wallets across seven leagues, people who joined after combos launched are no more longshot-heavy than earlier users, and staying longer barely changes anyone. But after someone buys their first parlay, their single-game longshot share rises by about 45% (+2.0 points on a \~4.5% base, range +1.4 to +2.7) and stays up. There's only a small rise beforehand. Three checks back this up. A first bet in some other new kind of market doesn't raise longshot share (it dips slightly). The heaviest parlay users shift the most (+3.6 points vs +1.1 for light users). And 87% of the extra longshot money goes to games that aren't in their parlays.
 - **Prices: no direct push.** Big combos don't move their legs' prices on either Kalshi or Polymarket. Late-game NBA longshots on Polymarket got about 4¢ more overpriced after combos launched, but NHL did not change, so that can't be pinned on combos.
 
 ## The question
@@ -175,6 +175,24 @@ If parlays cause the shift, people who use them more should shift more, the way 
 
 This fits parlays causing the shift, but doesn't prove it. Heavy parlay users may differ in other ways, and how many parlays someone buys is partly a result of the same taste for long odds.
 
+### Is it just their own parlay legs?
+
+There's a mechanical way the shift could appear without anyone's taste changing. Someone who builds a parlay might also bet some of its legs one at a time, and parlay legs are often underdogs. Then the "extra longshots" would just be the parlay showing up twice, like someone who buys a lottery ticket and also buys the same numbers on a scratch card. The more interesting kind of contamination is longshots in games that have nothing to do with their parlays.
+
+For all 2,457 parlay starters, I pulled every single-game bet from three months before to four months after their first parlay, and every parlay with its legs. Each single-game bet was labelled as one of three kinds: the same market as one of their parlay legs, a different market in a game from one of their parlays, or an unrelated game. A bet only counted as linked to a parlay if it came within 3 days of that parlay.
+
+|  | Change in longshot share (points) |
+| --- | --- |
+| All single-game bets (same as Test C) | +2.0 \[+1.4, +2.7\] |
+| Leaving out bets on the exact markets in their parlays | +2.2 \[+1.6, +2.9\] |
+| Leaving out every bet on a game that was in one of their parlays | **+1.7 \[+1.0, +2.3\]** |
+
+**Mostly not mechanical.** After the first parlay, 87% of these wallets' single-game longshot dollars went to games that weren't in any of their parlays. Leaving out every bet on their own parlay games still leaves +1.7 points, about 80% of the full effect. So most of the shift is people taking longshots in unrelated games, which is the change-in-taste version of the story.
+
+I also checked that parlays aren't being recorded as single-game trades, which would double-count them. Only 4% of parlays have any single-game buy in one of their leg markets within 2 minutes of the parlay. That's what you'd expect if a few people sometimes bet a leg by hand, not if every parlay were logged twice.
+
+The first line matches Test C exactly (same 1,521 wallets, same +2.0), so the fresh pull lines up with the earlier one. Script: `browser/polymarket_parlay_leg_overlap.js`.
+
 ### Test D: do big combos push their legs' prices?
 
 This is the hedging check. If whoever sells a big combo covers it by buying the legs, the legs' prices should rise right after the combo is bought.
@@ -204,4 +222,4 @@ The data point to the second route, with a twist. Combos don't seem to draw in a
 - **Single-game longshots are small money.** Even a real crowd effect touches about 2% of single-game dollars.
 - **Wallets aren't people.** One person can use several wallets, which could blur the gap between the two groups either way.
 
-The open question is whether the shift in Test C is caused by combos or just happens at the same time. A big win, the most obvious alternative, doesn't explain it, a first bet in some other new kind of market shows no such jump, and heavier parlay users shift more. Those make a causal story more likely, but a cleaner test would use people who were nudged into a first parlay by something outside their control, such as a promotion or a product change that showed combos to some users and not others.
+The open question is whether the shift in Test C is caused by combos or just happens at the same time. A big win, the most obvious alternative, doesn't explain it, a first bet in some other new kind of market shows no such jump, heavier parlay users shift more, and most of the extra longshots are in games unrelated to their parlays. Those make a causal story more likely, but a cleaner test would use people who were nudged into a first parlay by something outside their control, such as a promotion or a product change that showed combos to some users and not others.

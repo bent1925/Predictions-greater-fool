@@ -1,0 +1,249 @@
+{
+ "test1_kalshi_vs_polymarket_same_games": {
+  "description": "Cheap side (two-exchange average 3-25c) of NBA/NHL playoff moneylines. Gap = Kalshi last trade - Polymarket last trade (cents), within 10 min before T. late T = game end - 15 min (end from Polymarket), pre T = start - 60 min. Diff = 2026 playoffs (Apr 15-Jun 9) - 2025 playoffs. 328 matched games. 95% range from 2000 game bootstraps.",
+  "rows": [
+   {
+    "when": "late",
+    "lgs": "NBA+NHL",
+    "n25": 73,
+    "n26": 97,
+    "gap25": 0.86,
+    "gap26": 0.46,
+    "diff": -0.4,
+    "ci": [
+     -1.47,
+     0.54
+    ],
+    "won_minus_price25": -7.4,
+    "won_minus_price26": -5.6,
+    "primary": true
+   },
+   {
+    "when": "late",
+    "lgs": "NBA",
+    "n25": 30,
+    "n26": 48,
+    "gap25": -0.13,
+    "gap26": 0.1,
+    "diff": 0.23,
+    "ci": [
+     -1.14,
+     1.62
+    ],
+    "won_minus_price25": -3.1,
+    "won_minus_price26": -0.6
+   },
+   {
+    "when": "late",
+    "lgs": "NHL",
+    "n25": 43,
+    "n26": 49,
+    "gap25": 1.55,
+    "gap26": 0.82,
+    "diff": -0.73,
+    "ci": [
+     -2.3,
+     0.54
+    ],
+    "won_minus_price25": -10.5,
+    "won_minus_price26": -10.6
+   },
+   {
+    "when": "pre",
+    "lgs": "NBA (no NHL games had a 3-25c side pregame)",
+    "n25": 17,
+    "n26": 25,
+    "gap25": 0.88,
+    "gap26": 0.76,
+    "diff": -0.12,
+    "ci": [
+     -0.69,
+     0.39
+    ],
+    "won_minus_price25": 5.1,
+    "won_minus_price26": 0.9
+   }
+  ],
+  "verdict": "No. Pre-registered yes required the 95% range entirely above 0."
+ },
+ "test2_kalshi_spreads": {
+  "description": "Mean bid-ask spread (cents) of the two Kalshi moneyline markets, 2026 playoffs - 2025 playoffs.",
+  "rows": [
+   {
+    "when": "start-60min",
+    "lgs": "NBA+NHL",
+    "n25": 151,
+    "n26": 172,
+    "s25": 1.27,
+    "s26": 1.0,
+    "diff": -0.27,
+    "ci": [
+     -0.33,
+     -0.19
+    ]
+   },
+   {
+    "when": "midpoint",
+    "lgs": "NBA+NHL",
+    "n25": 156,
+    "n26": 172,
+    "s25": 2.75,
+    "s26": 1.18,
+    "diff": -1.57,
+    "ci": [
+     -2.22,
+     -1.06
+    ]
+   },
+   {
+    "when": "start-60min",
+    "lgs": "NBA",
+    "n25": 76,
+    "n26": 82,
+    "s25": 1.16,
+    "s26": 1.0,
+    "diff": -0.16,
+    "ci": [
+     -0.23,
+     -0.09
+    ]
+   },
+   {
+    "when": "midpoint",
+    "lgs": "NBA",
+    "n25": 76,
+    "n26": 82,
+    "s25": 1.49,
+    "s26": 1.04,
+    "diff": -0.44,
+    "ci": [
+     -0.61,
+     -0.33
+    ]
+   },
+   {
+    "when": "start-60min",
+    "lgs": "NHL",
+    "n25": 75,
+    "n26": 90,
+    "s25": 1.38,
+    "s26": 1.01,
+    "diff": -0.37,
+    "ci": [
+     -0.55,
+     -0.25
+    ]
+   },
+   {
+    "when": "midpoint",
+    "lgs": "NHL",
+    "n25": 80,
+    "n26": 90,
+    "s25": 3.95,
+    "s26": 1.31,
+    "diff": -2.64,
+    "ci": [
+     -3.77,
+     -1.7
+    ]
+   }
+  ],
+  "verdict": "No. Spreads narrowed (opposite of the contamination prediction); confounded by Kalshi's growth, as noted in the plan."
+ },
+ "test3_combo_leg_usage": {
+  "description": "Kalshi KXMVECROSSCATEGORY combos created in 60 random hours (seed 4242) Oct 20-Dec 10 2026; 998,284 combos with volume and at least one NBA/NFL/NHL moneyline leg (2 of 60 hours cut short by API errors). 829 games, 1,658 sides with a settled result and a quote. Start = Kalshi expected_expiration_time - 3h (matched Polymarket gameStartTime on 4 checked games). Outcome = won (100/0) - Kalshi bid/ask mid 5 min before start (cents). Within 5 equal price bands (0-20...80-100c), top third of usage minus bottom third, averaged over bands; 95% range from 2000 game bootstraps.",
+  "as_planned_invalid": {
+   "usage": "combo $ (contracts x last price) / market $ volume, all combos",
+   "est": 34.0,
+   "ci": [
+    29.64,
+    42.78
+   ],
+   "why_invalid": "Outcome leaks into the measure: 29% of legs come from combos created after tip-off (in-game combos pile onto the team that is winning), and a settled combo's last price moves toward its outcome, so winning sides get larger 'combo $'."
+  },
+  "fix_1": {
+   "usage": "count of combos created before start / market's own contracts",
+   "est": 4.75,
+   "ci": [
+    2.56,
+    7.9
+   ],
+   "why_still_leaky": "The market's own contract count includes in-game trading; a losing team's contracts get cheap and trade in large numbers, inflating the denominator for losers."
+  },
+  "fix_2_main": {
+   "usage": "count of pre-start combos with this side / both markets' total contracts (same denominator for both sides of a game)",
+   "est": 1.85,
+   "ci": [
+    -0.55,
+    4.8
+   ],
+   "per_band_diff": {
+    "0-20": -8.6,
+    "20-40": -4.1,
+    "40-60": 0.7,
+    "60-80": 8.9,
+    "80-100": 12.3
+   },
+   "by_league": {
+    "NBA": {
+     "est": 2.45,
+     "ci": [
+      -3.34,
+      6.51
+     ],
+     "n": 710
+    },
+    "NHL": {
+     "est": 5.99,
+     "ci": [
+      1.61,
+      12.95
+     ],
+     "n": 746
+    },
+    "NFL": {
+     "est": 7.65,
+     "ci": [
+      -6.97,
+      21.1
+     ],
+     "n": 202
+    }
+   }
+  },
+  "fix_3": {
+   "usage": "this side's share of the game's pre-start combo legs (games with >=20 legs)",
+   "est": 5.54,
+   "ci": [
+    -1.24,
+    10.35
+   ],
+   "n": 1630,
+   "by_league": {
+    "NBA": {
+     "est": 3.83,
+     "ci": [
+      -6.76,
+      13.22
+     ]
+    },
+    "NHL": {
+     "est": 4.31,
+     "ci": [
+      -10.54,
+      17.89
+     ]
+    },
+    "NFL": {
+     "est": 12.15,
+     "ci": [
+      -8.22,
+      38.88
+     ]
+    }
+   }
+  },
+  "overall_won_minus_mid": -0.03,
+  "verdict": "No. Pre-registered yes required the range entirely below 0 (heavily used sides overpriced). No version is below 0; leak-free versions straddle 0 with a slight lean the other way."
+ }
+}

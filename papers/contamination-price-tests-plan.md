@@ -16,6 +16,8 @@ The tests above found no sign that combos change people, and no sign that single
 - **Secondary.** The same for pregame. Each league separately. P2 minus P0. Won-minus-price for the cheap side on each exchange in each period.
 - **Known weaknesses.** Both exchanges changed in other ways between periods, including new users and Polymarket's fees. Kalshi's combo share in P1 was still modest.
 
+**Change to the plan, made before pulling any prices (Dec 11, 2026).** Kalshi's NBA and NHL game markets (KXNBAGAME, KXNHLGAME) only start in mid-April 2025, at the playoffs, so the planned P0 (Jan to Apr 2025 regular season) doesn't exist. The primary comparison becomes the **playoffs**: P0 = Apr 15 to Jun 9, 2025 (no combos anywhere) vs P1 = Apr 15 to Jun 9, 2026 (Kalshi combos, roughly 20% of its contracts; Polymarket none for these sports). Everything else (times, cheap side, prices, measure, "yes" threshold) is unchanged. The regular-season comparison of Jan 5 to Apr 12, 2026 against Oct 21 to Dec 10, 2026 stays as a secondary result. Test 2 uses the same playoff periods.
+
 ### Planned test 2: did single-game spreads widen on Kalshi?
 
 **Idea.** Kalshi combos are priced by the same market makers who quote single games. If their money and attention moved to combos, the gap between the best buy and sell price (the spread) on single games should widen.

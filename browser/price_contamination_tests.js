@@ -154,3 +154,40 @@ function t3Est(R, seed) { // R rows with .u; top minus bottom third of u within 
   bs.sort((a, b) => a - b); return { nSides: R.length, nGames: G.length, est: full.avg, ci: [bs[50], bs[1949]], perBand: full.per };
 }
 // e.g. t3Est(t3Rows().map(r => ({ ...r, u: r.uGameVol })), 99)
+
+// ---------- Late-game fade: hindsight end time vs live-knowable clock ----------
+// RS[event] = {t: first team market, res, start, q: [[ts, yes_bid, yes_ask], ...]} from
+// /series/{s}/markets/{t}/candlesticks (start .. start+4.5h, 1-min), for NBA/NHL games in T3.ev.
+// 'end' mode times the trade X min before the game's actual end (last minute with mid 2-98c),
+// which is only known afterwards. 'clock' mode uses start + median game length - X, which a
+// trader knows live. Fade = buy the favorite at its ask when the other side is 3-20c; pay
+// Kalshi taker fee 0.07P(1-P).
+window.RS = window.RS || {};
+async function rsPull() {
+  const list = Object.entries(T3.ev).filter(([e, v]) => typeof v == 'object' && Object.keys(v.m).length == 2 && /^KX(NBA|NHL)GAME/.test(e));
+  let i = 0;
+  const work = async () => { while (i < list.length) { const [e, v] = list[i++]; const t = Object.keys(v.m)[0], ser = e.split('-')[0];
+    const c = await getJSON(`${KB}/series/${ser}/markets/${t}/candlesticks?start_ts=${v.start}&end_ts=${v.start + 4.5 * 3600}&period_interval=1`);
+    RS[e] = c && c.candlesticks ? { t, res: v.m[t].res, start: v.start, q: c.candlesticks.map(k => [k.end_period_ts,
+      k.yes_bid && k.yes_bid.close_dollars != null ? +k.yes_bid.close_dollars : null, k.yes_ask && k.yes_ask.close_dollars != null ? +k.yes_ask.close_dollars : null]) } : 'fail'; } };
+  await Promise.all([work(), work(), work(), work()]);
+}
+function rsAnalyze() {
+  const med = a => { a = [...a].sort((x, y) => x - y); return a[Math.floor(a.length / 2)]; };
+  const G = Object.entries(RS).filter(([e, v]) => typeof v == 'object' && (v.res == 'yes' || v.res == 'no'));
+  for (const [e, v] of G) { let end = null; for (const x of v.q) if (x[1] != null && x[2] != null) { const m = (x[1] + x[2]) / 2; if (m > 0.02 && m < 0.98) end = x[0]; } v.end = end; v.lg = e.slice(2, 5); }
+  const dur = {}; for (const lg of ['NBA', 'NHL']) dur[lg] = med(G.filter(([e, v]) => v.lg == lg && v.end).map(([e, v]) => (v.end - v.start) / 60));
+  const q = (c, T) => { let r = null; for (const x of c) { if (x[0] > T) break; if (x[1] != null && x[2] != null) r = [x[1], x[2]]; } return r; };
+  const rnd = lcg(5), out = { dur, nGames: G.length };
+  for (const lg of ['NBA', 'NHL']) for (const mode of ['end', 'clock']) for (const off of [30, 15, 5]) {
+    const rows = [];
+    for (const [e, v] of G) { if (v.lg != lg || !v.end) continue;
+      const T = mode == 'end' ? v.end - off * 60 : v.start + Math.round((dur[lg] - off) * 60); const qq = q(v.q, T); if (!qq) continue;
+      const [bid, ask] = qq; if (ask - bid > 0.05) continue; const mid = (bid + ask) / 2, c1 = mid < 0.5, lp = c1 ? mid : 1 - mid; if (lp < 0.03 || lp > 0.2) continue;
+      const cost = (c1 ? 1 - bid : ask) * 100, fmid = (c1 ? 1 - mid : mid) * 100, won = (c1 ? v.res == 'no' : v.res == 'yes') ? 100 : 0;
+      rows.push({ net: won - cost - 7 * (cost / 100) * (1 - cost / 100), mid: won - fmid }); }
+    const b = []; for (let i = 0; i < 2000; i++) b.push(mean(rows.map(() => rows[Math.floor(rnd() * rows.length)].net))); b.sort((x, y) => x - y);
+    out[lg + ' ' + mode + '-' + off] = { n: rows.length, mid: mean(rows.map(r => r.mid)), net: mean(rows.map(r => r.net)), ci: [b[50], b[1949]] };
+  }
+  return out;
+}

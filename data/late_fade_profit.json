@@ -1,0 +1,460 @@
+{
+ "end_timed_saved_data": [
+  {
+   "exch": "Kalshi",
+   "league": "College bball",
+   "T": 30,
+   "name": "Kalshi College bball, 30 min before end",
+   "n": 480,
+   "mid_nofee": 1.221875,
+   "net": 0.03216416666666634,
+   "ci": [
+    -2.4320385625000007,
+    2.4111480729166668
+   ],
+   "fee": 0.5636691666666669,
+   "roi_pct": 0.035398725179987725
+  },
+  {
+   "exch": "Kalshi",
+   "league": "NHL",
+   "T": 30,
+   "name": "Kalshi NHL, 30 min before end",
+   "n": 166,
+   "mid_nofee": -0.822289156626506,
+   "net": -1.9722078313253009,
+   "ci": [
+    -6.635775090361447,
+    2.4861072590361486
+   ],
+   "fee": 0.5806415662650605,
+   "roi_pct": -2.1780753110238837
+  },
+  {
+   "exch": "Kalshi",
+   "league": "College bball",
+   "T": 15,
+   "name": "Kalshi College bball, 15 min before end",
+   "n": 358,
+   "mid_nofee": 4.662011173184357,
+   "net": 3.397538268156424,
+   "ci": [
+    1.0417476326815645,
+    5.468870237430169
+   ],
+   "fee": 0.5382159217877096,
+   "roi_pct": 3.720653084946927
+  },
+  {
+   "exch": "Kalshi",
+   "league": "NHL",
+   "T": 15,
+   "name": "Kalshi NHL, 15 min before end",
+   "n": 181,
+   "mid_nofee": 3.5110497237569063,
+   "net": 2.2841906077348066,
+   "ci": [
+    -1.8290833563535907,
+    5.87625505524862
+   ],
+   "fee": 0.6495110497237571,
+   "roi_pct": 2.556982497371513
+  },
+  {
+   "exch": "Kalshi",
+   "league": "College bball",
+   "T": 5,
+   "name": "Kalshi College bball, 5 min before end",
+   "n": 176,
+   "mid_nofee": 6.0,
+   "net": 4.643776704545456,
+   "ci": [
+    1.923939914772728,
+    6.794331633522727
+   ],
+   "fee": 0.4982687500000002,
+   "roi_pct": 5.046648348255635
+  },
+  {
+   "exch": "Kalshi",
+   "league": "NHL",
+   "T": 5,
+   "name": "Kalshi NHL, 5 min before end",
+   "n": 134,
+   "mid_nofee": 7.861940298507463,
+   "net": 6.555996268656717,
+   "ci": [
+    4.691615111940298,
+    7.731226268656716
+   ],
+   "fee": 0.49624253731343293,
+   "roi_pct": 7.110509915014164
+  },
+  {
+   "exch": "Polymarket",
+   "league": "cbb",
+   "T": 30,
+   "name": "Polymarket cbb, 30 min before end",
+   "n": 243,
+   "mid_nofee": 0.6687242798353912,
+   "net": -0.23767044238683094,
+   "ci": [
+    -3.9147607199074073,
+    3.2907775474537035
+   ],
+   "fee": 0.4063947222222222,
+   "roi_pct": -0.26181566480801444
+  },
+  {
+   "exch": "Polymarket",
+   "league": "nba",
+   "T": 30,
+   "name": "Polymarket nba, 30 min before end",
+   "n": 141,
+   "mid_nofee": 5.5638297872340425,
+   "net": 4.625532340425533,
+   "ci": [
+    0.5993678601507092,
+    7.866328896941489
+   ],
+   "fee": 0.4382974468085107,
+   "roi_pct": 5.141100898628411
+  },
+  {
+   "exch": "Polymarket",
+   "league": "nhl",
+   "T": 30,
+   "name": "Polymarket nhl, 30 min before end",
+   "n": 185,
+   "mid_nofee": -0.33324324324324345,
+   "net": -1.2479746959459457,
+   "ci": [
+    -5.830151716385135,
+    2.8050583157094593
+   ],
+   "fee": 0.4147314527027027,
+   "roi_pct": -1.3780186923836777
+  },
+  {
+   "exch": "Polymarket",
+   "league": "cbb",
+   "T": 15,
+   "name": "Polymarket cbb, 15 min before end",
+   "n": 235,
+   "mid_nofee": 4.721489361702128,
+   "net": 3.8100200797872343,
+   "ci": [
+    1.0159702825797876,
+    6.3369218339095745
+   ],
+   "fee": 0.41146928191489357,
+   "roi_pct": 4.201974937757974
+  },
+  {
+   "exch": "Polymarket",
+   "league": "nba",
+   "T": 15,
+   "name": "Polymarket nba, 15 min before end",
+   "n": 135,
+   "mid_nofee": 7.558888888888889,
+   "net": 6.679985453703703,
+   "ci": [
+    4.283443469675926,
+    8.473886137268517
+   ],
+   "fee": 0.3789034351851852,
+   "roi_pct": 7.303753011853033
+  },
+  {
+   "exch": "Polymarket",
+   "league": "nhl",
+   "T": 15,
+   "name": "Polymarket nhl, 15 min before end",
+   "n": 199,
+   "mid_nofee": 4.596984924623115,
+   "net": 3.673501947236181,
+   "ci": [
+    0.32190484013819076,
+    6.530655593907035
+   ],
+   "fee": 0.4234829773869348,
+   "roi_pct": 4.06471549428125
+  },
+  {
+   "exch": "Polymarket",
+   "league": "cbb",
+   "T": 5,
+   "name": "Polymarket cbb, 5 min before end",
+   "n": 160,
+   "mid_nofee": 8.38,
+   "net": 7.52826034375,
+   "ci": [
+    6.829099958203125,
+    8.232614308789062
+   ],
+   "fee": 0.35173965625000003,
+   "roi_pct": 8.172232244626572
+  },
+  {
+   "exch": "Polymarket",
+   "league": "nba",
+   "T": 5,
+   "name": "Polymarket nba, 5 min before end",
+   "n": 68,
+   "mid_nofee": 8.116911764705883,
+   "net": 7.274749797794119,
+   "ci": [
+    6.289069455422795,
+    8.293217623161762
+   ],
+   "fee": 0.3421619669117647,
+   "roi_pct": 7.8745471024585925
+  },
+  {
+   "exch": "Polymarket",
+   "league": "nhl",
+   "T": 5,
+   "name": "Polymarket nhl, 5 min before end",
+   "n": 123,
+   "mid_nofee": 6.885772357723577,
+   "net": 6.057447123983739,
+   "ci": [
+    4.0754101587906515,
+    7.348044962906505
+   ],
+   "fee": 0.3283252337398375,
+   "roi_pct": 6.527335692164823
+  }
+ ],
+ "end_vs_clock_kalshi": {
+  "playoffs_2025_2026_kalshi_328_games": {
+   "dur_min": {
+    "NBA": 155.9,
+    "NHL": 164.9
+   },
+   "NBA end-30": {
+    "n": 73,
+    "mid": -3.95,
+    "net": -5.18,
+    "ci": [
+     -12.95,
+     2.24
+    ]
+   },
+   "NBA end-15": {
+    "n": 71,
+    "mid": 0.74,
+    "net": -0.49,
+    "ci": [
+     -7.01,
+     5.09
+    ]
+   },
+   "NBA end-5": {
+    "n": 83,
+    "mid": 6,
+    "net": 4.83,
+    "ci": [
+     2.04,
+     6.73
+    ]
+   },
+   "NBA clock-30": {
+    "n": 51,
+    "mid": -6.5,
+    "net": -7.85,
+    "ci": [
+     -18.08,
+     1.41
+    ]
+   },
+   "NBA clock-15": {
+    "n": 46,
+    "mid": -4.03,
+    "net": -5.28,
+    "ci": [
+     -17.4,
+     3.46
+    ]
+   },
+   "NBA clock-5": {
+    "n": 40,
+    "mid": -14.64,
+    "net": -16.01,
+    "ci": [
+     -29.9,
+     -3.91
+    ]
+   },
+   "NHL end-30": {
+    "n": 62,
+    "mid": 6.5,
+    "net": 5.13,
+    "ci": [
+     0.08,
+     8.85
+    ]
+   },
+   "NHL end-15": {
+    "n": 73,
+    "mid": 8.55,
+    "net": 6.91,
+    "ci": [
+     3.64,
+     10.16
+    ]
+   },
+   "NHL end-5": {
+    "n": 57,
+    "mid": 8.65,
+    "net": 7.28,
+    "ci": [
+     6.34,
+     8.29
+    ]
+   },
+   "NHL clock-30": {
+    "n": 57,
+    "mid": 0.21,
+    "net": -1.27,
+    "ci": [
+     -9.6,
+     5.68
+    ]
+   },
+   "NHL clock-15": {
+    "n": 57,
+    "mid": -0.76,
+    "net": -2.49,
+    "ci": [
+     -12.32,
+     5.47
+    ]
+   },
+   "NHL clock-5": {
+    "n": 42,
+    "mid": -0.24,
+    "net": -1.84,
+    "ci": [
+     -11.79,
+     6.47
+    ]
+   }
+  },
+  "regular_season_oct20_dec10_2026_kalshi_728_games": {
+   "dur_min": {
+    "NBA": 154,
+    "NHL": 165
+   },
+   "NBA end-30": {
+    "n": 126,
+    "mid": 4.13,
+    "net": 2.99,
+    "ci": [
+     -1.37,
+     7.31
+    ]
+   },
+   "NBA end-15": {
+    "n": 92,
+    "mid": 5.61,
+    "net": 4.52,
+    "ci": [
+     -0.1,
+     8.49
+    ]
+   },
+   "NBA end-5": {
+    "n": 29,
+    "mid": -2.02,
+    "net": -3.11,
+    "ci": [
+     -13.52,
+     6.23
+    ]
+   },
+   "NBA clock-30": {
+    "n": 123,
+    "mid": 3.83,
+    "net": 2.7,
+    "ci": [
+     -2.16,
+     6.7
+    ]
+   },
+   "NBA clock-15": {
+    "n": 74,
+    "mid": 5.18,
+    "net": 4.12,
+    "ci": [
+     -0.81,
+     7.78
+    ]
+   },
+   "NBA clock-5": {
+    "n": 41,
+    "mid": 0.65,
+    "net": -0.49,
+    "ci": [
+     -9.87,
+     6.85
+    ]
+   },
+   "NHL end-30": {
+    "n": 149,
+    "mid": -1.07,
+    "net": -2.26,
+    "ci": [
+     -7.12,
+     2.48
+    ]
+   },
+   "NHL end-15": {
+    "n": 151,
+    "mid": 2.26,
+    "net": 1.03,
+    "ci": [
+     -3.35,
+     5.46
+    ]
+   },
+   "NHL end-5": {
+    "n": 91,
+    "mid": 6.29,
+    "net": 5.01,
+    "ci": [
+     2.78,
+     6.5
+    ]
+   },
+   "NHL clock-30": {
+    "n": 156,
+    "mid": 1.18,
+    "net": 0.02,
+    "ci": [
+     -4.11,
+     4.21
+    ]
+   },
+   "NHL clock-15": {
+    "n": 157,
+    "mid": -1.85,
+    "net": -3.05,
+    "ci": [
+     -7.49,
+     1.43
+    ]
+   },
+   "NHL clock-5": {
+    "n": 67,
+    "mid": 0.52,
+    "net": -0.75,
+    "ci": [
+     -7.67,
+     5.57
+    ]
+   }
+  },
+  "notes": "Fade = buy the favorite when the other side is 3-20c (bid/ask mid, spread <=5c). net = won - favorite ask - Kalshi taker fee 0.07P(1-P), cents per contract; mid = won - favorite mid, no fee. 'end-X' = X min before the game's actual end (known only afterwards: last minute with mid between 2c and 98c, or Polymarket end for playoffs). 'clock-X' = start + median game length - X min (knowable live). Start = Kalshi expected_expiration_time - 3h (regular season) or Polymarket gameStartTime (playoffs). 95% ranges from 2000 game resamples."
+ }
+}

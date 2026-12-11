@@ -9,7 +9,7 @@ Think of combos as a new slot machine placed in a casino that already has card t
 - **Volume: no sign of combos replacing single-game betting.** On Kalshi, straight NFL contracts grew 57% year over year on comparable Sundays while combos were added on top. Polymarket NFL core lines also grew. Combos look like new money, not money moved from other markets.
 - **People: yes, there is a shared crowd.** On Polymarket, wallets that buy combos put about 1.3 times as much of their single-game money into longshots (under 20¢) as wallets that never buy combos. They make up 32% of single-game dollars but 41% of single-game longshot dollars. Longshots are still only about 2% of single-game money, though.
 - **Parlay buyers get more longshot-heavy, but it's unclear that combos cause it.** In a sample of about 11,000 Polymarket wallets across seven leagues, people who joined after combos launched are no more longshot-heavy than earlier users, and staying longer barely changes anyone. But after someone buys their first parlay, their single-game longshot share rises by about 45% (+2.0 points on a \~4.5% base, range +1.4 to +2.7) and stays up. There's only a small rise beforehand. Three checks back this up. A first bet in some other new kind of market doesn't raise longshot share (it dips slightly). The heaviest parlay users shift the most (+3.6 points vs +1.1 for light users). And 87% of the extra longshot money goes to games that aren't in their parlays. But the cleanest test cuts the other way. When MLB got combos mid-season, MLB bettors as a group did not shift toward longshots in their baseball bets, compared with the same weeks a year earlier. So much of the jump may be people already heading toward long odds choosing to try parlays.
-- **Prices: no direct push.** Big combos don't move their legs' prices on either Kalshi or Polymarket. Late-game NBA longshots on Polymarket got about 4¢ more overpriced after combos launched, but NHL did not change, so that can't be pinned on combos.
+- **Prices: no direct push.** Big combos don't move their legs' prices on either Kalshi or Polymarket. Three more price tests, written down before running them, also came back no: Kalshi's cheap sides didn't get pricier than Polymarket's on the same games once Kalshi's combos grew, Kalshi's spreads narrowed, and heavily used combo legs aren't overpriced. Late-game NBA longshots on Polymarket got about 4¢ more overpriced after combos launched, but NHL did not change, so that can't be pinned on combos.
 
 ## The question
 
@@ -257,6 +257,8 @@ The tests above found no sign that combos change people, and no sign that single
 - **Secondary.** The same for pregame. Each league separately. P2 minus P0. Won-minus-price for the cheap side on each exchange in each period.
 - **Known weaknesses.** Both exchanges changed in other ways between periods, including new users and Polymarket's fees. Kalshi's combo share in P1 was still modest.
 
+**Change to the plan, made before pulling any prices.** Kalshi's NBA and NHL game markets only start in mid-April 2025, at the playoffs, so the planned P0 (Jan to Apr 2025 regular season) doesn't exist. The primary comparison becomes the **playoffs**: P0 = Apr 15 to Jun 9, 2025 (no combos anywhere) vs P1 = Apr 15 to Jun 9, 2026 (Kalshi combos, roughly 20% of its contracts; Polymarket none for these sports). Same time of year, same kind of games, a year apart. Everything else (times, cheap side, prices, measure, "yes" threshold) is unchanged. The regular-season comparison of Jan 5 to Apr 12, 2026 against Oct 21 to Dec 10, 2026 stays as a secondary result. Test 2 uses the same playoff periods.
+
 ### Planned test 2: did single-game spreads widen on Kalshi?
 
 **Idea.** Kalshi combos are priced by the same market makers who quote single games. If their money and attention moved to combos, the gap between the best buy and sell price (the spread) on single games should widen.
@@ -274,6 +276,40 @@ The tests above found no sign that combos change people, and no sign that single
 - **Measure.** Won minus price for that side, using Kalshi's last bid-ask midpoint 5 minutes before the scheduled start.
 - **Primary result.** Top third of combo usage minus bottom third, compared within five price bands and then averaged, with a 95% range from resampling games. **"Yes" = the range is entirely below zero** (heavily used sides overpriced).
 - **Known weakness.** Outcomes are noisy, so only a fairly large mispricing would show up.
+
+## Results of the planned price tests (run Dec 11, 2026)
+
+All three came back no. None of them shows single-game prices bending toward what combo buyers want. Every result is below, including one place where the planned measure turned out to be broken and had to be fixed.
+
+**Test 1: Kalshi vs Polymarket on the same games.** Think of two shops selling the same lottery ticket. If one shop adds a product that pulls in a crowd of longshot lovers, its ticket should get pricier than the other shop's. In the 2026 playoffs Kalshi had big combo volume and Polymarket had no combos yet, so Kalshi is the shop with the new crowd. I matched 328 NBA and NHL playoff games listed on both exchanges and compared the price of the cheap side (3 to 25¢).
+
+| Gap: Kalshi minus Polymarket, cheap side | 2025 playoffs | 2026 playoffs | Change \[95% range\] |
+| --- | --- | --- | --- |
+| 15 min before end, NBA + NHL (main test) | +0.9¢ (73 games) | +0.5¢ (97 games) | −0.4¢ \[−1.5, +0.5\] |
+| 15 min before end, NBA | −0.1¢ | +0.1¢ | +0.2¢ \[−1.1, +1.6\] |
+| 15 min before end, NHL | +1.6¢ | +0.8¢ | −0.7¢ \[−2.3, +0.5\] |
+| 60 min before start, NBA | +0.9¢ (17 games) | +0.8¢ (25 games) | −0.1¢ \[−0.7, +0.4\] |
+
+Kalshi's cheap side costs about half a cent to a cent more than Polymarket's in both years, and that gap did not grow once Kalshi's combos took off. The main test needed the range to sit entirely above zero; it sits around zero, and it rules out a widening of more than about half a cent. Late-game cheap sides lost money in both years (won minus price −7.4¢ in 2025, −5.6¢ in 2026), so they didn't get worse either. No NHL side was under 25¢ an hour before the start, so the pregame row is NBA only. The planned fall 2026 comparison was not run: by then Polymarket had combos too, so it no longer separates the two shops.
+
+**Test 2: Kalshi spreads.** If market makers had to cover combo risk, they might quote single games with wider gaps between the buy and sell price. The opposite happened. An hour before the start the average spread went from 1.27¢ to 1.00¢ (change −0.27¢ \[−0.33, −0.19\]); at the game's midpoint, from 2.75¢ to 1.18¢ (−1.6¢ \[−2.2, −1.1\]). As the plan warned, Kalshi's growth narrows spreads by itself, so this can't rule out a small effect hidden underneath, but there is no sign of one.
+
+**Test 3: heavily vs lightly used combo legs.** I pulled about 1.0 million Kalshi combos from 60 randomly chosen hours between Oct 20 and Dec 10, 2026, covering 829 NBA, NFL and NHL games (1,658 team sides). Two of the 60 hours were cut short by errors from Kalshi's server.
+
+The planned measure was broken. It said heavily used sides won 34¢ more than their price, which is far too big to be real. The cause is a leak from the result into the measure: 29% of combo legs come from combos made after the game started, and people pile onto the team that is already winning. It's like judging which horse was popular by counting bets placed after it led at the final turn. The combo dollar figure had the same problem, because a settled combo's last price drifts toward its result. So I changed the measure, before looking at any fixed result: count only combos made before the start, and divide by the whole game's trading (the same number for both teams).
+
+| Combo usage measured as | Heavy minus light third, won minus price \[95% range\] |
+| --- | --- |
+| As planned: all combo dollars ÷ the side's own volume (leaks the result) | +34.0¢ \[+29.6, +42.8\] |
+| Pre-start combos ÷ the side's own contracts (still leaks: losing teams' cheap contracts trade in bulk during the game) | +4.8¢ \[+2.6, +7.9\] |
+| Pre-start combos ÷ the game's contracts (main) | +1.9¢ \[−0.6, +4.8\] |
+| The side's share of the game's pre-start combo legs | +5.5¢ \[−1.2, +10.4\] |
+
+"Yes" needed the range below zero (heavily used sides overpriced). No version gets there. The two clean versions sit around zero, if anything leaning the other way. Across all 1,658 sides, the price 5 minutes before the start was spot on (won minus price −0.03¢). By league, on the main measure: NBA +2.5¢ \[−3.3, +6.5\], NHL +6.0¢ \[+1.6, +13.0\], NFL +7.7¢ \[−7.0, +21.1\].
+
+**What it adds up to.** These were three different ways combos could bend single-game prices: one exchange against the other, market makers' spreads, and hedging pressure on popular legs. None shows it. Together with Test D (big combos don't move their legs), the price channel looks closed, at least for effects of about a cent or more in the games tested.
+
+Code: browser/price\_contamination\_tests.js. Results: data/price\_contamination\_results.json.
 
 ## What it means for the transmission story
 

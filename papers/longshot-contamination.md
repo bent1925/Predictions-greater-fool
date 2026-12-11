@@ -8,7 +8,7 @@ Think of combos as a new slot machine placed in a casino that already has card t
 
 - **Volume: no sign of combos replacing single-game betting.** On Kalshi, straight NFL contracts grew 57% year over year on comparable Sundays while combos were added on top. Polymarket NFL core lines also grew. Combos look like new money, not money moved from other markets.
 - **People: yes, there is a shared crowd.** On Polymarket, wallets that buy combos put about 1.3 times as much of their single-game money into longshots (under 20¢) as wallets that never buy combos. They make up 32% of single-game dollars but 41% of single-game longshot dollars. Longshots are still only about 2% of single-game money, though.
-- **Combos seem to change people rather than attract risky ones.** In a sample of about 11,000 Polymarket wallets across seven leagues, people who joined after combos launched are no more longshot-heavy than earlier users, and staying longer barely changes anyone. But after someone buys their first parlay, their single-game longshot share rises by about 45% (+2.0 points on a \~4.5% base, range +1.4 to +2.7) and stays up. There's only a small rise beforehand. Three checks back this up. A first bet in some other new kind of market doesn't raise longshot share (it dips slightly). The heaviest parlay users shift the most (+3.6 points vs +1.1 for light users). And 87% of the extra longshot money goes to games that aren't in their parlays.
+- **Parlay buyers get more longshot-heavy, but it's unclear that combos cause it.** In a sample of about 11,000 Polymarket wallets across seven leagues, people who joined after combos launched are no more longshot-heavy than earlier users, and staying longer barely changes anyone. But after someone buys their first parlay, their single-game longshot share rises by about 45% (+2.0 points on a \~4.5% base, range +1.4 to +2.7) and stays up. There's only a small rise beforehand. Three checks back this up. A first bet in some other new kind of market doesn't raise longshot share (it dips slightly). The heaviest parlay users shift the most (+3.6 points vs +1.1 for light users). And 87% of the extra longshot money goes to games that aren't in their parlays. But the cleanest test cuts the other way. When MLB got combos mid-season, MLB bettors as a group did not shift toward longshots in their baseball bets, compared with the same weeks a year earlier. So much of the jump may be people already heading toward long odds choosing to try parlays.
 - **Prices: no direct push.** Big combos don't move their legs' prices on either Kalshi or Polymarket. Late-game NBA longshots on Polymarket got about 4¢ more overpriced after combos launched, but NHL did not change, so that can't be pinned on combos.
 
 ## The question
@@ -193,6 +193,28 @@ I also checked that parlays aren't being recorded as single-game trades, which w
 
 The first line matches Test C exactly (same 1,521 wallets, same +2.0), so the fresh pull lines up with the earlier one. Script: `browser/polymarket_parlay_leg_overlap.js`.
 
+### A natural experiment: MLB got combos mid-season
+
+Every test above compares people who *chose* to try parlays with people who didn't. That leaves a nagging problem: people who were about to start chasing long odds anyway may be exactly the ones who try parlays. A cleaner test looks at everyone who suddenly *could* buy combos, whether or not they did. Think of a new casino opening in town: to see if it changes the town, you compare the whole town before and after, not just the people who walked in.
+
+Polymarket's rollout gives one such moment. Most sports got combos when their season started (NFL in August, NHL in late September, NBA in October 2026), so there's no before-and-after within a season. But **MLB got combos in the middle of its season, around June 22, 2026**, along with tennis and the WNBA. (I dated each sport by the earliest parlay leg in the 95,829 parlays already pulled. World Cup combos came first, on June 10.)
+
+So I took people who bet on MLB games in April to early June, and compared the share of their buying that went to longshots before combos (April 1 to June 9) and after (June 22 to September 21). Summer naturally changes things, like trade deadlines and teams falling out of the race, so I ran the same comparison for MLB bettors in the same weeks of 2025, when there were no combos at all. The effect is the 2026 change minus the 2025 change. About a third of the 2026 group bought a parlay in the summer.
+
+|  | 2025 (no combos) | 2026 (combos from Jun 22) | Effect | Per parlay buyer |
+| --- | --- | --- | --- | --- |
+| Longshot share of **MLB** bets, change spring to summer | +0.3 | +0.1 | **−0.2 \[−0.9, +0.5\]** | −0.4 \[−2.5, +1.5\] |
+| Longshot share of **all single-game** bets, change spring to summer | −0.3 | +1.3 | +1.6 \[+0.9, +2.2\] | +4.7 \[+2.7, +6.7\] |
+| Wallets | 1,426 (MLB) / 1,681 (all) | 732 (MLB) / 1,018 (all) |  |  |
+
+**In baseball bets, nothing changed.** When combos became available, MLB bettors as a group did not move toward longshots in their MLB betting, compared with the same weeks a year earlier. Scaled up to the third who bought parlays, the range tops out at +1.5 points, so a 2-point jump per parlay buyer in these bets is unlikely.
+
+**Across all single-game bets, there was a rise, but it's probably not combos.** It's too big: +4.7 points per parlay buyer, more than twice the Test C effect. And it shows up among people who never bought a parlay too (+1.0 in 2026 vs −0.3 in 2025). The likely cause is what was on offer in summer 2026: the men's World Cup, whose three-way soccer markets have many sides under 20¢, along with much more tennis and esports. Summer 2025 only had the smaller Club World Cup. I can't separate those from combos with this data.
+
+**What this means for Test C.** Within 2026, the people who bought parlays did shift more in their MLB bets than those who didn't (+1.1 vs −0.4), the same pattern as Test C. But the group as a whole didn't move. That's what you'd expect if much of the Test C jump comes from *who chooses* to try parlays (people already drifting toward long odds) rather than from parlays changing them. It's one sport and one summer, and the range can't rule out a smaller real effect of about 1 point per parlay buyer. But it's the cleanest test here, and it points against a large causal effect.
+
+Script: `browser/polymarket_mlb_rollout.js`.
+
 ### Test D: do big combos push their legs' prices?
 
 This is the hedging check. If whoever sells a big combo covers it by buying the legs, the legs' prices should rise right after the combo is bought.
@@ -213,7 +235,7 @@ The motive is plain: a fee-only exchange earns about three times as much fee per
 1. **Price links.** Combo buyers push money into single games, or market makers hedge their combo exposure there, and that moves single-game prices toward longshots.
 2. **A shared crowd.** Longshot products attract people who like longshots, and those same people also bet single games, bringing their taste with them.
 
-The data point to the second route, with a twist. Combos don't seem to draw in a riskier kind of person: newcomers after the launch look like everyone else. But people who start buying combos then take about 45% more longshots in single games, and most of that shift comes with the first parlay rather than before it. Meanwhile there's no sign that combos move single-game prices directly: big combos leave no footprint on their legs, and the late-game price change is mixed. A fair summary is that combos spread longshot taste through the people who use them, not through prices. The money involved is small next to the overpricing already there late in games.
+The data point to the second route, with a twist. Combos don't seem to draw in a riskier kind of person: newcomers after the launch look like everyone else. But people who start buying combos then take about 45% more longshots in single games, and most of that shift comes with the first parlay rather than before it. Meanwhile there's no sign that combos move single-game prices directly: big combos leave no footprint on their legs, and the late-game price change is mixed. A fair summary is that longshot taste travels through people, not prices. Parlay buyers grow more longshot-heavy in single games, but the MLB natural experiment suggests much of that is who chooses parlays rather than parlays changing people. The money involved is small next to the overpricing already there late in games.
 
 ## Limits
 
@@ -222,4 +244,4 @@ The data point to the second route, with a twist. Combos don't seem to draw in a
 - **Single-game longshots are small money.** Even a real crowd effect touches about 2% of single-game dollars.
 - **Wallets aren't people.** One person can use several wallets, which could blur the gap between the two groups either way.
 
-The open question is whether the shift in Test C is caused by combos or just happens at the same time. A big win, the most obvious alternative, doesn't explain it, a first bet in some other new kind of market shows no such jump, heavier parlay users shift more, and most of the extra longshots are in games unrelated to their parlays. Those make a causal story more likely, but a cleaner test would use people who were nudged into a first parlay by something outside their control, such as a promotion or a product change that showed combos to some users and not others.
+The open question is whether the shift in Test C is caused by combos or just happens at the same time. A big win, the most obvious alternative, doesn't explain it, a first bet in some other new kind of market shows no such jump, heavier parlay users shift more, and most of the extra longshots are in games unrelated to their parlays. Those make a causal story more likely. But the cleanest test, MLB getting combos mid-season, found no shift among MLB bettors as a group in their baseball bets. So much of the Test C jump is probably about who chooses parlays. Repeating the natural experiment for tennis and the WNBA, which also got combos mid-season, would show whether MLB is typical.

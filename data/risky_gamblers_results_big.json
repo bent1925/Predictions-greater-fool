@@ -568,5 +568,76 @@
    "leg_buy_usd": 1071108,
    "combo_usd": 13200753
   }
+ },
+ "mlb_rollout_natural_experiment": {
+  "note": "Polymarket MLB combos went live ~Jun 22 2026 mid-season. Buyers of MLB games ending Apr 1-Jun 9 (2025: 882 games, 3,791 wallets; 2026: 120 games, 1,991 wallets). Longshot (<20c) share of buys, period A Apr 1-Jun 9 vs B Jun 22-Sep 21; $20+ in both periods. DiD = 2026 change minus 2025 change, percentage points, 95% bootstrap CI (1000). implied_per_adopter = DiD / 2026 parlay take-up in period B.",
+  "combo_go_live_by_league_first_leg_date": {
+   "fifwc": "2026-06-10",
+   "mlb": "2026-06-22",
+   "atp": "2026-06-22",
+   "wta": "2026-06-23",
+   "wnba": "2026-06-25",
+   "ucl": "2026-07-08",
+   "lal": "2026-08-02",
+   "nfl": "2026-08-11",
+   "epl": "2026-08-12",
+   "cfb": "2026-08-29",
+   "nhl": "2026-09-29",
+   "nba": "2026-10-14"
+  },
+  "mlb_bets_only": {
+   "n2025": 1426,
+   "n2026": 732,
+   "level2025_A_B": [
+    1.69,
+    1.97
+   ],
+   "level2026_A_B": [
+    2.55,
+    2.68
+   ],
+   "change2025": 0.28,
+   "change2026": 0.13,
+   "did": -0.15,
+   "did_ci": [
+    -0.88,
+    0.52
+   ],
+   "parlay_takeup_2026": 0.351,
+   "implied_per_adopter": -0.42,
+   "implied_ci": [
+    -2.5,
+    1.49
+   ],
+   "change2026_adopters": 1.1,
+   "change2026_nonadopters": -0.39
+  },
+  "all_single_game_bets": {
+   "n2025": 1681,
+   "n2026": 1018,
+   "level2025_A_B": [
+    2.52,
+    2.25
+   ],
+   "level2026_A_B": [
+    2.85,
+    4.14
+   ],
+   "change2025": -0.27,
+   "change2026": 1.29,
+   "did": 1.56,
+   "did_ci": [
+    0.89,
+    2.21
+   ],
+   "parlay_takeup_2026": 0.331,
+   "implied_per_adopter": 4.7,
+   "implied_ci": [
+    2.69,
+    6.68
+   ],
+   "change2026_adopters": 1.96,
+   "change2026_nonadopters": 0.96
+  }
  }
 }

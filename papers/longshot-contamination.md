@@ -213,6 +213,17 @@ So I took people who bet on MLB games in April to early June, and compared the s
 
 **What this means for Test C.** Within 2026, the people who bought parlays did shift more in their MLB bets than those who didn't (+1.1 vs −0.4), the same pattern as Test C. But the group as a whole didn't move. That's what you'd expect if much of the Test C jump comes from *who chooses* to try parlays (people already drifting toward long odds) rather than from parlays changing them. It's one sport and one summer, and the range can't rule out a smaller real effect of about 1 point per parlay buyer. But it's the cleanest test here, and it points against a large causal effect.
 
+**Tennis and the WNBA.** Both also got combos mid-season (about June 22 for tennis, June 25 for the WNBA), so I ran the same test on them. The problem is that Polymarket's 2025 tennis and WNBA markets were tiny, which leaves only 238 tennis and 102 WNBA bettors in the 2025 comparison group. The answers are too noisy to say much alone.
+
+| Change in longshot share of bets on the bettor's own sport (points) | Effect | Per parlay buyer |
+| --- | --- | --- |
+| MLB | −0.2 \[−0.9, +0.5\] | −0.4 \[−2.5, +1.5\] |
+| Tennis | +0.2 \[−2.3, +2.6\] | +0.7 \[−6.4, +7.3\] |
+| WNBA | −0.4 \[−3.1, +2.6\] | −1.1 \[−8.5, +7.0\] |
+| **All three combined** | **−0.1 \[−0.8, +0.6\]** | **−0.4 \[−2.4, +1.6\]** |
+
+Neither sport contradicts MLB: both are near zero, with wide ranges. Combined, the answer is the same as MLB alone, because MLB carries most of the weight. Across all single-game bets, all three show a summer-2026 rise that also appears among people who never bought a parlay, which again points to the bigger summer menu rather than combos.
+
 Script: `browser/polymarket_mlb_rollout.js`.
 
 ### Test D: do big combos push their legs' prices?
@@ -244,4 +255,4 @@ The data point to the second route, with a twist. Combos don't seem to draw in a
 - **Single-game longshots are small money.** Even a real crowd effect touches about 2% of single-game dollars.
 - **Wallets aren't people.** One person can use several wallets, which could blur the gap between the two groups either way.
 
-The open question is whether the shift in Test C is caused by combos or just happens at the same time. A big win, the most obvious alternative, doesn't explain it, a first bet in some other new kind of market shows no such jump, heavier parlay users shift more, and most of the extra longshots are in games unrelated to their parlays. Those make a causal story more likely. But the cleanest test, MLB getting combos mid-season, found no shift among MLB bettors as a group in their baseball bets. So much of the Test C jump is probably about who chooses parlays. Repeating the natural experiment for tennis and the WNBA, which also got combos mid-season, would show whether MLB is typical.
+The open question is whether the shift in Test C is caused by combos or just happens at the same time. A big win, the most obvious alternative, doesn't explain it, a first bet in some other new kind of market shows no such jump, heavier parlay users shift more, and most of the extra longshots are in games unrelated to their parlays. Those make a causal story more likely. But the cleanest test, MLB getting combos mid-season, found no shift among MLB bettors as a group in their baseball bets. So much of the Test C jump is probably about who chooses parlays. Tennis and the WNBA, which also got combos mid-season, point the same way, but their 2025 markets were too small to confirm it on their own.

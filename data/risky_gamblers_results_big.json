@@ -639,5 +639,109 @@
    "change2026_adopters": 1.96,
    "change2026_nonadopters": 0.96
   }
+ },
+ "rollout_tennis_wnba": {
+  "note": "Same design as mlb_rollout_natural_experiment. Tennis: A Apr 1-Jun 9, B Jun 26-Sep 21; 2025 63 matches/617 wallets, 2026 150/2,091. WNBA: A May 1-Jun 9; 2025 55 games/225 wallets, 2026 88/1,302. Pooled = inverse-variance weighted across MLB, tennis, WNBA.",
+  "tennis": {
+   "sport_bets": {
+    "n2025": 238,
+    "n2026": 687,
+    "change2025": -0.08,
+    "change2026": 0.16,
+    "did": 0.24,
+    "did_ci": [
+     -2.3,
+     2.62
+    ],
+    "takeup": 0.358,
+    "per_buyer": 0.68,
+    "per_buyer_ci": [
+     -6.43,
+     7.31
+    ],
+    "buyers": 0.47,
+    "nonbuyers": -0.01
+   },
+   "all_single_game": {
+    "n2025": 283,
+    "n2026": 884,
+    "did": 0.75,
+    "did_ci": [
+     -1.04,
+     2.43
+    ],
+    "buyers": 2.76,
+    "nonbuyers": 1.16
+   }
+  },
+  "wnba": {
+   "sport_bets": {
+    "n2025": 102,
+    "n2026": 428,
+    "change2025": -0.26,
+    "change2026": -0.66,
+    "did": -0.4,
+    "did_ci": [
+     -3.11,
+     2.58
+    ],
+    "takeup": 0.367,
+    "per_buyer": -1.1,
+    "per_buyer_ci": [
+     -8.48,
+     7.02
+    ],
+    "buyers": -0.81,
+    "nonbuyers": -0.58
+   },
+   "all_single_game": {
+    "n2025": 153,
+    "n2026": 809,
+    "did": 2.09,
+    "did_ci": [
+     0.02,
+     4.2
+    ],
+    "buyers": 1.51,
+    "nonbuyers": 1.61
+   }
+  },
+  "pooled": {
+   "sport_bets": {
+    "did": -0.13,
+    "ci": [
+     -0.84,
+     0.57
+    ],
+    "takeup": 0.353,
+    "per_buyer": -0.38,
+    "per_buyer_ci": [
+     -2.37,
+     1.62
+    ],
+    "weights": {
+     "mlb": 0.86,
+     "tennis": 0.08,
+     "wnba": 0.06
+    }
+   },
+   "all_single_game": {
+    "did": 1.51,
+    "ci": [
+     0.9,
+     2.11
+    ],
+    "per_buyer": 4.55,
+    "per_buyer_ci": [
+     2.71,
+     6.39
+    ],
+    "weights": {
+     "mlb": 0.79,
+     "tennis": 0.12,
+     "wnba": 0.09
+    }
+   }
+  }
  }
 }

@@ -150,3 +150,56 @@ window.tests = function (flt, mmt = 1e9, nb = 500) {
 };
 // Groups used in the doc:
 // tests(()=>true); tests(t=>['nba','nfl','nhl','mlb'].includes(t)); tests(t=>['ncaa-basketball','cfb'].includes(t)); tests(t=>t=='soccer'); tests(()=>true, 0.5)
+
+// ---- Big-win check (does a windfall explain the post-parlay shift?)
+// Pull each wallet's payouts: data-api /v2/activity?user=&type=REDEEM, summed by month into RD.res[w].
+window.RD = {res: {}};
+async function pullRedeems() {
+  const ym = ts => new Date(ts * 1000).toISOString().slice(0, 7);
+  const get = async u => { for (let k = 0; k < 4; k++) { try { const r = await fetch(u); if (r.ok) return await r.json(); if (r.status == 429) await new Promise(r => setTimeout(r, 5000)); } catch (e) {} await new Promise(r => setTimeout(r, 1500 * (k + 1))); } return null; };
+  const list = Object.entries(H.res).filter(([w, R]) => !R.cap && !R.fail).map(([w]) => w); let idx = 0;
+  await Promise.all([...Array(10).keys()].map(async () => {
+    while (idx < list.length) {
+      const w = list[idx++]; const m = {}; let cur = '', p = 0, fail = 0;
+      do {
+        const j = await get(`https://data-api.polymarket.com/v2/activity?user=${w}&type=REDEEM&limit=1000${cur ? '&cursor=' + cur : ''}`); if (!j || !j.data) { fail = 1; break; } p++;
+        for (const t of j.data) { if (t.type !== 'REDEEM') continue; const k = ym(t.timestamp); m[k] = (m[k] || 0) + (+t.usdc_size || 0); }
+        cur = j.pagination && j.pagination.has_more ? j.pagination.next_cursor : '';
+      } while (cur && p < 20);
+      for (const k in m) m[k] = Math.round(m[k]); RD.res[w] = fail ? null : m;
+    }
+  }));
+}
+// Big-win month: payouts + single-game sales - all buys >= max(minAmt, mult x the wallet's average monthly spend).
+window.wintest = function (mult = 1, minAmt = 100, nb = 400) {
+  const ML = []; for (let y = 2024, m = 1; y < 2027;) { ML.push(`${y}-${String(m).padStart(2, '0')}`); m++; if (m == 13) { m = 1; y++; } } const mi = k => ML.indexOf(k);
+  const mean = a => a.length ? a.reduce((s, x) => s + x, 0) / a.length : NaN;
+  const boot = (u, fn, n = nb) => { const r = []; for (let i = 0; i < n; i++) { const s = []; for (let j = 0; j < u.length; j++) s.push(u[Math.floor(Math.random() * u.length)]); r.push(fn(s)); } r.sort((a, b) => a - b); return [r[Math.floor(n * 0.025)], r[Math.floor(n * 0.975)]]; };
+  const f2 = x => (100 * x).toFixed(2);
+  const Ws = [];
+  for (const [w, R] of Object.entries(H.res)) {
+    if (R.cap || R.fail) continue; const rd = RD.res[w]; if (rd === undefined || rd === null) continue;
+    let B = 0; for (const x of Object.values(R.m)) B += x.b.reduce((a, b) => a + b, 0); if (B < 50) continue;
+    let fc = null; for (const k of Object.keys(R.m).sort()) if (R.m[k].cb > 0) { fc = k; break; }
+    const months = {}, win = {}, spends = []; const allk = new Set([...Object.keys(R.m), ...Object.keys(rd)]);
+    for (const k of allk) { const x = R.m[k] || {b: [0, 0, 0, 0], s: 0, o: 0}; const sp = x.b.reduce((a, c) => a + c, 0) + x.o; if (sp > 0) spends.push(sp); }
+    const avgSp = mean(spends) || 0;
+    for (const k of allk) { const x = R.m[k] || {b: [0, 0, 0, 0], s: 0, o: 0}; const sp = x.b.reduce((a, c) => a + c, 0) + x.o; const net = (rd[k] || 0) + x.s - sp; win[k] = net >= Math.max(minAmt, mult * avgSp); const b = x.b.reduce((a, c) => a + c, 0); if (b >= 20) months[k] = (x.b[0] + x.b[1]) / b; }
+    Ws.push({fc, months, win});
+  }
+  const ctrl = {}; for (const k of ML) ctrl[k] = mean(Ws.filter(W => !W.fc && W.months[k] != null).map(W => W.months[k]));
+  const effect = (W, E) => { const r = {}; for (const k of [-3, -2, -1, 1, 2, 3]) { const m = ML[E + k]; if (m && W.months[m] != null && !isNaN(ctrl[m])) r[k] = W.months[m] - ctrl[m]; } const pre = [-3, -2, -1].filter(k => r[k] != null), post = [1, 2, 3].filter(k => r[k] != null); if (!pre.length || !post.length) return null; return mean(post.map(k => r[k])) - mean(pre.map(k => r[k])); };
+  const out = {nwallets: Ws.length};
+  out.base_win_rate = f2(mean(Ws.flatMap(W => Object.keys(W.months).map(k => W.win[k] ? 1 : 0))));
+  const ad = []; for (const W of Ws) { if (!W.fc) continue; const E = mi(W.fc); if (E < 0) continue; const pw = [ML[E - 2], ML[E - 1]].some(k => k && W.win[k]); const e = effect(W, E); if (e != null) ad.push({pw, e}); }
+  out.adopters = {n: ad.length, share_with_win_before: f2(mean(ad.map(a => a.pw ? 1 : 0)))};
+  const A1 = ad.filter(a => a.pw).map(a => a.e), A0 = ad.filter(a => !a.pw).map(a => a.e);
+  out.C_with_recent_win = {n: A1.length, est: f2(mean(A1)), ci: boot(A1, mean).map(f2)};
+  out.C_without_recent_win = {n: A0.length, est: f2(mean(A0)), ci: boot(A0, mean).map(f2)};
+  const nw = []; for (const W of Ws) { if (W.fc) continue; const ks = Object.keys(W.win).filter(k => W.win[k] && mi(k) >= 0).sort(); if (!ks.length) continue; const e = effect(W, mi(ks[0])); if (e != null) nw.push(e); }
+  out.win_no_parlay = {n: nw.length, est: f2(mean(nw)), ci: boot(nw, mean).map(f2)};
+  const nw2 = []; for (const W of Ws) { if (W.fc) continue; for (const k of Object.keys(W.win)) { if (!W.win[k] || mi(k) < 0) continue; const e = effect(W, mi(k)); if (e != null) nw2.push(e); } }
+  out.anywin_no_parlay = {n: nw2.length, est: f2(mean(nw2)), ci: boot(nw2.slice(0, 20000), mean, 200).map(f2)};
+  return out;
+};
+// Doc numbers: wintest(1, 100) and wintest(2, 250)

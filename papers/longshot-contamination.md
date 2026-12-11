@@ -1,0 +1,207 @@
+# Do longshot products contaminate other markets?
+
+Dec 10, 2026 (updated Dec 11, 2026). Markdown copy of the Claude Doc at https://claude.ai/artifact/GcmrxQJYa8kE2hJDXSPgFd
+
+## Short answer
+
+Think of combos as a new slot machine placed in a casino that already has card tables. The question is whether the slot machine changes the card tables.
+
+- **Volume: no sign of combos replacing single-game betting.** On Kalshi, straight NFL contracts grew 57% year over year on comparable Sundays while combos were added on top. Polymarket NFL core lines also grew. Combos look like new money, not money moved from other markets.
+- **People: yes, there is a shared crowd.** On Polymarket, wallets that buy combos put about 1.3 times as much of their single-game money into longshots (under 20¢) as wallets that never buy combos. They make up 32% of single-game dollars but 41% of single-game longshot dollars. Longshots are still only about 2% of single-game money, though.
+- **Combos seem to change people rather than attract risky ones.** In a sample of about 11,000 Polymarket wallets across seven leagues, people who joined after combos launched are no more longshot-heavy than earlier users, and staying longer barely changes anyone. But after someone buys their first parlay, their single-game longshot share rises by about 45% (+2.0 points on a \~4.5% base, range +1.4 to +2.7) and stays up. There's only a small rise beforehand. Two checks back this up: a first bet in some other new kind of market doesn't raise longshot share (it dips slightly), and the heaviest parlay users shift the most (+3.6 points vs +1.1 for light users).
+- **Prices: no direct push.** Big combos don't move their legs' prices on either Kalshi or Polymarket. Late-game NBA longshots on Polymarket got about 4¢ more overpriced after combos launched, but NHL did not change, so that can't be pinned on combos.
+
+## The question
+
+The profit motive is not in doubt. Kalshi charges 0.07 × P × (1 − P) per contract, which works out to 0.07 × (1 − P) per dollar spent, so a dollar spent on a 5¢ contract pays about three times the fee of a dollar spent on a 70¢ contract. Polymarket's sports fee has the same shape. Longshot-heavy products like combos (parlays) are good business for both exchanges, and combos grew from nothing to most of Kalshi's contracts within a year.
+
+This doc asks what happens next. When an exchange adds a product that attracts longshot buyers, does their demand stay inside that product, or does it leak into the ordinary single-game markets and make those less accurate too? Think of a casino that adds slot machines. The question isn't whether slots make money. It's whether the slot crowd wanders over to the poker tables and changes how those games play.
+
+Leakage can happen through three channels, and each gets its own test:
+
+1. **Volume.** Do combos pull bettors away from single-game markets, or bring in new money?
+2. **People.** Do combo buyers also buy longshots in single-game markets?
+3. **Prices.** Do single-game prices drift toward what combo buyers want?
+
+## Channel 1: volume
+
+**Result: combos added new trading instead of replacing it, on both exchanges.** So the combo crowd is largely new money, which is what makes the next two channels worth checking.
+
+|  | Kalshi | Polymarket |
+| --- | --- | --- |
+| Comparison | NFL Sunday afternoons, 2025 season vs 2026 season (same time windows) | NFL games, weeks 0–12 of the 2025 vs 2026 seasons |
+| Combos at the start | almost none (launched Sep 2025) | none (launched mid-2026) |
+| Single-game volume, 2026 vs 2025 | contracts +57% (95% range −4% to +189%); fees +42% | moneyline + spread + total dollars per game: median week +36% (range −40% to +309%) |
+| Combos on top | added about as much in fees as all straight NFL bets | about 1% of volume |
+
+If combos had pulled bettors out of single-game markets, those markets would have shrunk. They grew on both exchanges.
+
+**Caveats.** Both exchanges were growing fast, so growth in single-game markets doesn't prove combos helped. On Polymarket, the year-over-year gain faded from mid-October 2026 and turned negative in week 12, so a late-season squeeze can't be ruled out yet. Scripts: `polymarket_nfl_cannibalization.py`; Kalshi numbers come from the historical trades feed, sampled in 10-second windows.
+
+## Channel 2: people
+
+**Result: the crowds overlap. Combo buyers put a larger share of their single-game money on longshots than other traders do. But longshots are a small slice of single-game money for everyone.**
+
+This test works on Polymarket only, because Polymarket shows which wallet made each trade and Kalshi doesn't. I took every trade in 224 NBA, NFL and NHL moneyline markets that settled Nov 16 to Dec 9, 2026 (about $120M of buying from 20,168 wallets). Then I checked each wallet for parlays it had bought.
+
+|  | Wallets with no parlays | Parlay buyers |
+| --- | --- | --- |
+| Wallets | 14,425 | 5,743 |
+| Single-game dollars spent | $80.8M | $37.5M |
+| Share of those dollars spent on sides priced under 20¢ | 1.8% | 2.7% |
+| Same, averaged across wallets (wallets with $20+) | 4.3% | 5.7% |
+| Wallets that bought any side under 20¢ | 25% | 32% |
+
+The average parlay buyer spends about 1.3 times as large a share on single-game longshots (95% range 1.16 to 1.47). Counted in dollars, the ratio is about 1.5, but that range runs from 0.98 to 2.2 because a few large wallets dominate. Parlay buyers make up 32% of single-game buying overall and 41% of single-game longshot buying.
+
+**What this does and doesn't show.** The same people do carry a taste for long odds into the ordinary markets. But this can't tell whether parlays created that taste or just attracted people who already had it. And longshots are only about 2% of single-game money, so even a big shift in that crowd moves little money. I left out returns: a few NFL comebacks paid some wallets 40 times their stake, which swamps everything else in a sample this size.
+
+Script: `polymarket_combo_buyers_single_game.py`. Data: `data/polymarket_wallets_single_game_buys.csv`, with wallet addresses replaced by a hash.
+
+## Channel 3: prices
+
+**Result: mixed. In the NBA, late-game longshots got more overpriced after Polymarket added combos. In the NHL, nothing changed.**
+
+The test compares the same stretch of two seasons on Polymarket: Oct 20 to Dec 10 of 2025, before Polymarket had combos, and the same weeks in 2026, after combos launched in mid-2026. For each game's moneyline, I took the cheap side (priced 3 to 20¢) 30 and 15 minutes before the end of the game and checked how often it won. Both years use exactly the same method: prices come from actual trades, and the game's end comes from the last trade that still showed real doubt.
+
+Won minus price, in cents (negative means buyers overpaid). Brackets are 95% ranges from resampling games.
+
+|  | 2025 (no combos) | 2026 (combos live) | Change |
+| --- | --- | --- | --- |
+| NBA, 30 min before end | −1.7¢ | −6.4¢ | −4.7¢ \[−10.5, +0.5\] |
+| NBA, 15 min before end | −4.6¢ | −8.2¢ | −3.6¢ \[−7.3, −0.5\] |
+| NHL, 30 min before end | −0.6¢ | +1.2¢ | +1.7¢ \[−5.4, +8.2\] |
+| NHL, 15 min before end | −0.6¢ | −1.2¢ | −0.5¢ \[−6.2, +5.1\] |
+
+About 150 to 200 games go into each cell. I checked that the timing method didn't drift: the end of the game lands at the same point (a median of 142 to 143 minutes after tip-off) in both NBA seasons.
+
+**Why this is weak evidence either way.** A lot changed on Polymarket between the two seasons besides combos: many more users, a new sports fee, and its US exchange. Any of those could explain the NBA shift. And with only one league moving, this could be chance or something specific to basketball. The NBA result is consistent with contamination, but it doesn't prove it.
+
+**Kalshi.** I tried the same before-and-after comparison on Kalshi but couldn't use it. In 2025, Kalshi's game markets closed well after the final whistle, so "15 minutes before close" often landed after the game was already over. Fixing that means pulling much longer price histories per game, which I haven't done.
+
+Script: `polymarket_late_before_after_combos.py`. Data: `data/polymarket_late_moneyline_2025_vs_2026.tsv`.
+
+## Follow-up: does the crowd come to the combos, or do combos change the crowd?
+
+Channel 2 showed that combo buyers lean toward longshots in single games. That can happen in two ways. Combos could **attract** people who already liked long odds. Or combos could **change** people, so that someone who starts buying parlays then takes more longshots elsewhere too. Think of a casino that adds slot machines. Does it draw in gamblers who were already reckless, or does playing the slots make ordinary visitors bet more recklessly at the card tables?
+
+This section follows Polymarket wallets month by month. I sampled 748 single-game events from Oct 2025 to Nov 2026 (NBA, NFL, NHL, MLB, college basketball, college football and soccer, up to 11 per league per month) and took about 25 buyers from each, for 12,007 wallets. Then I pulled each wallet's full trading history and every parlay it bought. For each wallet and month, the measure is the share of its single-game buying that went to sides priced under 20¢ (its "longshot share"). It averages about 4.5%. I dropped 1,026 wallets with more than 10,000 trades, which are mostly bots, and 155 that spent under $50, leaving 10,826.
+
+An earlier run on 3,481 wallets from the four pro leagues gave the same answers with wider ranges. The numbers below replace it.
+
+### Summary
+
+Changes are in percentage points of longshot share, on a base of about 4.5%. Brackets are 95% ranges from resampling wallets.
+
+| Test | All wallets | US pro leagues | College | Soccer |
+| --- | --- | --- | --- | --- |
+| A. Joined after combos launched vs before (first two months) | +0.3 \[−0.3, +0.9\] | +0.1 \[−0.6, +0.9\] | +1.4 \[−0.3, +3.4\] | −0.1 \[−1.3, +0.9\] |
+| B. 6–11 months after joining vs first month | +0.5 \[0.0, +1.1\] | +0.4 \[−0.3, +1.2\] | +0.7 \[−0.4, +2.1\] | +0.8 \[−0.4, +1.9\] |
+| C. After first parlay vs before, minus other wallets | **+2.0 \[+1.4, +2.7\]** | **+2.3 \[+1.5, +3.3\]** | +1.1 \[−1.0, +3.2\] | **+1.8 \[+0.6, +3.1\]** |
+| Wallets | 10,826 | 6,839 | 1,869 | 2,118 |
+
+(The sport is the one the wallet was sampled from. Its longshot share counts all its single-game betting, whatever the sport.)
+
+### Test A: are the people who arrived after combos launched riskier?
+
+**No.** Polymarket's combos went live in June 2026. In their first two months, people who joined from July to November 2026 put 4.3% of their single-game money on longshots. People who joined from October 2025 to May 2026 put 4.0%. The difference is +0.3 points (range −0.3 to +0.9), so the arrivals after the launch were at most about a fifth more longshot-heavy, and probably not at all. College is the one group that leans higher (+1.4), but its range includes zero.
+
+### Test B: do people get riskier the longer they stay?
+
+**Barely, if at all.** Six to eleven months after joining, a wallet's longshot share is 0.5 points higher than in its first month (range 0.0 to +1.1, 2,692 wallets that were still active). That's on the edge of zero and small. It also can't be cleanly separated from the calendar, because "six months after joining" falls in a different season for each person. It only covers people who stayed.
+
+### Test C: does buying a first parlay change how someone bets on single games?
+
+**Yes, and the bigger sample makes it clearer.** For each wallet that bought its first parlay, I compared its single-game longshot share with that of wallets that never bought a parlay, in the same calendar months. Below is the gap relative to the three months before the first parlay, in percentage points.
+
+| Months from first parlay | −6 | −5 | −4 | −3 | −2 | −1 | 0 | +1 | +2 | +3 | +4 | +5 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Change in longshot share | −0.6 | −0.3 | −0.4 | +0.2 | 0.0 | −0.2 | +0.6 | **+2.2** | **+1.7** | **+1.2** | **+2.0** | **+1.2** |
+| 95% range | −1.3 to +0.1 | −1.0 to +0.5 | −1.0 to +0.1 | −0.1 to +0.5 | −0.2 to +0.3 | −0.4 to +0.1 | +0.1 to +1.2 | +1.5 to +3.0 | +1.1 to +2.4 | +0.6 to +1.8 | +1.1 to +3.0 | +0.4 to +2.3 |
+| Wallets | 908 | 1,021 | 1,100 | 1,257 | 1,384 | 1,618 | 1,750 | 1,420 | 1,039 | 880 | 786 | 599 |
+
+Averaged over the three months after, the gap is **+2.0 points (range +1.4 to +2.7)**. On a 4.5% base, that's about 45% more longshot buying, and it lasts at least five months. It holds in the pro leagues (+2.3) and in soccer (+1.8). College points the same way but is too small a sample to tell. If I also drop the wallets that sell back more than half of what they buy, which behave more like traders than bettors, the gap is +1.25 points (range +0.2 to +2.2) on a lower base of 3.2%, so still about 40% more.
+
+There's a small rise beforehand. Months −6 to −4 sit about 0.6 points below months −3 to −1 (range −1.1 to 0.0). So some people were already drifting toward long odds before their first parlay. But that drift is about a quarter of the size of the jump that comes with the first parlay. The jump arrives in the month of the parlay and the month after. That points toward parlays changing behavior, with some people who were already heading that way.
+
+Most first parlays came in June and July 2026, during the launch and the World Cup. The comparison wallets are measured in the same months, so the season itself is accounted for.
+
+### Does a big win explain it?
+
+One worry is that something else changes in a person's life at the same moment and causes both the first parlay and the riskier single-game bets. The most obvious candidate is a big win. Someone hits a large payout, feels flush ("playing with house money"), and starts taking bigger swings everywhere. If that were the story, the parlay would just be along for the ride.
+
+To check, I pulled every payout each wallet collected (Polymarket's redemption history) and marked a **big-win month** as one where the wallet's profit was at least $100 and at least as large as its usual monthly spending. Profit here is payouts plus single-game sales minus all buying. That happens in about 9% of active wallet-months.
+
+|  | Wallets | Change in longshot share (points) |
+| --- | --- | --- |
+| First parlay, **no** big win in the two months before | 1,355 | **+2.0 \[+1.2, +2.7\]** |
+| First parlay, big win in the two months before | 166 | +2.2 \[+0.5, +4.1\] |
+| No parlay ever, after their first big win | 758 | +0.9 \[0.0, +1.8\] |
+| No parlay ever, after any big win | 2,753 | +1.0 \[+0.6, +1.4\] |
+
+Three things come out of this:
+
+1. **Big wins don't come before first parlays more than usual.** Only 11% of parlay starters had a big win in the two months before, which is no more than you'd expect by chance.
+2. **The parlay effect is just as large without a win.** For the 89% of parlay starters with no recent big win, longshot share still rises 2.0 points.
+3. **Wins do matter a bit on their own.** People who never buy parlays get about 1 point riskier after a big win. That's the house-money effect, and it's real, but it's about half the parlay effect and it doesn't explain it.
+
+Using a stricter definition (profit at least $250 and twice normal monthly spending) gives the same answers: +2.0 for parlay starters with no recent win and +1.1 after wins for people who never buy parlays.
+
+Two limits. Profit misses sales in non-sports markets, so some wins are missed. And this rules out only one alternative explanation. Others, like a change in someone's job or mood, can't be seen in this data.
+
+### Is it just trying something new?
+
+Another worry is that a first parlay is just one example of someone branching out, and that anyone who tries a new kind of market starts swinging bigger everywhere. To check, I ran the same test on a different "first": the first month a wallet put $20 or more into a market that isn't a single game (politics, crypto, season-long futures and so on). I only counted wallets that had none of those in their first month. Think of it as a placebo pill in a drug trial: if the fake pill works as well as the real one, the real one isn't doing anything special.
+
+|  | Wallets | Change in longshot share (points) |
+| --- | --- | --- |
+| First parlay (for comparison) | 1,521 | **+2.0 \[+1.4, +2.8\]** |
+| First other new market, wallets that never bought a parlay | 904 | −0.8 \[−1.6, −0.02\] |
+| First other new market, all wallets, at least 3 months from any first parlay | 1,093 | −0.9 \[−1.6, −0.2\] |
+
+**The placebo does nothing, or slightly the opposite.** Trying a new kind of market doesn't make people riskier in single games. If anything they get a little less risky, perhaps because some of their attention and money moves elsewhere. So the jump after a first parlay is about parlays, not about branching out. One caveat: "other markets" is a broad bucket, so this is a rough placebo.
+
+### Do heavier parlay users shift more?
+
+If parlays cause the shift, people who use them more should shift more, the way a bigger dose of a drug should have a bigger effect. I split parlay starters into three equal groups by how much they used parlays in their first three months, measured three ways.
+
+| Measured by | Light third | Middle third | Heavy third | Heavy minus light |
+| --- | --- | --- | --- | --- |
+| Number of parlays | 1–4: +1.5 \[+0.3, +2.8\] | 4–19: +1.4 \[+0.3, +2.5\] | 19+: +3.2 \[+2.1, +4.5\] | +1.7 \[−0.1, +3.5\] |
+| Parlay dollars | up to $105: +1.4 \[+0.4, +2.5\] | $106–902: +2.3 \[+1.1, +3.6\] | $903+: +2.4 \[+1.3, +3.6\] | — |
+| Parlay dollars as a share of single-game dollars | up to 1%: +1.1 \[+0.3, +2.0\] | 1–9%: +1.3 \[+0.3, +2.4\] | over 9%: +3.6 \[+2.2, +5.2\] | **+2.5 \[+0.8, +4.2\]** |
+
+**Yes.** The clearest pattern is when parlays are a bigger part of someone's betting. People whose parlay spending is more than 9% of their single-game spending shift +3.6 points, about three times the +1.1 of people who only dabble, and that gap is clearly above zero. Counting parlays shows the same pattern, though there the gap between heaviest and lightest just misses the usual bar. The shift doesn't climb smoothly: the light and middle groups look alike and the heavy third pulls away.
+
+This fits parlays causing the shift, but doesn't prove it. Heavy parlay users may differ in other ways, and how many parlays someone buys is partly a result of the same taste for long odds.
+
+### Test D: do big combos push their legs' prices?
+
+This is the hedging check. If whoever sells a big combo covers it by buying the legs, the legs' prices should rise right after the combo is bought.
+
+**No sign of it on either exchange.**
+
+- **Kalshi:** 131 combos of $300 or more from 24 sample hours (Oct 18 – Dec 9, 2026), with 827 legs. For legs whose price was steady in the hour before (mostly games not yet started), the bought side moved +0.05¢ in the 15 minutes after the combo (95% range −0.37 to +0.48) and −0.07¢ after 30 minutes. For combos of $1,000 or more, −0.17¢ after 15 minutes (range −1.15 to +0.72). Including legs already in play, prices drifted toward the buyer's side by about the same amount before the purchase as after it. Buyers pick legs that are already moving their way, but nothing extra happens at the moment of the purchase.
+- **Polymarket:** 795 combos of $100 or more bought Oct 20 – Dec 10, 2026, by the sampled wallets. That's the only stretch where Polymarket keeps 5-minute price history. For legs whose game started at least an hour after the purchase (1,312 legs), the bought side moved −0.01¢ after 15 minutes (range −0.03 to +0.01) and −0.03¢ after 30 minutes. For combos of $500 or more, the move was −0.02¢ (range −0.07 to +0.03).
+
+These are tight ranges around zero. Even large combos don't leave a footprint on their legs' prices, so if combo sellers hedge, they do it in a way that doesn't move prices, or not at all.
+
+Code for these tests runs in the browser (both exchanges block the server I work from): `browser/polymarket_wallet_risk_big.js` (Tests A–C, larger sample, big-win check, placebo and dose checks in robust()), `browser/polymarket_wallet_risk.js` (first run and Test D on Polymarket) and `browser/kalshi_combo_leg_drift.js`. Results: `data/risky_gamblers_results_big.json` and `data/risky_gamblers_results.json`.
+
+## What it means for the transmission story
+
+The motive is plain: a fee-only exchange earns about three times as much fee per dollar on a cheap contract as on an even-money one, and combos are mostly cheap contracts. The question here was how a platform-wide longshot bias could spread once those products exist. There are two possible routes:
+
+1. **Price links.** Combo buyers push money into single games, or market makers hedge their combo exposure there, and that moves single-game prices toward longshots.
+2. **A shared crowd.** Longshot products attract people who like longshots, and those same people also bet single games, bringing their taste with them.
+
+The data point to the second route, with a twist. Combos don't seem to draw in a riskier kind of person: newcomers after the launch look like everyone else. But people who start buying combos then take about 45% more longshots in single games, and most of that shift comes with the first parlay rather than before it. Meanwhile there's no sign that combos move single-game prices directly: big combos leave no footprint on their legs, and the late-game price change is mixed. A fair summary is that combos spread longshot taste through the people who use them, not through prices. The money involved is small next to the overpricing already there late in games.
+
+## Limits
+
+- **No causal test.** Combos launched alongside a lot of other growth (new users, new sports, marketing). Year-over-year comparisons can't separate those.
+- **People and prices tests are Polymarket only.** Kalshi wallets aren't public, and Kalshi's 2025 late-game quotes were unusable because markets stayed open long after games ended with quotes stuck at 0/1.
+- **Single-game longshots are small money.** Even a real crowd effect touches about 2% of single-game dollars.
+- **Wallets aren't people.** One person can use several wallets, which could blur the gap between the two groups either way.
+
+The open question is whether the shift in Test C is caused by combos or just happens at the same time. A big win, the most obvious alternative, doesn't explain it, a first bet in some other new kind of market shows no such jump, and heavier parlay users shift more. Those make a causal story more likely, but a cleaner test would use people who were nudged into a first parlay by something outside their control, such as a promotion or a product change that showed combos to some users and not others.

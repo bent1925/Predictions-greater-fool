@@ -395,5 +395,133 @@
     ]
    }
   }
+ },
+ "robustness": {
+  "note": "Percentage-point change in single-game longshot (<20c) share, months +1..+3 vs -3..-1, relative to never-parlay wallets in the same month; 95% wallet-bootstrap CIs (1000 draws). Novelty event = first month with >=$20 of non-single-game buys (politics, crypto, futures etc.), for wallets whose first active month had none. Dose measured over months E..E+2; share = parlay $ / single-game $.",
+  "novelty_noparlay": {
+   "n": 904,
+   "est": -0.77,
+   "ci": [
+    -1.55,
+    -0.02
+   ]
+  },
+  "novelty_all_away_from_parlay": {
+   "n": 1093,
+   "est": -0.87,
+   "ci": [
+    -1.59,
+    -0.17
+   ]
+  },
+  "parlay_all": {
+   "n": 1521,
+   "est": 2.02,
+   "ci": [
+    1.38,
+    2.76
+   ]
+  },
+  "dose_count": [
+   {
+    "range": "1-4 parlays",
+    "n": 507,
+    "est": 1.49,
+    "ci": [
+     0.34,
+     2.75
+    ]
+   },
+   {
+    "range": "4-19",
+    "n": 507,
+    "est": 1.38,
+    "ci": [
+     0.3,
+     2.46
+    ]
+   },
+   {
+    "range": "19+",
+    "n": 507,
+    "est": 3.19,
+    "ci": [
+     2.05,
+     4.48
+    ]
+   }
+  ],
+  "dose_count_hi_minus_lo": {
+   "est": 1.7,
+   "ci": [
+    -0.06,
+    3.46
+   ]
+  },
+  "dose_dollars": [
+   {
+    "range": "$0-105",
+    "n": 507,
+    "est": 1.39,
+    "ci": [
+     0.35,
+     2.5
+    ]
+   },
+   {
+    "range": "$106-902",
+    "n": 507,
+    "est": 2.33,
+    "ci": [
+     1.07,
+     3.56
+    ]
+   },
+   {
+    "range": "$903+",
+    "n": 507,
+    "est": 2.35,
+    "ci": [
+     1.32,
+     3.59
+    ]
+   }
+  ],
+  "dose_share": [
+   {
+    "range": "<=1% of single-game $",
+    "n": 507,
+    "est": 1.13,
+    "ci": [
+     0.31,
+     2.01
+    ]
+   },
+   {
+    "range": "1-9%",
+    "n": 507,
+    "est": 1.32,
+    "ci": [
+     0.32,
+     2.35
+    ]
+   },
+   {
+    "range": ">9%",
+    "n": 507,
+    "est": 3.62,
+    "ci": [
+     2.2,
+     5.17
+    ]
+   }
+  ],
+  "dose_share_hi_minus_lo": {
+   "est": 2.49,
+   "ci": [
+    0.78,
+    4.17
+   ]
+  }
  }
 }

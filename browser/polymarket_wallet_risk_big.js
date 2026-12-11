@@ -203,3 +203,38 @@ window.wintest = function (mult = 1, minAmt = 100, nb = 400) {
   return out;
 };
 // Doc numbers: wintest(1, 100) and wintest(2, 250)
+
+// ---- Robustness checks (Dec 11 2026) ----
+// 1. Novelty placebo: does a first bet in a NEW non-single-game market (politics, crypto, futures...)
+//    raise longshot share the way a first parlay does? Same event-study math as the parlay test.
+// 2. Dose-response: among parlay adopters, do heavier parlay users (count, dollars, dollars relative
+//    to single-game dollars over months E..E+2) shift more?
+// Run: window.ROB = robust(1000)
+function robust(nb=400){
+ const ML=[];for(let y=2024,m=1;y<2027;){ML.push(`${y}-${String(m).padStart(2,'0')}`);m++;if(m==13){m=1;y++;}} const mi=k=>ML.indexOf(k);
+ const mean=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:NaN;
+ const boot=(u,fn,n=nb)=>{const r=[];for(let i=0;i<n;i++){const s=[];for(let j=0;j<u.length;j++)s.push(u[Math.floor(Math.random()*u.length)]);r.push(fn(s));}r.sort((a,b)=>a-b);return [r[Math.floor(n*0.025)],r[Math.floor(n*0.975)]];};
+ const f2=x=>(100*x).toFixed(2);
+ const Ws=[];
+ for(const [w,R] of Object.entries(H.res)){ if(R.cap||R.fail)continue; let B=0; for(const x of Object.values(R.m))B+=x.b.reduce((a,b)=>a+b,0); if(B<50)continue;
+  const ks=Object.keys(R.m).sort(); let fc=null; for(const k of ks) if(R.m[k].cb>0){fc=k;break;}
+  // first month with a non-single-game buy >= $20, only if the wallet's first active month had none
+  let fo=null; const firstActive=ks.find(k=>{const x=R.m[k];return x.b.reduce((a,c)=>a+c,0)+x.o>0;}); if(firstActive && R.m[firstActive].o<20){ for(const k of ks) if(R.m[k].o>=20){fo=k;break;} }
+  const months={}; for(const [k,x] of Object.entries(R.m)){const b=x.b.reduce((a,c)=>a+c,0); if(b>=20&&mi(k)>=0) months[k]=(x.b[0]+x.b[1])/b;}
+  Ws.push({fc,fo,months,m:R.m});
+ }
+ const ctrl={}; for(const k of ML) ctrl[k]=mean(Ws.filter(W=>!W.fc&&W.months[k]!=null).map(W=>W.months[k]));
+ const effect=(W,E)=>{ const r={}; for(const k of [-3,-2,-1,1,2,3]){ const m=ML[E+k]; if(m&&W.months[m]!=null&&!isNaN(ctrl[m])) r[k]=W.months[m]-ctrl[m]; } const pre=[-3,-2,-1].filter(k=>r[k]!=null), post=[1,2,3].filter(k=>r[k]!=null); if(!pre.length||!post.length) return null; return mean(post.map(k=>r[k]))-mean(pre.map(k=>r[k])); };
+ const S=a=>({n:a.length,est:f2(mean(a)),ci:boot(a,mean).map(f2)});
+ const out={};
+ const p1=[]; for(const W of Ws){ if(W.fc||!W.fo)continue; const e=effect(W,mi(W.fo)); if(e!=null)p1.push(e);} out.novelty_noparlay=S(p1);
+ const p2=[]; for(const W of Ws){ if(!W.fo)continue; if(W.fc && Math.abs(mi(W.fc)-mi(W.fo))<=3) continue; const e=effect(W,mi(W.fo)); if(e!=null)p2.push(e);} out.novelty_all_away_from_parlay=S(p2);
+ const ad=[]; for(const W of Ws){ if(!W.fc)continue; const E=mi(W.fc); const e=effect(W,E); if(e==null)continue; const cnt=[0,1,2].reduce((s,k)=>s+((W.m[ML[E+k]]||{}).cb||0),0); const dol=[0,1,2].reduce((s,k)=>s+((W.m[ML[E+k]]||{}).cc||0),0); const sg=[0,1,2].reduce((s,k)=>{const x=W.m[ML[E+k]]; return s+(x?x.b.reduce((a,c)=>a+c,0):0);},0); ad.push({e,cnt,dol,rel:dol/Math.max(sg,1)}); }
+ out.parlay_all=S(ad.map(a=>a.e));
+ const terc=(key)=>{ const s=ad.slice().sort((a,b)=>a[key]-b[key]); const n=s.length; const g=[s.slice(0,Math.floor(n/3)),s.slice(Math.floor(n/3),Math.floor(2*n/3)),s.slice(Math.floor(2*n/3))]; return g.map(x=>({range:[x[0][key],x[x.length-1][key]].map(v=>Math.round(v*100)/100),...S(x.map(a=>a.e))})); };
+ out.dose_count=terc('cnt'); out.dose_dollars=terc('dol'); out.dose_share=terc('rel');
+ const hiLo=(key)=>{ const s=ad.slice().sort((a,b)=>a[key]-b[key]); const n=s.length; const lo=s.slice(0,Math.floor(n/3)).map(a=>a.e), hi=s.slice(Math.floor(2*n/3)).map(a=>a.e);
+  return {est:f2(mean(hi)-mean(lo)),ci:boot([...lo.map(x=>[0,x]),...hi.map(x=>[1,x])],u=>mean(u.filter(x=>x[0]).map(x=>x[1]))-mean(u.filter(x=>!x[0]).map(x=>x[1]))).map(f2)}; };
+ out.dose_count_hi_minus_lo=hiLo('cnt'); out.dose_share_hi_minus_lo=hiLo('rel');
+ return out;
+}

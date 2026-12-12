@@ -456,5 +456,163 @@
    }
   },
   "notes": "Fade = buy the favorite when the other side is 3-20c (bid/ask mid, spread <=5c). net = won - favorite ask - Kalshi taker fee 0.07P(1-P), cents per contract; mid = won - favorite mid, no fee. 'end-X' = X min before the game's actual end (known only afterwards: last minute with mid between 2c and 98c, or Polymarket end for playoffs). 'clock-X' = start + median game length - X min (knowable live). Start = Kalshi expected_expiration_time - 3h (regular season) or Polymarket gameStartTime (playoffs). 95% ranges from 2000 game resamples."
+ },
+ "game_clock_espn": {
+  "games": 672,
+  "NBA games": 307,
+  "NBA OT share": 0.049,
+  "NHL games": 365,
+  "NHL OT share": 0.197,
+  "NBA clock 6min left": {
+   "n": 92,
+   "price": 10.3,
+   "winPct": 9.8,
+   "wmp": -0.52,
+   "ci": [
+    -6.55,
+    5.36
+   ],
+   "fadeNet": -0.64,
+   "fadeCi": [
+    -6.71,
+    5.4
+   ]
+  },
+  "NBA clock 3min left": {
+   "n": 65,
+   "price": 9.6,
+   "winPct": 9.2,
+   "wmp": -0.32,
+   "ci": [
+    -6.29,
+    6.07
+   ],
+   "fadeNet": -0.77,
+   "fadeCi": [
+    -6.75,
+    5.76
+   ]
+  },
+  "NBA clock 1min left": {
+   "n": 60,
+   "price": 9.3,
+   "winPct": 6.7,
+   "wmp": -2.61,
+   "ci": [
+    -7.85,
+    3.48
+   ],
+   "fadeNet": 1.49,
+   "fadeCi": [
+    -4.7,
+    6.67
+   ]
+  },
+  "NBA hindsight end-15": {
+   "n": 90,
+   "price": 9.7,
+   "winPct": 3.3,
+   "wmp": -6.38,
+   "ci": [
+    -9.69,
+    -2.56
+   ],
+   "fadeNet": 5.29,
+   "fadeCi": [
+    1.36,
+    8.56
+   ]
+  },
+  "NBA hindsight end-5": {
+   "n": 60,
+   "price": 9.9,
+   "winPct": 1.7,
+   "wmp": -8.2,
+   "ci": [
+    -10.56,
+    -3.55
+   ],
+   "fadeNet": 7.04,
+   "fadeCi": [
+    2.54,
+    9.34
+   ]
+  },
+  "NHL clock 10min left": {
+   "n": 161,
+   "price": 10.9,
+   "winPct": 9.3,
+   "wmp": -1.57,
+   "ci": [
+    -5.55,
+    3.2
+   ],
+   "fadeNet": 0.35,
+   "fadeCi": [
+    -4.33,
+    4.51
+   ]
+  },
+  "NHL clock 5min left": {
+   "n": 145,
+   "price": 11.9,
+   "winPct": 12.4,
+   "wmp": 0.56,
+   "ci": [
+    -5.41,
+    5.46
+   ],
+   "fadeNet": -1.79,
+   "fadeCi": [
+    -6.69,
+    4.16
+   ]
+  },
+  "NHL clock 2min left": {
+   "n": 131,
+   "price": 9.1,
+   "winPct": 6.9,
+   "wmp": -2.24,
+   "ci": [
+    -5.81,
+    2.34
+   ],
+   "fadeNet": 0.98,
+   "fadeCi": [
+    -3.59,
+    4.58
+   ]
+  },
+  "NHL hindsight end-15": {
+   "n": 158,
+   "price": 11.3,
+   "winPct": 10.8,
+   "wmp": -0.54,
+   "ci": [
+    -4.74,
+    5.1
+   ],
+   "fadeNet": -0.65,
+   "fadeCi": [
+    -6.36,
+    3.6
+   ]
+  },
+  "NHL hindsight end-5": {
+   "n": 111,
+   "price": 9.3,
+   "winPct": 0.9,
+   "wmp": -8.43,
+   "ci": [
+    -9.84,
+    -6.38
+   ],
+   "fadeNet": 7.14,
+   "fadeCi": [
+    5.04,
+    8.52
+   ]
+  },
+  "notes": "Kalshi NBA/NHL regular season Oct 20-Dec 10 2026 matched to ESPN play-by-play (site.api.espn.com summary, play wallclock). Clock moment = first play with <= X remaining in the 4th quarter (NBA) / 3rd period (NHL). Hindsight = X min before ESPN's last play. Cheap side = Kalshi bid/ask mid 3-20c, spread <= 5c. wmp = won - price (cents). fadeNet = buy favorite at ask, minus 0.07P(1-P) fee. 95% ranges: 2000 game resamples."
  }
 }

@@ -191,3 +191,46 @@ function rsAnalyze() {
   }
   return out;
 }
+
+// ---------- Real game clock from ESPN play-by-play ----------
+// site.api.espn.com is fetchable from the kalshi.com tab. Each play has a wallclock (time of day).
+// NBA clock counts down (720 -> 0 per quarter); NHL clock counts up (0 -> 1200 per period).
+window.ESP = window.ESP || { sb: {}, pbp: {} };
+async function espPull() {
+  const sp = { NBA: 'basketball/nba', NHL: 'hockey/nhl' }, days = [];
+  for (let d = Date.UTC(2026, 9, 19); d <= Date.UTC(2026, 11, 11); d += 86400000) days.push(new Date(d).toISOString().slice(0, 10).replace(/-/g, ''));
+  const jobs = []; for (const lg of ['NBA', 'NHL']) for (const d of days) jobs.push([lg, d]); let i = 0;
+  const w1 = async () => { while (i < jobs.length) { const [lg, d] = jobs[i++]; const s = await getJSON(`https://site.api.espn.com/apis/site/v2/sports/${sp[lg]}/scoreboard?dates=${d}`);
+    for (const ev of (s && s.events) || []) { const c = ev.competitions[0]; ESP.sb[ev.id] = { lg, date: Date.parse(ev.date) / 1000, teams: c.competitors.map(x => x.homeAway + ':' + x.team.abbreviation) }; } } };
+  await Promise.all([w1(), w1(), w1(), w1()]);
+  // match: same league, ESPN start within 20 min of Kalshi start, a team code overlaps (first 2 letters)
+  const sbl = Object.entries(ESP.sb); ESP.match = {};
+  for (const [e, v] of Object.entries(RS)) { if (typeof v != 'object') continue; const lg = e.slice(2, 5), codes = e.split('-')[1].slice(7);
+    const c = sbl.filter(([id, s]) => s.lg == lg && Math.abs(s.date - v.start) <= 1200 && s.teams.some(t => codes.includes(t.split(':')[1].slice(0, 2))));
+    if (c.length == 1) ESP.match[e] = c[0][0]; }
+  const ids = Object.entries(ESP.match); let j = 0;
+  const toS = s => { if (!s) return null; const p = String(s).split(':'); return p.length == 2 ? (+p[0]) * 60 + (+p[1]) : +p[0]; };
+  const w2 = async () => { while (j < ids.length) { const [e, id] = ids[j++]; const lg = e.slice(2, 5);
+    const d = await getJSON(`https://site.api.espn.com/apis/site/v2/sports/${sp[lg]}/summary?event=${id}`); if (!d || !d.plays) { ESP.pbp[e] = 'fail'; continue; }
+    ESP.pbp[e] = d.plays.filter(x => x.wallclock && x.period && x.period.number >= (lg == 'NBA' ? 4 : 3))
+      .map(x => [Date.parse(x.wallclock) / 1000, x.period.number, toS(x.clock && x.clock.displayValue), x.homeScore, x.awayScore]); } };
+  await Promise.all([w2(), w2(), w2(), w2()]); ESP.done = true;
+}
+function clockAnalyze() { // cheap side (3-20c) at fixed game-clock moments vs X min before the actual end
+  const q = (c, T) => { let r = null; for (const x of c) { if (x[0] > T) break; if (x[1] != null && x[2] != null) r = [x[1], x[2]]; } return r; };
+  const rnd = lcg(11);
+  const rowAt = (v, T) => { const qq = q(v.q, T); if (!qq) return null; const [bid, ask] = qq; if (ask - bid > 0.05) return null;
+    const mid = (bid + ask) / 2, c1 = mid < 0.5, lp = c1 ? mid : 1 - mid; if (lp < 0.03 || lp > 0.2) return null;
+    const won = (c1 ? v.res == 'yes' : v.res == 'no') ? 100 : 0, cost = (c1 ? 1 - bid : ask) * 100;
+    return { lp: lp * 100, longWon: won, wmp: won - lp * 100, net: (100 - won) - cost - 7 * (cost / 100) * (1 - cost / 100) }; };
+  const boot = (rows, k) => { const b = []; for (let i = 0; i < 2000; i++) b.push(mean(rows.map(() => rows[Math.floor(rnd() * rows.length)][k]))); b.sort((x, y) => x - y); return [b[50], b[1949]]; };
+  const summ = rows => ({ n: rows.length, price: mean(rows.map(r => r.lp)), winPct: mean(rows.map(r => r.longWon)), wmp: mean(rows.map(r => r.wmp)), ci: boot(rows, 'wmp'), fadeNet: mean(rows.map(r => r.net)), fadeCi: boot(rows, 'net') });
+  const out = {}, games = Object.entries(ESP.pbp).filter(([e, p]) => Array.isArray(p) && p.length && typeof RS[e] == 'object' && (RS[e].res == 'yes' || RS[e].res == 'no'));
+  const cps = { NBA: [[4, 360], [4, 180], [4, 60]], NHL: [[3, 600], [3, 300], [3, 120]] };
+  for (const lg of ['NBA', 'NHL']) { const G = games.filter(([e]) => e.slice(2, 5) == lg);
+    for (const [per, X] of cps[lg]) { const rows = [];
+      for (const [e, p] of G) { const pl = p.find(x => x[1] == per && x[2] != null && (lg == 'NBA' ? x[2] : 1200 - x[2]) <= X); if (!pl) continue; const r = rowAt(RS[e], pl[0]); if (r) rows.push(r); }
+      out[`${lg} clock ${X / 60}min left`] = summ(rows); }
+    for (const m of [15, 5]) { const rows = []; for (const [e, p] of G) { const r = rowAt(RS[e], p[p.length - 1][0] - m * 60); if (r) rows.push(r); } out[`${lg} hindsight end-${m}`] = summ(rows); } }
+  return out;
+}

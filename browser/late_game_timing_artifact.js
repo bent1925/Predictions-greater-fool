@@ -1,0 +1,94 @@
+// Is late-game miscalibration in Kalshi sports markets a timing artifact?
+// Replicates Moshrefi (arXiv 2607.14430), which buckets trades by time-to-expiry (market close
+// minus trade time; Kalshi closes game markets when the game ends), then re-buckets the same
+// trades by the real game state from ESPN play-by-play (each play has a wallclock).
+// Run on a https://kalshi.com tab in the built-in browser (fetch to api.elections.kalshi.com and
+// site.api.espn.com works from there).
+//
+// "Trades" are 1-minute candles with volume > 0: price = the minute's last trade, weight = contracts.
+
+const KB = 'https://api.elections.kalshi.com/trade-api/v2';
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+async function getJSON(u) { for (let t = 0; t < 5; t++) { try { const r = await fetch(u); if (r.ok) return await r.json(); } catch (e) {} await sleep(2000); } return null; }
+const ESPN = { NBA: 'basketball/nba', NHL: 'hockey/nhl', MLB: 'baseball/mlb' };
+const toSec = s => { if (!s) return null; const p = String(s).split(':'); return p.length == 2 ? (+p[0]) * 60 + (+p[1]) : +p[0]; };
+
+// ---- 1. Kalshi markets Mar 1 - May 15 2026 (her sample period), historical endpoints ----
+window.MO = { mk: {}, c: {}, st: {} };
+async function moPull() {
+  const lo = Date.parse('2026-03-01T00:00:00Z') / 1000, hi = Date.parse('2026-05-16T12:00:00Z') / 1000;
+  for (const s of ['KXNBAGAME', 'KXNHLGAME', 'KXMLBGAME']) { let cur = '', stop = false;
+    while (!stop) { const r = await getJSON(`${KB}/historical/markets?series_ticker=${s}&limit=1000${cur ? '&cursor=' + cur : ''}`); if (!r || !r.markets) break;
+      for (const m of r.markets) { const c = Date.parse(m.close_time) / 1000; if (c < lo) { stop = true; continue; } if (c >= hi) continue;
+        MO.mk[m.ticker] = { e: m.event_ticker, close: c, exp: Date.parse(m.expected_expiration_time) / 1000, res: m.result, v: +m.volume_fp || 0 }; }
+      cur = r.cursor; if (!cur) break; } }
+  const list = Object.keys(MO.mk); let i = 0;
+  const w = async () => { while (i < list.length) { const t = list[i++], m = MO.mk[t];
+    const r = await getJSON(`${KB}/historical/markets/${t}/candlesticks?start_ts=${m.exp - 4 * 3600}&end_ts=${m.close + 60}&period_interval=1`);
+    MO.c[t] = r && r.candlesticks ? r.candlesticks.map(k => [k.end_period_ts, +k.volume > 0 && k.price && k.price.close != null ? +k.price.close : null, +k.volume || 0]) : 'fail'; } };
+  await Promise.all([w(), w(), w(), w(), w()]);
+}
+
+// ---- 2. ESPN play-by-play, matched by league + start (Kalshi expected_expiration_time - 3h, +/-20 min) + team code ----
+window.ME = { sb: {}, pbp: {}, match: {} };
+async function mePull() {
+  const days = []; for (let d = Date.UTC(2026, 1, 28); d <= Date.UTC(2026, 4, 16); d += 86400000) days.push(new Date(d).toISOString().slice(0, 10).replace(/-/g, ''));
+  const jobs = []; for (const lg of ['NBA', 'NHL', 'MLB']) for (const d of days) jobs.push([lg, d]); let i = 0;
+  const w1 = async () => { while (i < jobs.length) { const [lg, d] = jobs[i++]; const s = await getJSON(`https://site.api.espn.com/apis/site/v2/sports/${ESPN[lg]}/scoreboard?dates=${d}`);
+    for (const ev of (s && s.events) || []) { const c = ev.competitions[0]; ME.sb[ev.id] = { lg, date: Date.parse(ev.date) / 1000, teams: c.competitors.map(x => x.homeAway + ':' + x.team.abbreviation) }; } } };
+  await Promise.all([w1(), w1(), w1(), w1()]);
+  const evs = {}; for (const m of Object.values(MO.mk)) evs[m.e] = m; const sbl = Object.entries(ME.sb);
+  for (const [e, m] of Object.entries(evs)) { const lg = e.slice(2, 5), codes = e.split('-')[1].replace(/^\d\d[A-Z]{3}\d\d(\d{4})?/, ''), start = m.exp - 3 * 3600;
+    let c = sbl.filter(([id, s]) => s.lg == lg && Math.abs(s.date - start) <= 1200 && s.teams.some(t => codes.includes(t.split(':')[1].slice(0, 2))));
+    if (c.length > 1) c = c.filter(([id, s]) => s.teams.every(t => codes.includes(t.split(':')[1].slice(0, 2))));
+    if (c.length == 1) ME.match[e] = c[0][0]; }
+  const ids = Object.entries(ME.match); let j = 0;
+  const w = async () => { while (j < ids.length) { const [e, id] = ids[j++], lg = e.slice(2, 5);
+    const d = await getJSON(`https://site.api.espn.com/apis/site/v2/sports/${ESPN[lg]}/summary?event=${id}`); if (!d || !d.plays) { ME.pbp[e] = 'fail'; continue; }
+    ME.pbp[e] = lg == 'MLB'
+      ? d.plays.filter(x => x.wallclock && x.period && x.period.number >= 7).map(x => [Date.parse(x.wallclock) / 1000, x.period.number, x.period.type == 'Top' ? 0 : x.period.type == 'Bottom' ? 1 : 2, x.outs])
+      : d.plays.filter(x => x.wallclock && x.period && x.period.number >= (lg == 'NBA' ? 4 : 3)).map(x => [Date.parse(x.wallclock) / 1000, x.period.number, toSec(x.clock && x.clock.displayValue)]); } };
+  await Promise.all([w(), w(), w(), w()]);
+}
+
+// ---- 3. Game state at a time T (last play at or before T) ----
+// NBA clock counts down within a quarter; NHL clock counts up (0 -> 1200); college basketball counts down per half.
+// 'final stretch' = last 5 min of regulation (NBA 4th, NHL 3rd, CBB 2nd half) or the 9th inning (MLB).
+function gameState(lg, p, T) {
+  if (!Array.isArray(p) || !p.length) return null; if (T > p[p.length - 1][0]) return 'after final play';
+  let last = null; for (const x of p) { if (x[0] > T) break; last = x; } if (!last) return 'earlier';
+  const regEnd = { NBA: 4, NHL: 3, MLB: 9, CBB: 2 }[lg]; if (last[1] > regEnd) return 'overtime';
+  if (lg == 'MLB') return last[1] == 9 ? 'final stretch' : 'rest of final period';
+  const rem = lg == 'NHL' ? 1200 - last[2] : last[2];
+  return rem <= 300 ? 'final stretch' : 'rest of final period';
+}
+function tradeRows(MK, C, PBP, lgOf) { // [game, league, price, contracts, won, minutesToClose, gameState]
+  const rows = [];
+  for (const [t, m] of Object.entries(MK)) { const c = C[t]; if (!Array.isArray(c) || (m.res != 'yes' && m.res != 'no')) continue;
+    const lg = lgOf(t), p = PBP[m.e], won = m.res == 'yes' ? 1 : 0;
+    for (const k of c) { if (k[1] == null || !k[2]) continue; const pr = k[1]; if (pr <= 0.005 || pr >= 0.995) continue;
+      const tte = (m.close - k[0]) / 60; if (tte < 0) continue;
+      rows.push([m.e, lg, pr, k[2], won, tte, Array.isArray(p) ? gameState(lg, p, k[0]) : 'no pbp']); } }
+  return rows;
+}
+// Platt slope: contract-weighted logistic regression of outcome on logit(price). 1 = calibrated; >1 = step-like (cheap overpriced, dear underpriced).
+function platt(R) { const X = R.map(r => Math.log(r[2] / (1 - r[2]))); let a = 0, b = 1;
+  for (let it = 0; it < 25; it++) { let g0 = 0, g1 = 0, h00 = 0, h01 = 0, h11 = 0;
+    for (let i = 0; i < R.length; i++) { const w = R[i][3], x = X[i], y = R[i][4], p = 1 / (1 + Math.exp(-(a + b * x))), s = p * (1 - p) * w;
+      g0 += w * (y - p); g1 += w * (y - p) * x; h00 += s; h01 += s * x; h11 += s * x * x; }
+    const det = h00 * h11 - h01 * h01; if (!det) break; a += (h11 * g0 - h01 * g1) / det; b += (-h01 * g0 + h00 * g1) / det; }
+  return b; }
+function cheapGap(R) { let v = 0, s = 0; for (const r of R) { if (r[2] < 0.03 || r[2] > 0.2) continue; v += r[3]; s += r[3] * (r[4] - r[2]); } return v ? 100 * s / v : null; }
+function summarize(R, nb = 200) { // with game-bootstrap 95% ranges
+  const byG = {}; for (const r of R) (byG[r[0]] = byG[r[0]] || []).push(r); const G = Object.values(byG);
+  let s = 3; const rnd = () => { s = (s * 1103515245 + 12345) % 2147483648; return s / 2147483648; };
+  const cg = [], sl = []; for (let i = 0; i < nb; i++) { const rr = []; for (let j = 0; j < G.length; j++) rr.push(...G[Math.floor(rnd() * G.length)]); cg.push(cheapGap(rr)); sl.push(platt(rr)); }
+  cg.sort((a, b) => a - b); sl.sort((a, b) => a - b); const q = (a, f) => a[Math.floor(f * (a.length - 1))];
+  return { games: G.length, trades: R.length, cheapGap: cheapGap(R), cheapCi: [q(cg, .025), q(cg, .975)], slope: platt(R), slopeCi: [q(sl, .025), q(sl, .975)] };
+}
+// usage: const R = tradeRows(MO.mk, MO.c, ME.pbp, t => t.slice(2, 5));
+//   summarize(R.filter(r => r[1] == 'NHL' && r[5] < 10))            // her timing: last 10 min before close
+//   summarize(R.filter(r => r[1] == 'NHL' && r[6] == 'final stretch')) // real game clock
+// College basketball (Nov 3 - Dec 10 2026, live endpoints /markets?series_ticker=KXNCAAMBGAME&status=settled
+// and /series/KXNCAAMBGAME/markets/{t}/candlesticks with *_dollars / volume_fp fields; ESPN
+// mens-college-basketball scoreboard groups=50; matched by start window and team names) uses the same functions with lg 'CBB'.

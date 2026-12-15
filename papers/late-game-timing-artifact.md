@@ -6,7 +6,7 @@
 
 The estimated breakdown in calibration is much larger when “late” is defined by exchange close. In Kalshi NBA, NHL and MLB moneylines, a candle-based reconstruction recovers Moshrefi’s large distortion in the last ten minutes before exchange close. In the sample with ESPN play-by-play, contracts priced from 3¢ to 20¢ win about 8 percentage points less often than their prices imply in that window. In the final regulation window defined by the game clock or inning, the gaps are substantially smaller and imprecisely estimated. Men’s college basketball still shows a negative gap in the final regulation window, but the point estimate is similar to those in earlier bins.
 
-These comparisons weaken the interpretation that prices suddenly become less reliable at a point traders can identify live. On their own they do not separate selection from other differences between windows, such as the mix of games and prices. A paired test (Section 4) does: holding prices fixed at a live checkpoint, a window counted back from the actual finish keeps most eventual losers and almost no eventual winners, and that selection alone produces a gap of about −8 points from prices that were within about 1 to 3 points of right when quoted. This does not establish that late prices are well calibrated.
+These comparisons weaken the interpretation that prices suddenly become less reliable at a point traders can identify live. On their own they do not separate selection from other differences between windows, such as the mix of games and prices. A paired test (Section 4) does: holding prices fixed at a live checkpoint, a window counted back from the actual finish keeps most eventual losers and almost no eventual winners, and that selection alone produces a gap of about −8 points from prices that were within about 1 to 3 points of right when quoted. Section 5 shows the same for the exchange-close window itself: its cheap volume is almost all live play in the final minutes, closing delays do not differ by outcome, and among sides that were cheap in the final stretch (whose prices were about right overall) the window keeps losers at several times the rate of winners. This does not establish that late prices are well calibrated.
 
 ## Why the clock matters
 
@@ -83,6 +83,27 @@ The exchange-close filter points the same way (no eventual winner is kept in any
 What this shows: a window counted back from the finish keeps observations according to how the game turned out, and that selection by itself produces a gap of the size Moshrefi reports, using prices that were close to right when quoted. What it does not show: that every part of the close-time pattern is selection, or that late prices are well calibrated; the live-checkpoint samples are small (59 to 377 games per cell). College basketball keeps a negative gap of about 3 points at the live checkpoints.
 
 Checks done for this version: no basketball or hockey plays had a missing game clock (the code now treats a missing clock as unknown rather than 0:00); the bootstrap uses a standard seeded generator (mulberry32); an audit of the ESPN matches found 2 wrong MLB matches out of 1,468 (the other one-code matches were spelling differences such as WAS/WSH and AZ/ARI), too few to affect the tables. Of the 1,468 matched professional games, 1,461 have play-by-play and settled markets, and 1,455 have trades in the final regulation bin.
+
+## 5. Inside the exchange-close window
+
+Section 4 could check the exchange-close window directly only on a handful of observations, because Kalshi closed these markets a median 12 (NBA), 27 (NHL), 7 (MLB) and 1.5 (college) minutes after the final play. This section looks at that window itself.
+
+**What it contains.** Almost all of its 3¢–20¢ volume is from live play at the very end of games, not from after the final play: NBA 59% in the last minute of regulation, 33% with 1–5 minutes left, 8% overtime; NHL 93% with 1–5 minutes left; MLB 81% in the 9th inning and 15% in extra innings; college 62% in the last minute, 22% with 1–5 minutes left, 13% overtime. Under 1% comes from candles after the final play. So the window is, in practice, "the final minutes of the games that happened to close soon after they ended."
+
+**Does closing late depend on the outcome?** No sign of it. For sides that traded at 3¢–20¢ in the final stretch (last 5 minutes of regulation, or the 9th inning), the median gap between the final play and exchange close is about the same whether that side went on to win or lose: NBA 8.4 vs 11.0 minutes, NHL 27.3 vs 27.4, MLB 8.3 vs 7.3, college 1.5 vs 1.5. The exchange's closing delay adds noise to which games enter the window, but not a tilt toward losers.
+
+**Which of those sides does the window keep?** Same sides, same live prices (each side's average 3¢–20¢ price during the final stretch, one observation per side, unweighted):
+
+| | Sides cheap in the final stretch | Eventual winners | Window keeps winners | Window keeps losers | Gap, all sides | Gap, sides the window keeps | Difference [95% range] |
+|---|---|---|---|---|---|---|---|
+| NBA | 195 | 19 | 0% | 15% | +0.7 pp | −9.0 pp (26 sides, 0 wins) | −9.7 [−14.1, −6.0] |
+| NHL | 223 | 18 | 0% | 8% | −0.9 pp | −8.5 pp (17 sides, 0 wins) | −7.6 [−11.8, −4.1] |
+| MLB | 362 | 29 | 10% | 59% | −0.1 pp | −6.6 pp (200 sides, 3 wins) | −6.5 [−9.2, −3.9] |
+| College | 785 | 71 | 20% | 49% | 0.0 pp | −5.6 pp (364 sides, 14 wins) | −5.6 [−7.6, −3.5] |
+
+Across all sides that were cheap in the final stretch, prices were about right (gaps within 1 point of zero). The exchange-close window keeps losers at several times the rate of winners, and the sides it keeps show gaps of about −6 to −9 points, the size of the distortion in Table 1. The reason: a cheap side that comes back is no longer cheap by the time the game's last minutes arrive, and its comeback stretches the game, so its cheap moments fall before the window opens.
+
+(College basketball: weighted by contracts, as in Section 3, the final-stretch gap is −3.3 points; one observation per side, as here, it is 0.0. The weighted figure is pulled by a few heavily traded games.)
 
 ## Scope
 

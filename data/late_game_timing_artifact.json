@@ -635,5 +635,128 @@
     }
    }
   }
+ },
+ "inside_close_window": {
+  "notes": "Her window = candles ending in the last 10 min before Kalshi close. Composition = share of 3-20c contract volume by game state 30 s before the candle end (ESPN play-by-play). Retention: sides with any 3-20c trade in the final stretch (last 5 min of regulation; MLB 9th inning); price = their contract-weighted mean final-stretch price; kept = any of those final-stretch cheap trades fall inside her window. Gaps unweighted per side, 100*(won - price). Paired bootstrap over sides (2000, mulberry32).",
+  "composition": {
+   "NBA": {
+    "cheapContracts": 20367725,
+    "last 1 min": 0.592,
+    "1-5 min left": 0.333,
+    "overtime": 0.075,
+    "volWeightedMedianMinToFinalPlay": 6
+   },
+   "NHL": {
+    "cheapContracts": 1683904,
+    "1-5 min left": 0.933,
+    "last 1 min": 0.057,
+    "rest of final period": 0.01,
+    "volWeightedMedianMinToFinalPlay": 5.6
+   },
+   "MLB": {
+    "cheapContracts": 12681077,
+    "9th inning": 0.812,
+    "extra innings": 0.151,
+    "7th-8th": 0.029,
+    "after final play": 0.006,
+    "earlier": 0.001,
+    "volWeightedMedianMinToFinalPlay": 1.8
+   },
+   "CBB": {
+    "cheapContracts": 22632193,
+    "last 1 min": 0.622,
+    "1-5 min left": 0.224,
+    "overtime": 0.132,
+    "rest of 2nd half": 0.022,
+    "after final play": 0.0,
+    "volWeightedMedianMinToFinalPlay": 5.2
+   }
+  },
+  "retention": {
+   "NBA": {
+    "sides": 195,
+    "winners": 19,
+    "closeLagMin": {
+     "winners": 8.4,
+     "losers": 11
+    },
+    "keeps": {
+     "winners": 0,
+     "losers": 0.148
+    },
+    "gapAll": 0.72,
+    "gapKept": -9.01,
+    "nKept": 26,
+    "winsKept": 0,
+    "diff": -9.73,
+    "diffCi": [
+     -14.06,
+     -6.01
+    ]
+   },
+   "NHL": {
+    "sides": 223,
+    "winners": 18,
+    "closeLagMin": {
+     "winners": 27.3,
+     "losers": 27.4
+    },
+    "keeps": {
+     "winners": 0,
+     "losers": 0.083
+    },
+    "gapAll": -0.87,
+    "gapKept": -8.48,
+    "nKept": 17,
+    "winsKept": 0,
+    "diff": -7.61,
+    "diffCi": [
+     -11.77,
+     -4.06
+    ]
+   },
+   "MLB": {
+    "sides": 362,
+    "winners": 29,
+    "closeLagMin": {
+     "winners": 8.3,
+     "losers": 7.3
+    },
+    "keeps": {
+     "winners": 0.103,
+     "losers": 0.592
+    },
+    "gapAll": -0.07,
+    "gapKept": -6.56,
+    "nKept": 200,
+    "winsKept": 3,
+    "diff": -6.49,
+    "diffCi": [
+     -9.24,
+     -3.94
+    ]
+   },
+   "CBB": {
+    "sides": 785,
+    "winners": 71,
+    "closeLagMin": {
+     "winners": 1.5,
+     "losers": 1.5
+    },
+    "keeps": {
+     "winners": 0.197,
+     "losers": 0.49
+    },
+    "gapAll": 0.04,
+    "gapKept": -5.55,
+    "nKept": 364,
+    "winsKept": 14,
+    "diff": -5.59,
+    "diffCi": [
+     -7.63,
+     -3.52
+    ]
+   }
+  }
  }
 }

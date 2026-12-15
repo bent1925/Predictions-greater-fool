@@ -758,5 +758,577 @@
     ]
    }
   }
+ },
+ "robustness": {
+  "plan": "papers/timing-robustness-plan.md (committed before running)",
+  "simulation": [
+   {
+    "name": "Basketball, overtime=True, slow finish=True",
+    "end10": -3.927959235104321,
+    "live5": 0.1341596723970967,
+    "live3": -0.33560851904960026,
+    "all": -0.3461532295941039
+   },
+   {
+    "name": "Basketball, overtime=True, slow finish=False",
+    "end10": -0.8824141679410744,
+    "live5": 0.5466452473605263,
+    "live3": 0.9847874899303124,
+    "all": 0.00024544923060698665
+   },
+   {
+    "name": "Basketball, overtime=False, slow finish=True",
+    "end10": -2.3728698814258515,
+    "live5": -0.7386264619381342,
+    "live3": -0.735854826417788,
+    "all": 0.1062430134555356
+   },
+   {
+    "name": "Basketball, overtime=False, slow finish=False",
+    "end10": 0.17676913746297457,
+    "live5": 0.09493309005703526,
+    "live3": 0.20609575417327025,
+    "all": 0.5515091059360988
+   },
+   {
+    "name": "Hockey, overtime=True, slow finish=True",
+    "end10": -2.7814320305921,
+    "live5": -0.2662584860130768,
+    "live3": -0.22259023077699086,
+    "all": 0.10272645907370426
+   },
+   {
+    "name": "Hockey, overtime=True, slow finish=False",
+    "end10": -4.269697302724288,
+    "live5": 0.564627307561931,
+    "live3": 0.3955925312796954,
+    "all": 0.6523592260896203
+   },
+   {
+    "name": "Hockey, overtime=False, slow finish=True",
+    "end10": 4.125179291371514,
+    "live5": -0.2581606152816607,
+    "live3": -0.14035947430711265,
+    "all": 0.5991526645580072
+   },
+   {
+    "name": "Hockey, overtime=False, slow finish=False",
+    "end10": 0.07531187554141033,
+    "live5": 0.1890457919754715,
+    "live3": -0.21887641642445305,
+    "all": 0.7829071165780771
+   }
+  ],
+  "placebo_outcome_independent_end": {
+   "notes": "Fake end = ESPN start + final-play duration of a random other game in the same league (200 draws). Window = 10 min before fake end, 3-20c candles, contract-weighted gap. 'capped' version (fake end capped at real final play) was a flawed first design: the cap reintroduces the real end.",
+   "NBA": {
+    "closeWindow": -7.83,
+    "finalPlayWindow": -5.69,
+    "placebo": {
+     "median": 2.58,
+     "range95": [
+      -3.23,
+      10.8
+     ]
+    },
+    "cappedFlawed": {
+     "median": 1.27
+    },
+    "startPlusMedianDuration": 4.9
+   },
+   "NHL": {
+    "closeWindow": -8.87,
+    "finalPlayWindow": -8.56,
+    "placebo": {
+     "median": -0.02,
+     "range95": [
+      -3.85,
+      8.38
+     ]
+    },
+    "cappedFlawed": {
+     "median": -2.76
+    },
+    "startPlusMedianDuration": -1.12
+   },
+   "MLB": {
+    "closeWindow": -7.99,
+    "finalPlayWindow": -7.74,
+    "placebo": {
+     "median": -1.64,
+     "range95": [
+      -5.73,
+      2.57
+     ]
+    },
+    "cappedFlawed": {
+     "median": -4.97
+    },
+    "startPlusMedianDuration": -3.07
+   },
+   "CBB": {
+    "closeWindow": -6.57,
+    "finalPlayWindow": -6.39,
+    "placebo": {
+     "median": -4.18,
+     "range95": [
+      -6.55,
+      -1.35
+     ]
+    },
+    "cappedFlawed": {
+     "median": -4.37
+    },
+    "startPlusMedianDuration": -4.2
+   }
+  },
+  "price_band_profile_close_window_per_side_unweighted": {
+   "NBA": {
+    "3-10": [
+     -5.1,
+     27
+    ],
+    "10-20": [
+     -13.4,
+     10
+    ],
+    "20-40": [
+     -5.8,
+     13
+    ],
+    "40-60": [
+     0.6,
+     12
+    ]
+   },
+   "NHL": {
+    "3-10": [
+     -6.4,
+     17
+    ],
+    "10-20": [
+     -12.7,
+     9
+    ],
+    "20-40": [
+     -30,
+     1
+    ],
+    "40-60": [
+     -6.1,
+     21
+    ]
+   },
+   "MLB": {
+    "3-10": [
+     -4.6,
+     188
+    ],
+    "10-20": [
+     -12.1,
+     99
+    ],
+    "20-40": [
+     -21.6,
+     61
+    ],
+    "40-60": [
+     -9.0,
+     23
+    ]
+   },
+   "CBB": {
+    "3-10": [
+     -4.5,
+     380
+    ],
+    "10-20": [
+     -8.5,
+     248
+    ],
+    "20-40": [
+     -6.9,
+     229
+    ],
+    "40-60": [
+     -1.3,
+     180
+    ]
+   },
+   "note": "[gap in pp, sides]. Prediction (near zero at 40-60c) holds for NBA and CBB, not for NHL/MLB (small n)."
+  },
+  "trade_level": {
+   "notes": "8.3M Kalshi executions (historical trades endpoint) from 5 min before the final period (MLB: 7th inning) to min(close, final play + 2 min), Mar 1-May 15 2026, 1,461 games. Slopes from binned (1c) weighted logistic regression; 300 game bootstraps. Post-final trades more than 2 min after the final play are not pulled, so the close window is slightly truncated.",
+   "bins": {
+    "NBA": {
+     "her_trades": {
+      "slope": 1.72,
+      "slopeCi": [
+       1.24,
+       3.28
+      ],
+      "intercept": -0.18,
+      "gap": -8.51,
+      "gapCi": [
+       -10.17,
+       -6.81
+      ]
+     },
+     "her_contracts": {
+      "slope": 1.83,
+      "slopeCi": [
+       1.36,
+       3.38
+      ],
+      "intercept": -0.22,
+      "gap": -7.74,
+      "gapCi": [
+       -9.31,
+       -6.22
+      ]
+     },
+     "fs_trades": {
+      "slope": 0.87,
+      "slopeCi": [
+       0.64,
+       1.19
+      ],
+      "intercept": 0.02,
+      "gap": 4.15,
+      "gapCi": [
+       -2.44,
+       12.35
+      ]
+     },
+     "fs_contracts": {
+      "slope": 0.86,
+      "slopeCi": [
+       0.63,
+       1.24
+      ],
+      "intercept": 0.03,
+      "gap": 4.35,
+      "gapCi": [
+       -2.3,
+       12.32
+      ]
+     },
+     "rest_trades": {
+      "slope": 1.14,
+      "slopeCi": [
+       0.86,
+       1.58
+      ],
+      "intercept": -0.02,
+      "gap": -0.75,
+      "gapCi": [
+       -6.6,
+       5.43
+      ]
+     },
+     "rest_contracts": {
+      "slope": 1.14,
+      "slopeCi": [
+       0.88,
+       1.59
+      ],
+      "intercept": -0.04,
+      "gap": -0.66,
+      "gapCi": [
+       -6.34,
+       5.61
+      ]
+     }
+    },
+    "NHL": {
+     "her_trades": {
+      "slope": 4.33,
+      "slopeCi": [
+       2.49,
+       12.06
+      ],
+      "intercept": -0.13,
+      "gap": -8.6,
+      "gapCi": [
+       -9.95,
+       -7.24
+      ]
+     },
+     "her_contracts": {
+      "slope": 5.08,
+      "slopeCi": [
+       2.56,
+       12.83
+      ],
+      "intercept": -0.08,
+      "gap": -8.25,
+      "gapCi": [
+       -9.54,
+       -6.87
+      ]
+     },
+     "fs_trades": {
+      "slope": 1.13,
+      "slopeCi": [
+       0.92,
+       1.44
+      ],
+      "intercept": -0.01,
+      "gap": -1.69,
+      "gapCi": [
+       -5.85,
+       3.3
+      ]
+     },
+     "fs_contracts": {
+      "slope": 1.1,
+      "slopeCi": [
+       0.85,
+       1.46
+      ],
+      "intercept": 0,
+      "gap": -0.4,
+      "gapCi": [
+       -6.36,
+       8.25
+      ]
+     },
+     "rest_trades": {
+      "slope": 0.98,
+      "slopeCi": [
+       0.8,
+       1.21
+      ],
+      "intercept": -0.05,
+      "gap": 0.42,
+      "gapCi": [
+       -4.61,
+       5.22
+      ]
+     },
+     "rest_contracts": {
+      "slope": 0.97,
+      "slopeCi": [
+       0.78,
+       1.23
+      ],
+      "intercept": -0.01,
+      "gap": 1.58,
+      "gapCi": [
+       -4.23,
+       7.77
+      ]
+     }
+    },
+    "MLB": {
+     "her_trades": {
+      "slope": 2.12,
+      "slopeCi": [
+       1.61,
+       3.37
+      ],
+      "intercept": 0.01,
+      "gap": -8.01,
+      "gapCi": [
+       -10.15,
+       -4.95
+      ]
+     },
+     "her_contracts": {
+      "slope": 2.18,
+      "slopeCi": [
+       1.66,
+       3.75
+      ],
+      "intercept": 0.17,
+      "gap": -7.61,
+      "gapCi": [
+       -9.79,
+       -4.27
+      ]
+     },
+     "fs_trades": {
+      "slope": 1.01,
+      "slopeCi": [
+       0.83,
+       1.23
+      ],
+      "intercept": -0.03,
+      "gap": -0.5,
+      "gapCi": [
+       -4.2,
+       4.19
+      ]
+     },
+     "fs_contracts": {
+      "slope": 1.04,
+      "slopeCi": [
+       0.87,
+       1.26
+      ],
+      "intercept": -0.02,
+      "gap": -0.88,
+      "gapCi": [
+       -4.47,
+       3.08
+      ]
+     },
+     "rest_trades": {
+      "slope": 1.07,
+      "slopeCi": [
+       0.92,
+       1.26
+      ],
+      "intercept": -0.05,
+      "gap": -1.14,
+      "gapCi": [
+       -4.2,
+       1.88
+      ]
+     },
+     "rest_contracts": {
+      "slope": 1.07,
+      "slopeCi": [
+       0.91,
+       1.25
+      ],
+      "intercept": -0.03,
+      "gap": -0.58,
+      "gapCi": [
+       -3.49,
+       2.63
+      ]
+     }
+    },
+    "ALL": {
+     "her_trades": {
+      "slope": 1.91,
+      "slopeCi": [
+       1.49,
+       2.92
+      ],
+      "intercept": -0.13,
+      "gap": -8.31,
+      "gapCi": [
+       -9.68,
+       -6.58
+      ]
+     },
+     "her_contracts": {
+      "slope": 1.96,
+      "slopeCi": [
+       1.55,
+       3.11
+      ],
+      "intercept": -0.13,
+      "gap": -7.72,
+      "gapCi": [
+       -9.07,
+       -5.85
+      ]
+     },
+     "fs_trades": {
+      "slope": 0.92,
+      "slopeCi": [
+       0.77,
+       1.18
+      ],
+      "intercept": 0.01,
+      "gap": 2.34,
+      "gapCi": [
+       -2.78,
+       6.91
+      ]
+     },
+     "fs_contracts": {
+      "slope": 0.9,
+      "slopeCi": [
+       0.72,
+       1.21
+      ],
+      "intercept": 0.02,
+      "gap": 2.82,
+      "gapCi": [
+       -2.84,
+       7.69
+      ]
+     },
+     "rest_trades": {
+      "slope": 1.08,
+      "slopeCi": [
+       0.96,
+       1.21
+      ],
+      "intercept": -0.04,
+      "gap": -0.72,
+      "gapCi": [
+       -3.25,
+       1.82
+      ]
+     },
+     "rest_contracts": {
+      "slope": 1.1,
+      "slopeCi": [
+       0.95,
+       1.27
+      ],
+      "intercept": -0.04,
+      "gap": -0.45,
+      "gapCi": [
+       -3.52,
+       2.84
+      ]
+     }
+    }
+   },
+   "retention": {
+    "NBA": {
+     "sides": 230,
+     "winners": 33,
+     "keepW": 0.091,
+     "keepL": 0.188,
+     "gapAll": 5.35,
+     "gapKept": -2.3,
+     "nKept": 40,
+     "winsKept": 3,
+     "diff": -7.64,
+     "diffCi": [
+      -15.01,
+      0.52
+     ]
+    },
+    "NHL": {
+     "sides": 260,
+     "winners": 27,
+     "keepW": 0,
+     "keepL": 0.082,
+     "gapAll": 1.81,
+     "gapKept": -8.44,
+     "nKept": 19,
+     "winsKept": 0,
+     "diff": -10.26,
+     "diffCi": [
+      -14.13,
+      -6.72
+     ]
+    },
+    "MLB": {
+     "sides": 414,
+     "winners": 41,
+     "keepW": 0.146,
+     "keepL": 0.649,
+     "gapAll": 1.79,
+     "gapKept": -5.42,
+     "nKept": 248,
+     "winsKept": 6,
+     "diff": -7.2,
+     "diffCi": [
+      -9.88,
+      -4.61
+     ]
+    }
+   },
+   "key": "her=close-minus-trade 0-10 min window; fs=live final stretch (last 5 min of final period / 9th inning); rest=earlier in the pulled span; _trades=trade-count weights, _contracts=contract weights"
+  }
  }
 }

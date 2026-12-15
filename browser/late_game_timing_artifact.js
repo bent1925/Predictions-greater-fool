@@ -153,3 +153,45 @@ function closeWindowRetention(GG, lg) {
       if (vF > 0) rows.push({ e: g.e, won: m.res == 'yes' ? 1 : 0, price: sF / vF, kept: vH > 0, lag: (g.close - fin) / 60 }); } }
   return rows; // gaps: 100 * mean(won - price) over all rows vs rows.filter(r => r.kept); paired bootstrap over rows
 }
+
+// ---------------------------------------------------------------------------
+// Robustness check: trade-level replication (Dec 15 2026).
+// Pulls every Kalshi execution from 5 min before the final period (MLB: 7th
+// inning start) to min(close, final play + 2 min) via /historical/trades, then
+// bins by 1c price into three windows: her (close - trade < 10 min), fs (live
+// final stretch on the ESPN game clock), rest (earlier live play).
+// Needs GG (built games, see buildGames above) and TR = {d:{}, pages:0, err:0}.
+// ---------------------------------------------------------------------------
+async function trPull(){const B='https://api.elections.kalshi.com/trade-api/v2';const get=async u=>{for(let t=0;t<5;t++){try{const r=await fetch(u);if(r.ok)return await r.json();if(r.status==429)await new Promise(z=>setTimeout(z,3000))}catch(e){}await new Promise(z=>setTimeout(z,1500))}return null};
+ const jobs=[];for(const g of GG){if(g.lg=='CBB')continue;const fin=g.p[g.p.length-1][0];const a=Math.floor(g.p[0][0]-300),b=Math.floor(Math.min(g.close,fin+120));for(const m of g.ms)jobs.push([m.t,a,b])}
+ TR.total=jobs.length;let i=0;
+ const w=async()=>{while(i<jobs.length){const [t,a,b]=jobs[i++];const out=[];let cur='';do{const r=await get(`${B}/historical/trades?ticker=${t}&min_ts=${a}&max_ts=${b}&limit=1000${cur?'&cursor='+cur:''}`);if(!r||!r.trades){TR.err++;break}TR.pages++;for(const x of r.trades)out.push(Date.parse(x.created_time)/1000,+x.yes_price_dollars,+x.count_fp);cur=r.cursor}while(cur);
+  TR.d[t]=new Float64Array(out)}};
+ await Promise.all([w(),w(),w(),w()]);TR.done=true}
+
+// Per-game 1c bins (n = trades, nw = winning trades, c = contracts, cw = winning
+// contracts) for each window, plus per-side records for close-window retention.
+// Slopes/gaps are then computed with the same platt() logistic fit and
+// 300-draw game bootstrap (mulberry32) used in Sections 2 and 5.
+function trAgg(){const A={};
+ const mk=()=>({n:new Float64Array(100),nw:new Float64Array(100),c:new Float64Array(100),cw:new Float64Array(100)});
+ for(const g of GG){if(g.lg=='CBB')continue;const re={NBA:4,NHL:3,MLB:9}[g.lg];const p=g.p;const a=A[g.e]={lg:g.lg,her:mk(),fs:mk(),rest:mk(),sides:[]};
+  for(const m of g.ms){const d=TR.d[m.t];if(!d)continue;const won=m.res=='yes'?1:0;const idx=[];for(let i=0;i<d.length;i+=3)idx.push(i);idx.sort((x,y)=>d[x]-d[y]);
+   let pi=0,last=null;let sp=0,sc=0,kept=false;
+   for(const i of idx){const ts=d[i],pr=d[i+1],cnt=d[i+2];const c=Math.round(pr*100);if(c<=0||c>=100)continue;
+    while(pi<p.length&&p[pi][0]<=ts){last=p[pi];pi++}
+    let st;if(ts>g.fin)st='after';else if(!last)st='earlier';else if(last[1]>re)st='ot';else if(g.lg=='MLB')st=last[1]==9?'fs':'rest';else{const rem=g.lg=='NHL'?1200-last[2]:last[2];st=rem<=300?'fs':'rest'}
+    const her=ts<=g.close&&g.close-ts<600;
+    const add=(o)=>{o.n[c]+=1;o.nw[c]+=won;o.c[c]+=cnt;o.cw[c]+=cnt*won};
+    if(her)add(a.her);if(st=='fs')add(a.fs);if(st=='rest')add(a.rest);
+    if(st=='fs'&&c>=3&&c<=20){sp+=cnt*pr;sc+=cnt;if(her)kept=true}}
+   if(sc>0)a.sides.push({won,price:sp/sc,kept})}}
+ return A}
+
+// Outcome-independent placebo (results in data/late_game_timing_artifact.json,
+// robustness.placebo_outcome_independent_end): for each game, replace the real
+// end with a fake end = scheduled start + league median game length + noise
+// drawn independently of the result (NOT capped at the real final play; the
+// first, capped version reintroduced the real end and was discarded). Then
+// take the 10-minute window before the fake end and compute the 3-20c gap,
+// 200 noise draws per league; report median and 2.5-97.5% range.

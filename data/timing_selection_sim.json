@@ -1,0 +1,58 @@
+[
+ {
+  "name": "Basketball, overtime=True, slow finish=True",
+  "end10": -3.927959235104321,
+  "live5": 0.1341596723970967,
+  "live3": -0.33560851904960026,
+  "all": -0.3461532295941039
+ },
+ {
+  "name": "Basketball, overtime=True, slow finish=False",
+  "end10": -0.8824141679410744,
+  "live5": 0.5466452473605263,
+  "live3": 0.9847874899303124,
+  "all": 0.00024544923060698665
+ },
+ {
+  "name": "Basketball, overtime=False, slow finish=True",
+  "end10": -2.3728698814258515,
+  "live5": -0.7386264619381342,
+  "live3": -0.735854826417788,
+  "all": 0.1062430134555356
+ },
+ {
+  "name": "Basketball, overtime=False, slow finish=False",
+  "end10": 0.17676913746297457,
+  "live5": 0.09493309005703526,
+  "live3": 0.20609575417327025,
+  "all": 0.5515091059360988
+ },
+ {
+  "name": "Hockey, overtime=True, slow finish=True",
+  "end10": -2.7814320305921,
+  "live5": -0.2662584860130768,
+  "live3": -0.22259023077699086,
+  "all": 0.10272645907370426
+ },
+ {
+  "name": "Hockey, overtime=True, slow finish=False",
+  "end10": -4.269697302724288,
+  "live5": 0.564627307561931,
+  "live3": 0.3955925312796954,
+  "all": 0.6523592260896203
+ },
+ {
+  "name": "Hockey, overtime=False, slow finish=True",
+  "end10": 4.125179291371514,
+  "live5": -0.2581606152816607,
+  "live3": -0.14035947430711265,
+  "all": 0.5991526645580072
+ },
+ {
+  "name": "Hockey, overtime=False, slow finish=False",
+  "end10": 0.07531187554141033,
+  "live5": 0.1890457919754715,
+  "live3": -0.21887641642445305,
+  "all": 0.7829071165780771
+ }
+]

@@ -134,3 +134,22 @@ function pairedWindow(R, keep, seed) {
 // usage: const GG = buildGames([[MO.mk, MO.c, ME.pbp, t => t.slice(2, 5)], [CB.mk, CB.c, CB.pbp, t => 'CBB']]);
 //   const R = checkpointCohort(GG, 'early').filter(r => r.lg == 'NHL');
 //   pairedWindow(R, r => r.toFinal <= 10, 7); pairedWindow(R, r => r.toClose <= 10, 7);
+
+// ---- 5. Inside the exchange-close window (added Dec 14, 2026) ----
+// For each side with any 3-20c trade in the final stretch (last 5 min of regulation; MLB 9th inning):
+// its contract-weighted mean final-stretch price, whether it won, the close lag (close - final play),
+// and whether any of those cheap final-stretch trades fall in the last 10 min before close.
+function inFinalStretch(g, T) {
+  const p = g.p, lg = g.lg; if (T > p[p.length - 1][0]) return false; let last = null; for (const x of p) { if (x[0] > T) break; last = x; }
+  if (!last) return false; const regEnd = { NBA: 4, NHL: 3, CBB: 2, MLB: 9 }[lg]; if (last[1] > regEnd) return false;
+  if (lg == 'MLB') return last[1] == 9; if (last[2] == null) return false; const rem = lg == 'NHL' ? 1200 - last[2] : last[2]; return rem <= 300;
+}
+function closeWindowRetention(GG, lg) {
+  const rows = [];
+  for (const g of GG.filter(x => x.lg == lg)) { const fin = g.p[g.p.length - 1][0];
+    for (const m of g.ms) { let vF = 0, sF = 0, vH = 0;
+      for (const k of m.c) { if (k[1] == null || !k[2] || k[1] < 0.03 || k[1] > 0.2) continue; if (!inFinalStretch(g, k[0] - 30)) continue;
+        vF += k[2]; sF += k[2] * k[1]; if (g.close - k[0] < 600) vH += k[2]; }
+      if (vF > 0) rows.push({ e: g.e, won: m.res == 'yes' ? 1 : 0, price: sF / vF, kept: vH > 0, lag: (g.close - fin) / 60 }); } }
+  return rows; // gaps: 100 * mean(won - price) over all rows vs rows.filter(r => r.kept); paired bootstrap over rows
+}

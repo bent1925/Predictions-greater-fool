@@ -1,0 +1,36 @@
+# Rewrite notes: late-game timing and calibration
+
+*Handoff for revising [the timing note](late-game-timing-artifact.md). These are editorial and empirical notes, not new results for the original multi-league sample.*
+
+## Keep the claim narrow
+
+1. **Lead with the distinction between a live forecast and a retrospective bin.** “Ten minutes before exchange close” is a valid way to describe a historical trade sample. It is not a moment traders can necessarily identify live. A team that ties the game may push the eventual finish later, taking its earlier 10¢ quote out of a backwards-looking window. Say the filter **can** underrepresent comebacks, not that it necessarily does.
+2. **Keep three clocks separate.** Exchange close can lag the result, so its window can include trades after the outcome is known. Anchoring to the actual final play and excluding candles that straddle it removes that particular issue, but still conditions on a finish time that depends on what happens next. A fixed game-clock checkpoint avoids conditioning on the eventual finish. Do not use “close,” “settlement,” and “final play” interchangeably.
+3. **Suggested framing:** “The large close-time distortion is not evident in the same way in live-clock bins. Those bins contain different games and prices, so the comparison does not isolate the effect of the timing rule or establish that late prices are well calibrated.” Avoid “disappears,” “most of the bias is an artifact,” and “no trading edge.” The NHL interval still allows meaningful overpricing; college basketball retains a negative gap. The earlier bin can include pregame observations, so it does not establish a persistent bias throughout play. Leave the parlay result outside the scope of this note.
+
+## What the saved numbers support
+
+4. **Original NBA/NHL/MLB comparison:** In the ESPN-matched sample, the 3–20¢ longshot gaps in the last ten minutes before exchange close are approximately −7.8, −8.9, and −8.0 percentage points. In the final regulation bins, the corresponding estimates are +4.1, −0.5, and −1.0 points. These are descriptive comparisons, not paired estimates: the pooled close-time and final-regulation bins contain 862 and 1,455 games, respectively. The intervals in the existing table are pointwise, not intervals for a difference.
+5. **Separate NBA-only check, not a replication of that table.** The offline check replayed saved candles and ESPN play-by-play for 942 games from January–March and October–December 2026. It used one snapshot around 5:00 left in regulation per game. Hold the snapshot and price fixed, then filter by the timestamp of the actual finish or exchange close:
+
+   | Filter on the same snapshots | Longshots (3–20¢) | Wins | Win rate minus mean price |
+   |---|---:|---:|---:|
+   | All live checkpoints | 295 | 17 | −3.53 pp |
+   | Within 10 wall-clock minutes of ESPN’s final play | 13 | 0 | −5.23 pp |
+   | Within 10 wall-clock minutes of Kalshi close | 0 | — | — |
+
+   The actual-finish filter changes the estimate by −1.70 pp (paired game-date bootstrap 95% interval: −5.29 to +1.36 pp). Median exchange close was 9.3 minutes after ESPN’s final play across the 942 games. The clearest finding is lack of overlap at this checkpoint. A zero-winner cell with 13 observations does not establish a mechanism, and the empty close-time cell has no gap estimate. Report this as a check on which observations the clocks select, not as a correction to the original multi-league estimates.
+6. **Replication language:** Moshrefi uses executions and trade-count weights within price bins. The current code assigns the minute’s final execution price to all volume in that minute. Call it a **candle-based approximate replication**. A Platt slope near one does not by itself establish calibration; report the intercept and price-bin reliability alongside it. Describe the post-final-play shares as **volume in candles whose end timestamps follow the last recorded play**, not the exact share of postgame trades.
+
+## The decisive follow-up and code checks
+
+7. **Build the cohort before applying any hindsight filter.** On verified common games, use a live checkpoint (e.g., first recorded play at or below 3:00 in regulation, or a defined inning boundary), only completed pre-checkpoint candles, and a fixed price-age rule. Keep the same observations, prices and weights when applying the final-play and exchange-close windows. Separately show the original-style windows with all eligible candles if the full panel is available. The fixed-checkpoint comparison isolates observation selection; the all-candle comparison can also reflect changing prices and game states.
+8. **Test winner retention directly.** Within prespecified live-price bands, report how often eventual winners and losers each remain in the backwards-looking window. Also show counts and price distributions, separate overtime where there is support, and use paired resampling of whole games or dates to quantify the change. The decisive contrast is **winner versus loser retention at the same live price**, not merely whether overtime games drop out. If there is little overlap, report that rather than stretching the window until the result looks stronger.
+9. **Clean up the inputs and uncertainty before citing new intervals.** In [the original script](../browser/late_game_timing_artifact.js), a lone ESPN candidate can pass on one two-letter team substring; verify both canonical teams, game date, and final outcome. Reconcile 1,468 matched events with the league subtotals of 1,455 and audit regular-season versus playoff coverage. Treat missing game clocks as unknown, not zero. No missing fourth-quarter values were found in the separate NBA cache; that does not clear the original sample or college basketball. Replace the floating-point bootstrap generator, which repeats after 10,466 draws once it reaches its cycle, with a standard seeded implementation and rerun paired intervals. The repo has [the original summary](../data/late_game_timing_artifact.json), not the candle-by-candle panel needed to verify the multi-league table.
+
+## Positioning and citations
+
+- [Moshrefi, Sections III–IV](https://arxiv.org/html/2607.14430v1#S3): the close-time result being reconstructed. Its descriptive pattern and its interpretation as a late-game behavioral change are distinct claims.
+- [Angelini and De Angelis, Figure 2](https://arxiv.org/html/2606.07811v1#S5) already plot Kalshi NBA midpoint calibration by game-clock minutes remaining in a 1,438-game sample. Do not claim the live-clock benchmark itself is new. The potential contribution is asking whether a realized-finish filter changes calibration **for prices observed at the same live checkpoint**.
+- [Page (2012)](https://doi.org/10.1080/00036846.2010.498578) is direct precedent for the late comeback-overpricing claim. Verify the original clock definition before attributing the same selection problem to that study.
+- [Shah](https://ssrn.com/abstract=7658058) and [Kalshi Research’s calibration study](https://kalshi.com/research/publications/calibration) are relevant to last trades and the difference between event time and exchange close. Distinguish that from selection that can persist even among strictly pre-finish observations.

@@ -1,18 +1,639 @@
-{"notes":"Kalshi 1-minute candles with volume (price = minute's last trade, weight = contracts). cheapGap = contract-weighted won minus price for trades priced 3-20c (cents). slope = Platt slope (1 = calibrated). 95% ranges from 200 game bootstraps. TTE = market close - trade time (Moshrefi's clock). Game state from ESPN play-by-play wallclock: final stretch = last 5 min of regulation (NBA 4th, NHL 3rd, CBB 2nd half) or 9th inning (MLB); rest of final period = rest of 4th / 3rd / 2nd half / 7th-8th inning; earlier = before that, incl. up to ~1h pregame.",
-"moshrefi_reported_platt_5min":{"NBA":1.62,"MLB":2.05,"NHL":4.56},
-"her_period_mar1_may15_2026":{
- "replication_all_trades":{"NBA TTE 0-10":{"trades":2001,"cheapGap":-7.22,"slope":1.75},"NBA TTE 10-30":{"cheapGap":-0.22,"slope":1.09},"NBA TTE 30-90":{"cheapGap":-0.72,"slope":0.99},
-  "NHL TTE 0-10":{"trades":962,"cheapGap":-10.17,"slope":5.07},"NHL TTE 10-30":{"cheapGap":-8.57,"slope":2.18},"NHL TTE 30-90":{"cheapGap":0.23,"slope":1.05},
-  "MLB TTE 0-10":{"trades":7264,"cheapGap":-7.59,"slope":2.08},"MLB TTE 10-30":{"cheapGap":-4.94,"slope":1.41},"MLB TTE 30-90":{"cheapGap":-0.05,"slope":0.96}},
- "matched_games":{"NBA":392,"NHL":435,"MLB":628,"kalshi_markets":3044,"espn_matched_events":1468},
- "NBA":{"TTE 0-10":{"games":192,"cheapGap":-7.83,"cheapCi":[-9.73,-5.88],"slope":1.82,"slopeCi":[1.35,4.94]},"after_final_play_share_of_TTE_0_10_contracts":0.081,
-  "final stretch":{"cheapGap":4.08,"cheapCi":[-2.75,12.52],"slope":0.88,"slopeCi":[0.64,1.23]},"rest of final period":{"cheapGap":-1.03,"cheapCi":[-5.08,5.58],"slope":1.14,"slopeCi":[0.87,1.38]},"overtime":{"games":13,"cheapGap":-2.39,"cheapCi":[-8.9,10.06]},"earlier":{"cheapGap":-3.96,"cheapCi":[-6.69,-0.54],"slope":1.16}},
- "NHL":{"TTE 0-10":{"games":62,"cheapGap":-8.87,"cheapCi":[-10.76,-7.51],"slope":4.1,"slopeCi":[2.2,7.96]},"after_final_play_share_of_TTE_0_10_contracts":0.322,
-  "final stretch":{"cheapGap":-0.48,"cheapCi":[-6.96,7.04],"slope":1.14,"slopeCi":[0.89,1.53]},"rest of final period":{"cheapGap":1.35,"cheapCi":[-3.26,7.57],"slope":0.99,"slopeCi":[0.79,1.2]},"overtime":{"games":96,"cheapGap":-12.2,"cheapCi":[-16.57,-6.88],"slope":1.66},"earlier":{"cheapGap":-4.04,"cheapCi":[-8.05,-1.21],"slope":1.17}},
- "MLB":{"TTE 0-10":{"games":608,"cheapGap":-7.97,"cheapCi":[-9.47,-6.34],"slope":2.27,"slopeCi":[1.82,3.56]},"after_final_play_share_of_TTE_0_10_contracts":0.422,
-  "final stretch (9th inning)":{"cheapGap":-1.0,"cheapCi":[-3.96,3.24],"slope":1.05,"slopeCi":[0.86,1.25]},"rest of final period (7th-8th)":{"cheapGap":-0.95,"cheapCi":[-3.82,2.19],"slope":1.07,"slopeCi":[0.95,1.28]},"extra innings":{"games":57,"cheapGap":-1.82,"cheapCi":[-8.14,7.32]},"earlier":{"cheapGap":-0.91,"cheapCi":[-3.88,1.87],"slope":0.97}},
- "pooled":{"TTE 0-10":{"games":862,"cheapGap":-7.93,"cheapCi":[-9.62,-6.8],"slope":1.98,"slopeCi":[1.73,2.81]},"final stretch":{"games":1455,"cheapGap":2.59,"cheapCi":[0.15,10.73],"slope":0.93,"slopeCi":[0.68,1.06]},"rest of final period":{"cheapGap":-0.8,"cheapCi":[-3.97,3.13],"slope":1.1,"slopeCi":[0.93,1.32]},
-  "unweighted_cheapGap":{"TTE 0-10":-7.56,"final stretch":-0.38,"rest of final period":-1.2}}},
-"college_basketball_nov3_dec10_2026":{"games_matched":1684,"markets":3368,
- "TTE 0-10":{"games":1452,"cheapGap":-6.58,"cheapCi":[-8.21,-3.21],"slope":1.78,"slopeCi":[1.39,2.02]},"TTE 10-30":{"cheapGap":-5.03,"cheapCi":[-6.91,-3.23],"slope":1.31},"after_final_play_share_of_TTE_0_10_contracts":0.057,
- "final stretch":{"cheapGap":-3.34,"cheapCi":[-5.04,-0.82],"slope":1.19,"slopeCi":[1.03,1.35]},"rest of final period":{"cheapGap":-3.4,"cheapCi":[-6.36,-2.79],"slope":1.26,"slopeCi":[1.2,1.52]},"overtime":{"games":77,"cheapGap":-4.86,"cheapCi":[-8.89,-0.09]},"earlier":{"cheapGap":-2.97,"cheapCi":[-5.2,-1.0],"slope":1.09,"slopeCi":[0.94,1.2]}}}
+{
+ "notes": "Kalshi 1-minute candles with volume (price = minute's last trade, weight = contracts). cheapGap = contract-weighted won minus price for trades priced 3-20c (cents). slope = Platt slope (1 = calibrated). 95% ranges from 200 game bootstraps. TTE = market close - trade time (Moshrefi's clock). Game state from ESPN play-by-play wallclock: final stretch = last 5 min of regulation (NBA 4th, NHL 3rd, CBB 2nd half) or 9th inning (MLB); rest of final period = rest of 4th / 3rd / 2nd half / 7th-8th inning; earlier = before that, incl. up to ~1h pregame.",
+ "moshrefi_reported_platt_5min": {
+  "NBA": 1.62,
+  "MLB": 2.05,
+  "NHL": 4.56
+ },
+ "her_period_mar1_may15_2026": {
+  "replication_all_trades": {
+   "NBA TTE 0-10": {
+    "trades": 2001,
+    "cheapGap": -7.22,
+    "slope": 1.75
+   },
+   "NBA TTE 10-30": {
+    "cheapGap": -0.22,
+    "slope": 1.09
+   },
+   "NBA TTE 30-90": {
+    "cheapGap": -0.72,
+    "slope": 0.99
+   },
+   "NHL TTE 0-10": {
+    "trades": 962,
+    "cheapGap": -10.17,
+    "slope": 5.07
+   },
+   "NHL TTE 10-30": {
+    "cheapGap": -8.57,
+    "slope": 2.18
+   },
+   "NHL TTE 30-90": {
+    "cheapGap": 0.23,
+    "slope": 1.05
+   },
+   "MLB TTE 0-10": {
+    "trades": 7264,
+    "cheapGap": -7.59,
+    "slope": 2.08
+   },
+   "MLB TTE 10-30": {
+    "cheapGap": -4.94,
+    "slope": 1.41
+   },
+   "MLB TTE 30-90": {
+    "cheapGap": -0.05,
+    "slope": 0.96
+   }
+  },
+  "matched_games": {
+   "NBA": 392,
+   "NHL": 435,
+   "MLB": 628,
+   "kalshi_markets": 3044,
+   "espn_matched_events": 1468
+  },
+  "NBA": {
+   "TTE 0-10": {
+    "games": 192,
+    "cheapGap": -7.83,
+    "cheapCi": [
+     -9.73,
+     -5.88
+    ],
+    "slope": 1.82,
+    "slopeCi": [
+     1.35,
+     4.94
+    ]
+   },
+   "after_final_play_share_of_TTE_0_10_contracts": 0.081,
+   "final stretch": {
+    "cheapGap": 4.08,
+    "cheapCi": [
+     -2.75,
+     12.52
+    ],
+    "slope": 0.88,
+    "slopeCi": [
+     0.64,
+     1.23
+    ]
+   },
+   "rest of final period": {
+    "cheapGap": -1.03,
+    "cheapCi": [
+     -5.08,
+     5.58
+    ],
+    "slope": 1.14,
+    "slopeCi": [
+     0.87,
+     1.38
+    ]
+   },
+   "overtime": {
+    "games": 13,
+    "cheapGap": -2.39,
+    "cheapCi": [
+     -8.9,
+     10.06
+    ]
+   },
+   "earlier": {
+    "cheapGap": -3.96,
+    "cheapCi": [
+     -6.69,
+     -0.54
+    ],
+    "slope": 1.16
+   }
+  },
+  "NHL": {
+   "TTE 0-10": {
+    "games": 62,
+    "cheapGap": -8.87,
+    "cheapCi": [
+     -10.76,
+     -7.51
+    ],
+    "slope": 4.1,
+    "slopeCi": [
+     2.2,
+     7.96
+    ]
+   },
+   "after_final_play_share_of_TTE_0_10_contracts": 0.322,
+   "final stretch": {
+    "cheapGap": -0.48,
+    "cheapCi": [
+     -6.96,
+     7.04
+    ],
+    "slope": 1.14,
+    "slopeCi": [
+     0.89,
+     1.53
+    ]
+   },
+   "rest of final period": {
+    "cheapGap": 1.35,
+    "cheapCi": [
+     -3.26,
+     7.57
+    ],
+    "slope": 0.99,
+    "slopeCi": [
+     0.79,
+     1.2
+    ]
+   },
+   "overtime": {
+    "games": 96,
+    "cheapGap": -12.2,
+    "cheapCi": [
+     -16.57,
+     -6.88
+    ],
+    "slope": 1.66
+   },
+   "earlier": {
+    "cheapGap": -4.04,
+    "cheapCi": [
+     -8.05,
+     -1.21
+    ],
+    "slope": 1.17
+   }
+  },
+  "MLB": {
+   "TTE 0-10": {
+    "games": 608,
+    "cheapGap": -7.97,
+    "cheapCi": [
+     -9.47,
+     -6.34
+    ],
+    "slope": 2.27,
+    "slopeCi": [
+     1.82,
+     3.56
+    ]
+   },
+   "after_final_play_share_of_TTE_0_10_contracts": 0.422,
+   "final stretch (9th inning)": {
+    "cheapGap": -1.0,
+    "cheapCi": [
+     -3.96,
+     3.24
+    ],
+    "slope": 1.05,
+    "slopeCi": [
+     0.86,
+     1.25
+    ]
+   },
+   "rest of final period (7th-8th)": {
+    "cheapGap": -0.95,
+    "cheapCi": [
+     -3.82,
+     2.19
+    ],
+    "slope": 1.07,
+    "slopeCi": [
+     0.95,
+     1.28
+    ]
+   },
+   "extra innings": {
+    "games": 57,
+    "cheapGap": -1.82,
+    "cheapCi": [
+     -8.14,
+     7.32
+    ]
+   },
+   "earlier": {
+    "cheapGap": -0.91,
+    "cheapCi": [
+     -3.88,
+     1.87
+    ],
+    "slope": 0.97
+   }
+  },
+  "pooled": {
+   "TTE 0-10": {
+    "games": 862,
+    "cheapGap": -7.93,
+    "cheapCi": [
+     -9.62,
+     -6.8
+    ],
+    "slope": 1.98,
+    "slopeCi": [
+     1.73,
+     2.81
+    ]
+   },
+   "final stretch": {
+    "games": 1455,
+    "cheapGap": 2.59,
+    "cheapCi": [
+     0.15,
+     10.73
+    ],
+    "slope": 0.93,
+    "slopeCi": [
+     0.68,
+     1.06
+    ]
+   },
+   "rest of final period": {
+    "cheapGap": -0.8,
+    "cheapCi": [
+     -3.97,
+     3.13
+    ],
+    "slope": 1.1,
+    "slopeCi": [
+     0.93,
+     1.32
+    ]
+   },
+   "unweighted_cheapGap": {
+    "TTE 0-10": -7.56,
+    "final stretch": -0.38,
+    "rest of final period": -1.2
+   }
+  }
+ },
+ "college_basketball_nov3_dec10_2026": {
+  "games_matched": 1684,
+  "markets": 3368,
+  "TTE 0-10": {
+   "games": 1452,
+   "cheapGap": -6.58,
+   "cheapCi": [
+    -8.21,
+    -3.21
+   ],
+   "slope": 1.78,
+   "slopeCi": [
+    1.39,
+    2.02
+   ]
+  },
+  "TTE 10-30": {
+   "cheapGap": -5.03,
+   "cheapCi": [
+    -6.91,
+    -3.23
+   ],
+   "slope": 1.31
+  },
+  "after_final_play_share_of_TTE_0_10_contracts": 0.057,
+  "final stretch": {
+   "cheapGap": -3.34,
+   "cheapCi": [
+    -5.04,
+    -0.82
+   ],
+   "slope": 1.19,
+   "slopeCi": [
+    1.03,
+    1.35
+   ]
+  },
+  "rest of final period": {
+   "cheapGap": -3.4,
+   "cheapCi": [
+    -6.36,
+    -2.79
+   ],
+   "slope": 1.26,
+   "slopeCi": [
+    1.2,
+    1.52
+   ]
+  },
+  "overtime": {
+   "games": 77,
+   "cheapGap": -4.86,
+   "cheapCi": [
+    -8.89,
+    -0.09
+   ]
+  },
+  "earlier": {
+   "cheapGap": -2.97,
+   "cheapCi": [
+    -5.2,
+    -1.0
+   ],
+   "slope": 1.09,
+   "slopeCi": [
+    0.94,
+    1.2
+   ]
+  }
+ },
+ "paired_checkpoint_test": {
+  "notes": "One observation per game: the 3-20c side's price at a live checkpoint (early = first play at or below 3:00 left in regulation, NBA 4th / NHL 3rd / CBB 2nd half, or first play of the 9th inning in MLB; late = 1:00 left, or first play of the bottom of the 9th). Price = last completed 1-min candle with a trade, ending at or before the checkpoint and at most 5 min old. Then keep the same observations and apply hindsight windows: checkpoint within 10 wall-clock min of ESPN's final play, or within 10 min of Kalshi close. gap = 100*(win rate - mean price), unweighted. diffVsAll = filtered gap minus all-checkpoint gap, 95% range from 2000 paired game resamples (mulberry32 RNG). keepWinners/keepLosers = share of eventual winners/losers that the window retains. Pro leagues Mar 1-May 15 2026; CBB Nov 3-Dec 10 2026.",
+  "median_close_minus_final_play_min": {
+   "NBA": 12.2,
+   "NHL": 27.4,
+   "MLB": 7.3,
+   "CBB": 1.3
+  },
+  "games_with_pbp_and_settled_markets": {
+   "NBA": 395,
+   "NHL": 436,
+   "MLB": 630,
+   "CBB": 1676
+  },
+  "results": {
+   "NBA early": {
+    "all": {
+     "n": 91,
+     "wins": 8,
+     "meanPrice": 9.7,
+     "gap": -0.88,
+     "medToFinal": 10.9,
+     "medToClose": 21.8,
+     "otShare": 0.088
+    },
+    "within10ofFinal": {
+     "n": 39,
+     "wins": 0,
+     "gap": -7.9,
+     "diffVsAll": -7.02,
+     "diffCi": [
+      -12.9,
+      -1.71
+     ],
+     "keepWinners": 0,
+     "keepLosers": 0.47
+    },
+    "within10ofClose": {
+     "n": 4,
+     "wins": 0,
+     "gap": -8,
+     "diffVsAll": -7.12,
+     "diffCi": [
+      -15.09,
+      0.59
+     ],
+     "keepWinners": 0,
+     "keepLosers": 0.048
+    }
+   },
+   "NHL early": {
+    "all": {
+     "n": 159,
+     "wins": 16,
+     "meanPrice": 10.7,
+     "gap": -0.6,
+     "medToFinal": 6.1,
+     "medToClose": 34.1,
+     "otShare": 0.138
+    },
+    "within10ofFinal": {
+     "n": 132,
+     "wins": 2,
+     "gap": -8.87,
+     "diffVsAll": -8.27,
+     "diffCi": [
+      -12.78,
+      -4.16
+     ],
+     "keepWinners": 0.125,
+     "keepLosers": 0.909
+    },
+    "within10ofClose": {
+     "n": 11,
+     "wins": 0,
+     "gap": -9.82,
+     "diffVsAll": -9.21,
+     "diffCi": [
+      -14.56,
+      -4.55
+     ],
+     "keepWinners": 0,
+     "keepLosers": 0.077
+    }
+   },
+   "MLB early": {
+    "all": {
+     "n": 282,
+     "wins": 26,
+     "meanPrice": 9.2,
+     "gap": 0.01,
+     "medToFinal": 12.4,
+     "medToClose": 20.1,
+     "otShare": 0.074
+    },
+    "within10ofFinal": {
+     "n": 108,
+     "wins": 0,
+     "gap": -8.56,
+     "diffVsAll": -8.58,
+     "diffCi": [
+      -11.83,
+      -5.27
+     ],
+     "keepWinners": 0,
+     "keepLosers": 0.422
+    },
+    "within10ofClose": {
+     "n": 20,
+     "wins": 0,
+     "gap": -7.5,
+     "diffVsAll": -7.51,
+     "diffCi": [
+      -11.35,
+      -3.74
+     ],
+     "keepWinners": 0,
+     "keepLosers": 0.078
+    }
+   },
+   "CBB early": {
+    "all": {
+     "n": 377,
+     "wins": 26,
+     "meanPrice": 9.7,
+     "gap": -2.85,
+     "medToFinal": 15.6,
+     "medToClose": 17.3,
+     "otShare": 0.061
+    },
+    "within10ofFinal": {
+     "n": 43,
+     "wins": 0,
+     "gap": -7.09,
+     "diffVsAll": -4.25,
+     "diffCi": [
+      -6.93,
+      -1.68
+     ],
+     "keepWinners": 0,
+     "keepLosers": 0.123
+    },
+    "within10ofClose": {
+     "n": 20,
+     "wins": 1,
+     "gap": -0.7,
+     "diffVsAll": 2.15,
+     "diffCi": [
+      -4.52,
+      12.93
+     ],
+     "keepWinners": 0.038,
+     "keepLosers": 0.054
+    }
+   },
+   "NBA late": {
+    "all": {
+     "n": 59,
+     "wins": 5,
+     "meanPrice": 9.7,
+     "gap": -1.24,
+     "medToFinal": 7.3,
+     "medToClose": 17.8,
+     "otShare": 0.085
+    },
+    "within10ofFinal": {
+     "n": 42,
+     "wins": 0,
+     "gap": -9.57,
+     "diffVsAll": -8.33,
+     "diffCi": [
+      -16.05,
+      -1.9
+     ],
+     "keepWinners": 0,
+     "keepLosers": 0.778
+    },
+    "within10ofClose": {
+     "n": 9,
+     "wins": 0,
+     "gap": -8.67,
+     "diffVsAll": -7.43,
+     "diffCi": [
+      -16.02,
+      -0.55
+     ],
+     "keepWinners": 0,
+     "keepLosers": 0.167
+    }
+   },
+   "NHL late": {
+    "all": {
+     "n": 100,
+     "wins": 6,
+     "meanPrice": 9,
+     "gap": -2.95,
+     "medToFinal": 2.3,
+     "medToClose": 30.3,
+     "otShare": 0.07
+    },
+    "within10ofFinal": {
+     "n": 94,
+     "wins": 1,
+     "gap": -7.77,
+     "diffVsAll": -4.82,
+     "diffCi": [
+      -9.66,
+      -0.97
+     ],
+     "keepWinners": 0.167,
+     "keepLosers": 0.989
+    },
+    "within10ofClose": {
+     "n": 9,
+     "wins": 0,
+     "gap": -6.44,
+     "diffVsAll": -3.49,
+     "diffCi": [
+      -8.71,
+      0.69
+     ],
+     "keepWinners": 0,
+     "keepLosers": 0.096
+    }
+   },
+   "MLB late": {
+    "all": {
+     "n": 130,
+     "wins": 11,
+     "meanPrice": 9.2,
+     "gap": -0.76,
+     "medToFinal": 6,
+     "medToClose": 14.5,
+     "otShare": 0.092
+    },
+    "within10ofFinal": {
+     "n": 100,
+     "wins": 0,
+     "gap": -9.04,
+     "diffVsAll": -8.28,
+     "diffCi": [
+      -13.54,
+      -3.74
+     ],
+     "keepWinners": 0,
+     "keepLosers": 0.84
+    },
+    "within10ofClose": {
+     "n": 21,
+     "wins": 0,
+     "gap": -10.24,
+     "diffVsAll": -9.48,
+     "diffCi": [
+      -15.01,
+      -4.4
+     ],
+     "keepWinners": 0,
+     "keepLosers": 0.176
+    }
+   },
+   "CBB late": {
+    "all": {
+     "n": 267,
+     "wins": 15,
+     "meanPrice": 9,
+     "gap": -3.35,
+     "medToFinal": 10,
+     "medToClose": 12,
+     "otShare": 0.06
+    },
+    "within10ofFinal": {
+     "n": 134,
+     "wins": 1,
+     "gap": -7.64,
+     "diffVsAll": -4.29,
+     "diffCi": [
+      -7.18,
+      -1.79
+     ],
+     "keepWinners": 0.067,
+     "keepLosers": 0.528
+    },
+    "within10ofClose": {
+     "n": 99,
+     "wins": 0,
+     "gap": -8.67,
+     "diffVsAll": -5.32,
+     "diffCi": [
+      -8.38,
+      -2.81
+     ],
+     "keepWinners": 0,
+     "keepLosers": 0.393
+    }
+   }
+  }
+ }
+}

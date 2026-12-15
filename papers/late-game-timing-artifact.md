@@ -6,7 +6,7 @@
 
 The estimated breakdown in calibration is much larger when “late” is defined by exchange close. In Kalshi NBA, NHL and MLB moneylines, a candle-based reconstruction recovers Moshrefi’s large distortion in the last ten minutes before exchange close. In the sample with ESPN play-by-play, contracts priced from 3¢ to 20¢ win about 8 percentage points less often than their prices imply in that window. In the final regulation window defined by the game clock or inning, the gaps are substantially smaller and imprecisely estimated. Men’s college basketball still shows a negative gap in the final regulation window, but the point estimate is similar to those in earlier bins.
 
-These comparisons weaken the interpretation that prices suddenly become less reliable at a point traders can identify live. They do not establish that late prices are well calibrated. Nor do they separate selection from counting backward from other differences between windows, such as the mix of games and prices.
+These comparisons weaken the interpretation that prices suddenly become less reliable at a point traders can identify live. On their own they do not separate selection from other differences between windows, such as the mix of games and prices. A paired test (Section 4) does: holding prices fixed at a live checkpoint, a window counted back from the actual finish keeps most eventual losers and almost no eventual winners, and that selection alone produces a gap of about −8 points from prices that were within about 1 to 3 points of right when quoted. This does not establish that late prices are well calibrated.
 
 ## Why the clock matters
 
@@ -56,10 +56,36 @@ In the close-time bin, 8% of NBA, 32% of NHL and 42% of MLB contract volume come
 
 The final regulation longshot gap is −3.3 points, close to the estimates in the rest of the second half and the earlier bin. This is evidence of a negative gap in several windows, not evidence that the gaps are identical. The close-based estimate is more negative, but the comparison does not hold the set of game states fixed.
 
-## Testing the timing explanation
+## 4. Paired test: same live prices, then the hindsight windows
 
-On a common sample of games, compare (1) the original exchange-close window, (2) a window anchored to the actual final play after excluding postgame and final-play-straddling candles, and (3) a checkpoint observable in real time, such as the first recorded play at or below 3:00 left in regulation, or a specified inning boundary in baseball. For the third comparison, use only completed candles available by the checkpoint and set a maximum price age in advance. Report how many games, candles and distinct longshot wins enter each window, show the price distributions, and bootstrap the differences jointly by game. As a direct check on the overtime mechanism, measure how often a longshot observation at the live checkpoint also falls inside the close-time window, separately for games that do and do not go to overtime. These tests are not part of the current results.
+The comparisons above use different observations in each column. This test holds the observations fixed. For each game, take the price of the side trading at 3¢–20¢ at a moment a trader can see live: the first play at or below 3:00 left in regulation (NBA 4th quarter, NHL 3rd period, college 2nd half) or the first play of the 9th inning in MLB ("early"), and again at 1:00 left or the start of the bottom of the 9th ("late"). The price is the last completed one-minute candle with a trade, ending at or before that play and at most five minutes old. One observation per game, unweighted. Then apply two backward-looking filters to those same observations: the checkpoint is within 10 wall-clock minutes of ESPN's final play, or within 10 minutes of exchange close.
 
-Before that rerun, treat basketball plays with missing game clocks as unknown rather than late: the current JavaScript can treat a null clock as zero in its cutoff comparison. Also validate the order and availability of play-by-play timestamps, and check sensitivity to one observation per game and to excluding candles that cross a clock boundary. Overtime and extra innings are separate from the regulation estimates. This note does not test Moshrefi’s parlay results or whether the prices offer a tradable edge.
+| Early checkpoint | All checkpoint observations | Kept by "within 10 min of final play" | Winners kept | Losers kept | Change in gap [95% range] |
+|---|---|---|---|---|---|
+| NBA | 91 obs, 8 wins, gap −0.9 pp | 39 obs, 0 wins, gap −7.9 pp | 0% | 47% | −7.0 [−12.9, −1.7] |
+| NHL | 159 obs, 16 wins, gap −0.6 pp | 132 obs, 2 wins, gap −8.9 pp | 13% | 91% | −8.3 [−12.8, −4.2] |
+| MLB | 282 obs, 26 wins, gap 0.0 pp | 108 obs, 0 wins, gap −8.6 pp | 0% | 42% | −8.6 [−11.8, −5.3] |
+| College | 377 obs, 26 wins, gap −2.9 pp | 43 obs, 0 wins, gap −7.1 pp | 0% | 12% | −4.3 [−6.9, −1.7] |
+
+| Late checkpoint | All checkpoint observations | Kept by "within 10 min of final play" | Winners kept | Losers kept | Change in gap [95% range] |
+|---|---|---|---|---|---|
+| NBA | 59 obs, 5 wins, gap −1.2 pp | 42 obs, 0 wins, gap −9.6 pp | 0% | 78% | −8.3 [−16.1, −1.9] |
+| NHL | 100 obs, 6 wins, gap −3.0 pp | 94 obs, 1 win, gap −7.8 pp | 17% | 99% | −4.8 [−9.7, −1.0] |
+| MLB | 130 obs, 11 wins, gap −0.8 pp | 100 obs, 0 wins, gap −9.0 pp | 0% | 84% | −8.3 [−13.5, −3.7] |
+| College | 267 obs, 15 wins, gap −3.4 pp | 134 obs, 1 win, gap −7.6 pp | 7% | 53% | −4.3 [−7.2, −1.8] |
+
+Ranges come from 2,000 paired resamples of games (the filtered and unfiltered gaps are recomputed on the same resample).
+
+At the live checkpoints, the professional-league gaps are within about 1 point of zero at the early checkpoint and between −0.8 and −3.0 points at the late one, on small samples. Applying the backward-looking filter to the same prices keeps most eventual losers and almost none of the eventual winners, and that alone moves the gap to about −8 to −10 points, close to the size of the close-time distortion in Table 1. The mechanism is not only overtime: a comeback usually makes the rest of the game take longer in real time (fouls, timeouts, a bottom of the 9th, overtime), which pushes the comeback team's earlier cheap price outside a window counted back from the finish.
+
+The exchange-close filter points the same way (no eventual winner is kept in any professional league), but it keeps few observations, because exchange close came a median 12 minutes after the final play in the NBA, 27 in the NHL and 7 in MLB in this period (1 minute in college basketball). Kept observations: NBA 4 and 9, NHL 11 and 9, MLB 20 and 21 (early and late); college 20 and 99. So most of the close-time window's volume comes from the very end of games and after them, and this test can show the selection directly only for the final-play window.
+
+What this shows: a window counted back from the finish keeps observations according to how the game turned out, and that selection by itself produces a gap of the size Moshrefi reports, using prices that were close to right when quoted. What it does not show: that every part of the close-time pattern is selection, or that late prices are well calibrated; the live-checkpoint samples are small (59 to 377 games per cell). College basketball keeps a negative gap of about 3 points at the live checkpoints.
+
+Checks done for this version: no basketball or hockey plays had a missing game clock (the code now treats a missing clock as unknown rather than 0:00); the bootstrap uses a standard seeded generator (mulberry32); an audit of the ESPN matches found 2 wrong MLB matches out of 1,468 (the other one-code matches were spelling differences such as WAS/WSH and AZ/ARI), too few to affect the tables. Of the 1,468 matched professional games, 1,461 have play-by-play and settled markets, and 1,455 have trades in the final regulation bin.
+
+## Scope
+
+Overtime and extra innings are kept separate from the regulation estimates. This note does not test Moshrefi’s parlay results or whether the prices offer a tradable edge. Prior work already plots Kalshi NBA calibration by game-clock minutes remaining ([Angelini and De Angelis, Figure 2](https://arxiv.org/html/2606.07811v1#S5)), so the live-clock benchmark itself is not new; the contribution here is showing that a window counted back from the finish changes calibration for prices observed at the same live moment. [Page (2012)](https://doi.org/10.1080/00036846.2010.498578) reports late comeback overpricing; its clock definition has not yet been checked.
 
 [Analysis code](../browser/late_game_timing_artifact.js) · [Saved results](../data/late_game_timing_artifact.json)

@@ -59,6 +59,7 @@ function gameState(lg, p, T) {
   let last = null; for (const x of p) { if (x[0] > T) break; last = x; } if (!last) return 'earlier';
   const regEnd = { NBA: 4, NHL: 3, MLB: 9, CBB: 2 }[lg]; if (last[1] > regEnd) return 'overtime';
   if (lg == 'MLB') return last[1] == 9 ? 'final stretch' : 'rest of final period';
+  if (last[2] == null) return 'unknown clock';   // never treat a missing clock as 0:00 (no such plays in the Dec 2026 run)
   const rem = lg == 'NHL' ? 1200 - last[2] : last[2];
   return rem <= 300 ? 'final stretch' : 'rest of final period';
 }
@@ -92,3 +93,44 @@ function summarize(R, nb = 200) { // with game-bootstrap 95% ranges
 // College basketball (Nov 3 - Dec 10 2026, live endpoints /markets?series_ticker=KXNCAAMBGAME&status=settled
 // and /series/KXNCAAMBGAME/markets/{t}/candlesticks with *_dollars / volume_fp fields; ESPN
 // mens-college-basketball scoreboard groups=50; matched by start window and team names) uses the same functions with lg 'CBB'.
+
+// ---- 4. Paired checkpoint test (added Dec 14, 2026 after review) ----
+// Fix the observations first, at a moment a trader can see live, then apply the hindsight windows
+// to those same observations. If late-window miscalibration comes from which observations a
+// backwards-looking window keeps, the window should keep eventual losers and drop eventual winners.
+// Note on matching: the original run accepted an ESPN game when one team code matched; an audit found
+// 2 wrong MLB matches of 1,468 (codes DETBOS and AZNYM); the rest of the one-code matches were
+// alias differences (WAS/WSH, AZ/ARI, CWS/CHW).
+const mulberry32 = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+function buildGames(sets) { // sets: [[MK, C, PBP, lgOf], ...]
+  const G = {};
+  for (const [MK, C, PBP, lgOf] of sets) for (const [t, m] of Object.entries(MK)) {
+    const p = PBP[m.e]; if (!Array.isArray(p) || !p.length || (m.res != 'yes' && m.res != 'no') || !Array.isArray(C[t])) continue;
+    const g = G[m.e] = G[m.e] || { e: m.e, lg: lgOf(t), close: m.close, p, ms: [] }; g.ms.push({ t, res: m.res, c: C[t] }); }
+  return Object.values(G);
+}
+function checkpointTime(g, which) { // early: 3:00 left in regulation / top of 9th; late: 1:00 left / bottom of 9th
+  const p = g.p, lg = g.lg; let pl = null;
+  if (lg == 'MLB') pl = which == 'early' ? p.find(x => x[1] == 9) : p.find(x => x[1] == 9 && x[2] == 1);
+  else { const per = { NBA: 4, NHL: 3, CBB: 2 }[lg], X = which == 'early' ? 180 : 60;
+    pl = p.find(x => x[1] == per && x[2] != null && (lg == 'NHL' ? 1200 - x[2] : x[2]) <= X); }
+  return pl ? pl[0] : null;
+}
+function priceAt(c, T) { let v = null; for (const k of c) { if (k[0] > T) break; if (k[1] != null && k[2] > 0 && k[0] >= T - 300) v = k[1]; } return v; }
+function checkpointCohort(GG, which) { // one 3-20c observation per game
+  const rows = [], regEnd = { NBA: 4, NHL: 3, CBB: 2, MLB: 9 };
+  for (const g of GG) { const T = checkpointTime(g, which); if (!T) continue; const fin = g.p[g.p.length - 1][0]; if (T > fin) continue;
+    for (const m of g.ms) { const pr = priceAt(m.c, T); if (pr == null || pr < 0.03 || pr > 0.2) continue;
+      rows.push({ e: g.e, lg: g.lg, pr, won: m.res == 'yes' ? 1 : 0, toFinal: (fin - T) / 60, toClose: (g.close - T) / 60, ot: g.p.some(x => x[1] > regEnd[g.lg]) ? 1 : 0 }); break; } }
+  return rows;
+}
+function pairedWindow(R, keep, seed) {
+  const gap = S => S.length ? 100 * S.reduce((s, r) => s + r.won - r.pr, 0) / S.length : null, F = R.filter(keep), rnd = mulberry32(seed), d = [];
+  for (let i = 0; i < 2000; i++) { const B = R.map(() => R[Math.floor(rnd() * R.length)]); const b = gap(B.filter(keep)); if (b != null) d.push(b - gap(B)); }
+  d.sort((x, y) => x - y); const W = R.filter(r => r.won), L = R.filter(r => !r.won);
+  return { n: F.length, wins: F.filter(r => r.won).length, gap: gap(F), diffVsAll: F.length ? gap(F) - gap(R) : null,
+    diffCi: d.length > 100 ? [d[50], d[1949]] : null, keepWinners: W.filter(keep).length / Math.max(1, W.length), keepLosers: L.filter(keep).length / Math.max(1, L.length) };
+}
+// usage: const GG = buildGames([[MO.mk, MO.c, ME.pbp, t => t.slice(2, 5)], [CB.mk, CB.c, CB.pbp, t => 'CBB']]);
+//   const R = checkpointCohort(GG, 'early').filter(r => r.lg == 'NHL');
+//   pairedWindow(R, r => r.toFinal <= 10, 7); pairedWindow(R, r => r.toClose <= 10, 7);

@@ -105,6 +105,75 @@ Across all sides that were cheap in the final stretch, prices were about right (
 
 (College basketball: weighted by contracts, as in Section 3, the final-stretch gap is −3.3 points; one observation per side, as here, it is 0.0. The weighted figure is pulled by a few heavily traded games.)
 
+## 6. Robustness checks
+
+These checks were written down, with what would count against the main finding, before any of them were run ([plan](timing-robustness-plan.md)). All results are reported, including the ones that came out weaker than expected.
+
+**6a. Simulation with prices that are right by construction.** If the selection story is correct, a backward-counted window should create a negative gap even in a market where every price is exactly right. The simulation ([code](../sim/timing_selection_sim.py)) plays out basketball games as a random walk in the score margin and hockey games as random goals, prices each moment at the true win probability, and adds two real-world features one at a time: overtime when tied, and a slower wall clock in close finishes (fouls, timeouts, pulled goalies). Cheap-side gaps (3¢–20¢), in percentage points:
+
+| Setting | Last 10 wall-clock min before the end | Last 5 min on the game clock |
+|---|---|---|
+| Basketball, overtime + slow close finishes | −3.9 | +0.1 |
+| Basketball, overtime only | −0.9 | +0.5 |
+| Basketball, slow close finishes only | −2.4 | −0.7 |
+| Basketball, neither | +0.2 | +0.1 |
+| Hockey, overtime + slow close finishes | −2.8 | −0.3 |
+| Hockey, overtime only | −4.3 | +0.6 |
+| Hockey, slow close finishes only | +4.1 | −0.3 |
+| Hockey, neither | +0.1 | +0.2 |
+
+With fair prices, the game-clock window stays near zero in every setting, and the backward-counted window turns negative once comebacks take longer than non-comebacks. The pre-set failure test (a gap smaller than 2 points in the realistic setting) is not met. Two caveats: the simulated gaps are about half the size of the observed ones (−3 to −4 versus −8), so these simple ingredients do not account for the whole distortion; and in hockey the slow-finish setting on its own pushes the gap the other way, so the direction depends on which ingredient dominates. The simulation shows the mechanism exists, not its exact size.
+
+**6b. Placebo end times that do not depend on the result.** Replace each game's real end with a fake one: its start plus the length of a randomly chosen other game in the same league (200 draws), then count back 10 minutes. This keeps everything about the window except its link to the outcome. If late-game prices were simply bad, the fake window should show a gap close to the real one.
+
+| League | Exchange-close window | Final-play window | Placebo window: median [95% of draws] |
+|---|---|---|---|
+| NBA | −7.8 | −5.7 | +2.6 [−3.2, +10.8] |
+| NHL | −8.9 | −8.6 | 0.0 [−3.9, +8.4] |
+| MLB | −8.0 | −7.7 | −1.6 [−5.7, +2.6] |
+| College | −6.6 | −6.4 | −4.2 [−6.6, −1.4] |
+
+In the three pro leagues the placebo gap is near zero and the real-end windows sit well outside the range of placebo draws. College is different: the placebo is also negative, consistent with the ordinary 3–4 point longshot bias college markets show all game (Section 3), so in college the real-end window adds about 2 points on top of a real bias. (A first version capped each fake end at the real final play; that cap brought the real end back in, so it was dropped. Its medians are in the saved results.)
+
+**6c. Price-band profile.** In two-outcome games the favorite's price is one minus the longshot's, so "favorites look underpriced" is not separate evidence. Instead, the selection story predicts that the close-window distortion is largest for cheap sides and near zero for sides near 50¢, where a comeback is not needed to win. Per side, unweighted, in the exchange-close window:
+
+| League | 3–10¢ | 10–20¢ | 20–40¢ | 40–60¢ |
+|---|---|---|---|---|
+| NBA | −5.1 (27) | −13.4 (10) | −5.8 (13) | +0.6 (12) |
+| NHL | −6.4 (17) | −12.7 (9) | −30 (1) | −6.1 (21) |
+| MLB | −4.6 (188) | −12.1 (99) | −21.6 (61) | −9.0 (23) |
+| College | −4.5 (380) | −8.5 (248) | −6.9 (229) | −1.3 (180) |
+
+(Number of sides in brackets.) The prediction holds for NBA and college but not for NHL and MLB, where 40–60¢ sides in the window also lost more than their prices implied. Those cells are small (21 and 23 sides), but this check only partly supports the selection story.
+
+**6d. Every trade instead of one-minute candles.** The main tables give each one-minute candle its last price. Moshrefi uses individual executions, so all 8.3 million Kalshi executions in the same 1,461 games were pulled (from 5 minutes before the final period, or the 7th inning, to the earlier of close and 2 minutes after the final play) and weighted by trade count, as she does:
+
+| | Her window (last 10 min before close): slope | gap | Live final stretch: slope | gap |
+|---|---|---|---|---|
+| NBA | 1.72 [1.24, 3.28] | −8.5 [−10.2, −6.8] | 0.87 [0.64, 1.19] | +4.2 [−2.4, +12.4] |
+| NHL | 4.33 [2.49, 12.06] | −8.6 [−10.0, −7.2] | 1.13 [0.92, 1.44] | −1.7 [−5.9, +3.3] |
+| MLB | 2.12 [1.61, 3.37] | −8.0 [−10.2, −5.0] | 1.01 [0.83, 1.23] | −0.5 [−4.2, +4.2] |
+| Pooled | 1.91 [1.49, 2.92] | −8.3 [−9.7, −6.6] | 0.92 [0.77, 1.18] | +2.3 [−2.8, +6.9] |
+
+The trade-level numbers match the candle-based ones closely, and the slopes in her window are close to her published 1.62 (NBA), 4.56 (NHL) and 2.05 (MLB). Contract weights give the same picture (pooled her window 1.96, final stretch 0.90). The pre-set failure test (pooled final-stretch range entirely below −3) is not met. Section 5's retention check on trades: the window keeps 9% of eventual winners vs 19% of losers in NBA (difference −7.6 [−15.0, +0.5], weaker than with candles), 0% vs 8% in NHL (−10.3 [−14.1, −6.7]) and 15% vs 65% in MLB (−7.2 [−9.9, −4.6]). One limitation: trades more than 2 minutes after the final play were not pulled, so her window is slightly truncated; Section 5 found under 1% of its cheap volume falls after the final play.
+
+**6e. More games.** The same tests on 3,657 games outside her sample: the 2025–26 NBA and NHL regular seasons through February (932 and 976 games) and the 2026 MLB season from May 16 to September (1,749 games). ESPN games were matched only when both team codes agreed (3,682 of 3,716 events; the unmatched are mostly postponed games and doubleheaders).
+
+| | Her window (last 10 min before close): slope | gap | Live final stretch: slope | gap |
+|---|---|---|---|---|
+| NBA | 1.70 [1.29, 3.00] | −4.3 [−8.4, +3.2] | 1.17 [1.00, 1.39] | −2.7 [−5.0, +1.5] |
+| NHL | 5.03 [4.99, 15.16] | −8.8 [−9.1, −5.5] | 0.86 [0.72, 0.96] | +2.6 [−0.2, +7.5] |
+| MLB | 1.82 [1.63, 2.13] | −6.8 [−7.9, −5.8] | 0.99 [0.93, 1.16] | +0.6 [−2.3, +2.4] |
+| Pooled | 1.81 [1.71, 2.41] | −6.7 [−8.3, −6.2] | 1.07 [1.01, 1.15] | −1.0 [−2.7, −0.2] |
+
+The pattern repeats: steep slopes and gaps of −4 to −9 in the close window, slopes near 1 on the live clock. The pre-set failure test (pooled final-stretch range entirely below −2) is not met. But with three times the games, the pooled live final-stretch gap is now distinguishable from zero: about −1 point, with NBA the most negative (−2.7). So late live prices are not perfectly calibrated; the claim that survives is that the live bias is small next to the close-window figure.
+
+In this period Kalshi closed markets later after the final play (median 14 minutes in NBA and 33 in NHL, vs 12 and 27 in March–May), so her window catches much less live play: 359 NBA and only 118 NHL games have any trades in it, and the NHL figure rests on 614 candles. That also makes Section 5's retention test uninformative for these two leagues (the window keeps 26 NBA sides and 1 NHL side). For MLB it repeats: the window keeps 16% of eventual winners vs 71% of losers, and the kept sides' gap is −6.6 points [−8.2, −5.1] below all cheap final-stretch sides. Closing delay again does not depend on the outcome (median lag for winners vs losers: NBA 14.2 vs 14.8 minutes, NHL 32.8 vs 33.0, MLB 5.9 vs 6.1).
+
+The paired test (Section 4), which counts back from the final play rather than from close and so does not depend on closing delays, repeats in all three leagues. At the early checkpoint (3:00 left; top of the 9th), cheap sides are about right overall (NBA −0.5, NHL +0.5, MLB +0.2 points), and the "within 10 minutes of the final play" window keeps winners at 19%, 23% and 0% versus losers at 48%, 91% and 46%, shifting the gap by −3.9 [−7.8, −0.3], −7.0 [−9.5, −4.6] and −8.8 [−10.8, −6.9]. One exception to "about right at the checkpoint": NBA sides at 1:00 left were overpriced by 5.4 points (182 sides, 8 wins), in line with the small negative NBA final-stretch gap above.
+
+**What the checks add up to.** Every check that targets the mechanism points the same way: a window counted back from the end keeps losers and drops winners, even when prices are right by construction (6a), and the distortion vanishes when the end is replaced with one unrelated to the outcome (6b, pro leagues). Executions reproduce her published slopes on her own sample (6d), and more games reproduce the pattern (6e). The weaker spots, stated plainly: the simulation produces about half the observed size; the 40–60¢ bands in NHL and MLB do not behave as predicted; NBA retention is weaker on trades; and with the larger sample a small live late-game longshot bias (about 1 point pooled, about 3 in NBA, about 3–4 in college) is detectable. The finding is best stated as: most of the late-game distortion measured from exchange close comes from how the window selects observations, and what remains on a live clock is a small bias similar to the ordinary longshot bias, not a late-game breakdown.
+
 ## Scope
 
 Overtime and extra innings are kept separate from the regulation estimates. This note does not test Moshrefi’s parlay results or whether the prices offer a tradable edge. Prior work already plots Kalshi NBA calibration by game-clock minutes remaining ([Angelini and De Angelis, Figure 2](https://arxiv.org/html/2606.07811v1#S5)), so the live-clock benchmark itself is not new; the contribution here is showing that a window counted back from the finish changes calibration for prices observed at the same live moment. [Page (2012)](https://doi.org/10.1080/00036846.2010.498578) reports late comeback overpricing; its clock definition has not yet been checked.

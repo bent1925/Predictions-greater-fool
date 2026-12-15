@@ -195,3 +195,44 @@ function trAgg(){const A={};
 // first, capped version reintroduced the real end and was discarded). Then
 // take the 10-minute window before the fake end and compute the 3-20c gap,
 // 200 noise draws per league; report median and 2.5-97.5% range.
+
+// Note: some 2025-26 close_time values carry fractional seconds; the candle endpoint rejects non-integer start_ts/end_ts (HTTP 400), hence Math.floor.
+// ---- 6. More games (robustness check, Dec 15 2026) ----
+// Same tests on games outside her window: NBA + NHL Oct 1 2025 - Feb 28 2026, MLB May 16 - Sep 30 2026
+// (all before Kalshi's historical cutoff). ESPN games are matched only when BOTH team codes match
+// (after the alias map below) and the start is within 20 min of Kalshi expected_expiration_time - 3h.
+const ALIAS = { WSH: 'WAS', ARI: 'AZ', CHW: 'CWS', GS: 'GSW', NY: 'NYK', SA: 'SAS', NO: 'NOP', UTAH: 'UTA', NJ: 'NJD', LA: 'LAK', SJ: 'SJS', TB: 'TBL', KC: 'KC', SD: 'SD', SF: 'SF' };
+async function morePull(X) { // X = {mk:{}, c:{}, sb:{}, match:{}, pbp:{}, st:{}}
+  const R = { KXNBAGAME: ['2025-10-01', '2026-03-01'], KXNHLGAME: ['2025-10-01', '2026-03-01'], KXMLBGAME: ['2026-05-16', '2026-10-01'] };
+  for (const [s, [a, b]] of Object.entries(R)) { const lo = Date.parse(a + 'T00:00:00Z') / 1000, hi = Date.parse(b + 'T12:00:00Z') / 1000; let cur = '', stop = false;
+    while (!stop) { const r = await getJSON(`${KB}/historical/markets?series_ticker=${s}&limit=1000${cur ? '&cursor=' + cur : ''}`); if (!r || !r.markets) { X.st.err = (X.st.err || 0) + 1; break; }
+      for (const m of r.markets) { const c = Date.parse(m.close_time) / 1000; if (c < lo) { stop = true; continue; } if (c >= hi) continue;
+        X.mk[m.ticker] = { e: m.event_ticker, close: c, exp: Date.parse(m.expected_expiration_time) / 1000, res: m.result, v: +m.volume_fp || 0 }; }
+      cur = r.cursor; if (!cur) break; }
+    X.st[s] = Object.keys(X.mk).filter(t => t.startsWith(s)).length; }
+  // ESPN scoreboards for each day of each range
+  const jobs = []; for (const [s, [a, b]] of Object.entries(R)) { const lg = s.slice(2, 5);
+    for (let d = Date.parse(a + 'T00:00:00Z') - 86400000; d <= Date.parse(b + 'T00:00:00Z'); d += 86400000) jobs.push([lg, new Date(d).toISOString().slice(0, 10).replace(/-/g, '')]); }
+  let i = 0; const w1 = async () => { while (i < jobs.length) { const [lg, d] = jobs[i++]; const s = await getJSON(`https://site.api.espn.com/apis/site/v2/sports/${ESPN[lg]}/scoreboard?dates=${d}`);
+    for (const ev of (s && s.events) || []) { const c = ev.competitions[0]; X.sb[ev.id] = { lg, date: Date.parse(ev.date) / 1000, teams: c.competitors.map(x => x.team.abbreviation) }; } } };
+  await Promise.all([w1(), w1(), w1(), w1()]); X.sbDone = true;
+  // match: both teams
+  const evs = {}; for (const m of Object.values(X.mk)) evs[m.e] = m; const sbl = Object.entries(X.sb); X.unmatched = [];
+  for (const [e, m] of Object.entries(evs)) { const lg = e.slice(2, 5), codes = e.split('-')[1].replace(/^\d\d[A-Z]{3}\d\d(\d{4})?/, ''), start = m.exp - 3 * 3600;
+    const c = sbl.filter(([id, s]) => s.lg == lg && Math.abs(s.date - start) <= 1200 && s.teams.every(t => codes.includes(ALIAS[t] || t) || codes.includes(t)));
+    if (c.length == 1) X.match[e] = c[0][0]; else X.unmatched.push(e + (c.length ? ':amb' : '')); }
+  X.st.events = Object.keys(evs).length; X.st.matched = Object.keys(X.match).length;
+  // candles (only matched games) + play-by-play
+  const list = Object.keys(X.mk).filter(t => X.match[X.mk[t].e]); let j = 0;
+  const w2 = async () => { while (j < list.length) { const t = list[j++]; const m = X.mk[t];
+    const r = await getJSON(`${KB}/historical/markets/${t}/candlesticks?start_ts=${Math.floor(m.exp - 4 * 3600)}&end_ts=${Math.floor(m.close + 60)}&period_interval=1`);
+    X.c[t] = r && r.candlesticks ? r.candlesticks.filter(k => k.yes_bid || k.price).map(k => [k.end_period_ts, +k.volume > 0 && k.price && k.price.close != null ? +k.price.close : null, +k.volume || 0]) : 'fail'; } };
+  const ids = Object.entries(X.match); let k2 = 0;
+  const w3 = async () => { while (k2 < ids.length) { const [e, id] = ids[k2++]; const lg = e.slice(2, 5); const d = await getJSON(`https://site.api.espn.com/apis/site/v2/sports/${ESPN[lg]}/summary?event=${id}`);
+    if (!d || !d.plays) { X.pbp[e] = 'fail'; continue; }
+    X.pbp[e] = lg == 'MLB' ? d.plays.filter(x => x.wallclock && x.period && x.period.number >= 7).map(x => [Date.parse(x.wallclock) / 1000, x.period.number, x.period.type == 'Top' ? 0 : x.period.type == 'Bottom' ? 1 : 2])
+      : d.plays.filter(x => x.wallclock && x.period && x.period.number >= (lg == 'NBA' ? 4 : 3)).map(x => [Date.parse(x.wallclock) / 1000, x.period.number, toSec(x.clock && x.clock.displayValue)]); } };
+  await Promise.all([w2(), w2(), w2(), w2(), w3(), w3(), w3()]); X.done = true;
+}
+// usage: const X6 = {mk:{}, c:{}, sb:{}, match:{}, pbp:{}, st:{}}; await morePull(X6);
+//   const GG6 = buildGames([[X6.mk, X6.c, X6.pbp, t => t.slice(2, 5)]]); then the Section 2, 4 and 5 functions above.

@@ -1329,6 +1329,341 @@
     }
    },
    "key": "her=close-minus-trade 0-10 min window; fs=live final stretch (last 5 min of final period / 9th inning); rest=earlier in the pulled span; _trades=trade-count weights, _contracts=contract weights"
+  },
+  "more_games": {
+   "games": {
+    "NBA": 932,
+    "NHL": 976,
+    "MLB": 1749
+   },
+   "bins": {
+    "NBA": {
+     "her": {
+      "games": 359,
+      "trades": 2217,
+      "cheapGap": -4.29,
+      "cheapCi": [
+       -8.37,
+       3.2
+      ],
+      "slope": 1.7,
+      "slopeCi": [
+       1.29,
+       3
+      ]
+     },
+     "fs": {
+      "games": 910,
+      "trades": 25904,
+      "cheapGap": -2.67,
+      "cheapCi": [
+       -5.03,
+       1.5
+      ],
+      "slope": 1.17,
+      "slopeCi": [
+       1,
+       1.39
+      ]
+     },
+     "rest": {
+      "games": 910,
+      "trades": 32895,
+      "cheapGap": 0.03,
+      "cheapCi": [
+       -3.41,
+       4.32
+      ],
+      "slope": 1,
+      "slopeCi": [
+       0.78,
+       1.23
+      ]
+     }
+    },
+    "NHL": {
+     "her": {
+      "games": 118,
+      "trades": 614,
+      "cheapGap": -8.79,
+      "cheapCi": [
+       -9.11,
+       -5.47
+      ],
+      "slope": 5.03,
+      "slopeCi": [
+       4.99,
+       15.16
+      ]
+     },
+     "fs": {
+      "games": 956,
+      "trades": 16529,
+      "cheapGap": 2.55,
+      "cheapCi": [
+       -0.21,
+       7.53
+      ],
+      "slope": 0.86,
+      "slopeCi": [
+       0.72,
+       0.96
+      ]
+     },
+     "rest": {
+      "games": 968,
+      "trades": 49110,
+      "cheapGap": -0.61,
+      "cheapCi": [
+       -2.94,
+       2.78
+      ],
+      "slope": 1.02,
+      "slopeCi": [
+       0.89,
+       1.11
+      ]
+     }
+    },
+    "MLB": {
+     "her": {
+      "games": 1719,
+      "trades": 23614,
+      "cheapGap": -6.78,
+      "cheapCi": [
+       -7.89,
+       -5.83
+      ],
+      "slope": 1.82,
+      "slopeCi": [
+       1.63,
+       2.13
+      ]
+     },
+     "fs": {
+      "games": 1747,
+      "trades": 40517,
+      "cheapGap": 0.56,
+      "cheapCi": [
+       -2.3,
+       2.44
+      ],
+      "slope": 0.99,
+      "slopeCi": [
+       0.93,
+       1.16
+      ]
+     },
+     "rest": {
+      "games": 1749,
+      "trades": 137167,
+      "cheapGap": -0.55,
+      "cheapCi": [
+       -2.34,
+       0.64
+      ],
+      "slope": 1.02,
+      "slopeCi": [
+       0.97,
+       1.14
+      ]
+     }
+    },
+    "ALL": {
+     "her": {
+      "games": 2196,
+      "trades": 26445,
+      "cheapGap": -6.67,
+      "cheapCi": [
+       -8.31,
+       -6.15
+      ],
+      "slope": 1.81,
+      "slopeCi": [
+       1.71,
+       2.41
+      ]
+     },
+     "fs": {
+      "games": 3613,
+      "trades": 82950,
+      "cheapGap": -1.02,
+      "cheapCi": [
+       -2.7,
+       -0.22
+      ],
+      "slope": 1.07,
+      "slopeCi": [
+       1.01,
+       1.15
+      ]
+     }
+    }
+   },
+   "ret": {
+    "NBA": {
+     "sides": 594,
+     "winners": 62,
+     "keepW": 0.03,
+     "keepL": 0.05,
+     "gapAll": 1.06,
+     "gapKept": -2.88,
+     "nKept": 26,
+     "winsKept": 2,
+     "diff": -3.93,
+     "diffCi": [
+      -12.03,
+      6.38
+     ],
+     "lagW": 14.2,
+     "lagL": 14.81
+    },
+    "NHL": {
+     "sides": 565,
+     "winners": 50,
+     "keepW": 0,
+     "keepL": 0,
+     "gapAll": 0.75,
+     "gapKept": -11.21,
+     "nKept": 1,
+     "winsKept": 0,
+     "diff": -11.96,
+     "diffCi": [
+      -14.03,
+      null
+     ],
+     "lagW": 32.83,
+     "lagL": 32.97
+    },
+    "MLB": {
+     "sides": 1052,
+     "winners": 93,
+     "keepW": 0.16,
+     "keepL": 0.71,
+     "gapAll": 0.54,
+     "gapKept": -6.07,
+     "nKept": 699,
+     "winsKept": 15,
+     "diff": -6.61,
+     "diffCi": [
+      -8.19,
+      -5.13
+     ],
+     "lagW": 5.87,
+     "lagL": 6.07
+    }
+   },
+   "notes": "NBA+NHL Oct 1 2025-Feb 28 2026, MLB May 16-Sep 30 2026. 7,432 markets, 3,716 events, 3,682 matched to ESPN requiring both team codes (34 unmatched, mostly postponed/doubleheader MLB); 12 candle pulls failed. Candles, contract weights, 200 game bootstraps (bins); retention: per side, 2,000 row bootstraps.",
+   "her_window_composition_3_20c_volume_share_pct": {
+    "NBA": {
+     "final stretch": 68.2,
+     "overtime": 31.6,
+     "after final play": 0.1
+    },
+    "NHL": {
+     "final stretch": 89.6,
+     "after final play": 7.4,
+     "earlier": 3.0
+    },
+    "MLB": {
+     "final stretch": 79.3,
+     "overtime": 14.1,
+     "rest": 3.1,
+     "after final play": 2.3
+    }
+   },
+   "paired_checkpoint_final_play_within_10min": {
+    "NBA_early": {
+     "n": 236,
+     "wins": 21,
+     "gapAll": -0.47,
+     "kept": 107,
+     "keptWins": 4,
+     "keepW": 0.19,
+     "keepL": 0.48,
+     "gapKept": -4.36,
+     "diff": -3.89,
+     "diffCi": [
+      -7.75,
+      -0.25
+     ]
+    },
+    "NBA_late": {
+     "n": 182,
+     "wins": 8,
+     "gapAll": -5.36,
+     "kept": 126,
+     "keptWins": 1,
+     "keepW": 0.13,
+     "keepL": 0.72,
+     "gapKept": -8.48,
+     "diff": -3.13,
+     "diffCi": [
+      -6.2,
+      -0.63
+     ]
+    },
+    "NHL_early": {
+     "n": 405,
+     "wins": 40,
+     "gapAll": 0.45,
+     "kept": 341,
+     "keptWins": 9,
+     "keepW": 0.23,
+     "keepL": 0.91,
+     "gapKept": -6.51,
+     "diff": -6.96,
+     "diffCi": [
+      -9.52,
+      -4.61
+     ]
+    },
+    "NHL_late": {
+     "n": 260,
+     "wins": 15,
+     "gapAll": -2.15,
+     "kept": 243,
+     "keptWins": 8,
+     "keepW": 0.53,
+     "keepL": 0.96,
+     "gapKept": -4.54,
+     "diff": -2.39,
+     "diffCi": [
+      -4.44,
+      -0.58
+     ]
+    },
+    "MLB_early": {
+     "n": 849,
+     "wins": 78,
+     "gapAll": 0.18,
+     "kept": 355,
+     "keptWins": 0,
+     "keepW": 0.0,
+     "keepL": 0.46,
+     "gapKept": -8.62,
+     "diff": -8.8,
+     "diffCi": [
+      -10.77,
+      -6.94
+     ]
+    },
+    "MLB_late": {
+     "n": 398,
+     "wins": 44,
+     "gapAll": 1.35,
+     "kept": 308,
+     "keptWins": 18,
+     "keepW": 0.41,
+     "keepL": 0.82,
+     "gapKept": -3.8,
+     "diff": -5.14,
+     "diffCi": [
+      -7.49,
+      -2.89
+     ]
+    }
+   }
   }
  }
 }

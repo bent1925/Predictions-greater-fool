@@ -76,13 +76,13 @@ Because Kalshi sometimes closes a market many minutes after the game ends, a win
 
 ### 3.2 Samples
 
-- **Main sample (Moshrefi's period).** Kalshi NBA, NHL and MLB game-winner markets that closed between March 1 and May 15, 2026, which is approximately the period Moshrefi studies. That is 3,044 team contracts. 1,468 games matched to ESPN; 1,461 of those have both play-by-play and settled markets, and 1,455 had trading in the final stretch of regulation (defined below). By league: 392 NBA, 435 NHL and 628 MLB games. An audit of the matches found 2 wrong MLB matches out of 1,468, too few to affect any result. We do not have Moshrefi's exact game list or code, so our sample matches hers in period, leagues and method but is not guaranteed to be identical row by row. We have also not yet checked whether her sample includes playoff games in the same way ours does.
+- **Main sample (Moshrefi's period).** Kalshi NBA, NHL and MLB game-winner markets that closed between March 1 and May 15, 2026, which is approximately the period Moshrefi studies. That is 3,044 team contracts. 1,468 games matched to ESPN; 1,461 of those have both play-by-play and settled markets, and 1,455 had trading in the final stretch of regulation (defined below). By league: 392 NBA, 435 NHL and 628 MLB games. An audit of the matches found 2 wrong MLB matches out of 1,468, too few to affect any result. We do not have Moshrefi's exact game list or code, so our sample matches the original in period, leagues and method but is not guaranteed to be identical row by row. We have also not yet checked whether Moshrefi's sample includes playoff games in the same way ours does.
 - **College basketball.** 1,684 men's college basketball games from November 3 to December 10, 2026. This is not in Moshrefi's study; we added it as an extra league.
 - **Extra games for the robustness checks (Section 9.5).** 3,657 more games: NBA and NHL from October 2025 through February 2026, and MLB from May 16 to September 30, 2026.
 
 ### 3.3 How each trade-minute is treated
 
-In the main tables, each one-minute snapshot with at least one trade counts as one observation. Its price is the last trade price in that minute, and its weight is the number of contracts traded in that minute. This means that all the contracts traded within a minute are treated as if they traded at that minute's last price. Moshrefi instead uses each individual trade and weights each trade equally. Section 9.4 repeats the analysis her way and finds the same results.
+In the main tables, each one-minute snapshot with at least one trade counts as one observation. Its price is the last trade price in that minute, and its weight is the number of contracts traded in that minute. This means that all the contracts traded within a minute are treated as if they traded at that minute's last price. Moshrefi instead uses each individual trade and weights each trade equally. Section 9.4 repeats the analysis Moshrefi's way and finds the same results.
 
 ### 3.4 Game periods we compare
 
@@ -97,7 +97,7 @@ Numbers in square brackets, like −7.8 [−9.7, −5.9], are 95% ranges that sh
 
 ## 4. Step one: reproducing Moshrefi's numbers
 
-Before changing anything, we repeated her approach: group trades by minutes before the exchange closed the market, and compute the slope in the last 10 minutes before close.
+Before changing anything, we repeated Moshrefi's approach: group trades by minutes before the exchange closed the market, and compute the slope in the last 10 minutes before close.
 
 | Last 10 minutes before the market closed | Moshrefi's slope | Our slope | Our long-shot gap |
 |---|---|---|---|
@@ -105,13 +105,13 @@ Before changing anything, we repeated her approach: group trades by minutes befo
 | NHL | 4.56 | 5.07 | −10.2 points |
 | MLB | 2.05 | 2.08 | −7.6 points |
 
-How to read this: in the last 10 minutes before close, our slopes are close to hers in all three leagues (she labels this group by its midpoint, 5 minutes). Contracts priced 3 to 20 cents in that window won 7 to 10 percentage points less often than their prices said. Further back, 30 to 90 minutes before close, our slopes are near 1 in all three leagues, which also matches her pattern. So we start from the same result she reports.
+How to read this: in the last 10 minutes before close, our slopes are close to the published ones in all three leagues (Moshrefi labels this group by its midpoint, 5 minutes). Contracts priced 3 to 20 cents in that window won 7 to 10 percentage points less often than their prices said. Further back, 30 to 90 minutes before close, our slopes are near 1 in all three leagues, which also matches the original pattern. So we start from the same result Moshrefi reports.
 
 ## 5. Step two: the same data on the game clock
 
 Now we take the same trades and sort them by where the game was on the scoreboard when they happened.
 
-| | Last 10 min before market close (her clock) | Final stretch of regulation (last 5 min; MLB 9th inning) | Rest of final period (MLB 7th–8th) | Everything earlier, including before the game |
+| | Last 10 min before market close (Moshrefi's clock) | Final stretch of regulation (last 5 min; MLB 9th inning) | Rest of final period (MLB 7th–8th) | Everything earlier, including before the game |
 |---|---|---|---|---|
 | NBA, slope | 1.82 [1.35, 4.94] | 0.88 [0.64, 1.23] | 1.14 [0.87, 1.38] | 1.16 |
 | NBA, long-shot gap | −7.8 [−9.7, −5.9] | +4.1 [−2.8, +12.5] | −1.0 [−5.1, +5.6] | −4.0 [−6.7, −0.5] |
@@ -121,15 +121,15 @@ Now we take the same trades and sort them by where the game was on the scoreboar
 | MLB, long-shot gap | −8.0 [−9.5, −6.3] | −1.0 [−4.0, +3.2] | −1.0 [−3.8, +2.2] | −0.9 [−3.9, +1.9] |
 | All three leagues, slope | 1.98 [1.73, 2.81] | 0.93 [0.68, 1.06] | 1.10 [0.93, 1.32] | |
 
-How to read this: the first column is her clock. The large slopes and the −8 to −9 point gaps are there. The second column covers the last 5 minutes of the game by the scoreboard, which is the "end of the game" as a trader would experience it. There, the slopes are close to 1 and the long-shot gaps are small and not clearly different from zero. Pooled across the three leagues, the slope is 0.93 in the final stretch versus 1.98 on her clock.
+How to read this: the first column is Moshrefi's clock. The large slopes and the −8 to −9 point gaps are there. The second column covers the last 5 minutes of the game by the scoreboard, which is the "end of the game" as a trader would experience it. There, the slopes are close to 1 and the long-shot gaps are small and not clearly different from zero. Pooled across the three leagues, the slope is 0.93 in the final stretch versus 1.98 on Moshrefi's clock.
 
 Things to keep in mind when reading this table:
 
 - The first column here (1.82, 4.10, 2.27) differs slightly from Section 4 because here we only use games that matched to ESPN.
-- The columns do not contain the same trades or even exactly the same games. The pooled "her clock" column has trades from 862 games; the pooled final-stretch column has trades from 1,455 games. That is because many games have no trades in the last 10 minutes before close (for example, if the market closed 30 minutes after the game ended). So this table on its own does not prove that the difference between columns comes from selection; Section 7 tests that directly.
-- If each one-minute snapshot is counted equally instead of weighted by contracts traded, the pooled long-shot gap is −7.6 on her clock and −0.4 in the final stretch, the same picture.
-- The ranges for the final stretch in single leagues are wide. For the NHL, the range still allows a gap as negative as −7 points. So we cannot say each league's final stretch is perfectly priced; we can say it does not show the large error that her clock shows.
-- On her clock, some of the trading happens after the final play: by contracts traded, 8% (NBA), 32% (NHL) and 42% (MLB) of all volume in that window is in one-minute snapshots that end after ESPN's last play. Most of that after-the-game trading is at prices near 0 or 100 cents (the result is known), so it barely affects the long-shot numbers; Section 8 shows that under 1% of the 3-to-20-cent volume in her window is after the final play. (A snapshot that spans the final play can contain trades from before and after it, so these shares are approximate.)
+- The columns do not contain the same trades or even exactly the same games. The pooled "Moshrefi's clock" column has trades from 862 games; the pooled final-stretch column has trades from 1,455 games. That is because many games have no trades in the last 10 minutes before close (for example, if the market closed 30 minutes after the game ended). So this table on its own does not prove that the difference between columns comes from selection; Section 7 tests that directly.
+- If each one-minute snapshot is counted equally instead of weighted by contracts traded, the pooled long-shot gap is −7.6 on Moshrefi's clock and −0.4 in the final stretch, the same picture.
+- The ranges for the final stretch in single leagues are wide. For the NHL, the range still allows a gap as negative as −7 points. So we cannot say each league's final stretch is perfectly priced; we can say it does not show the large error that Moshrefi's clock shows.
+- On Moshrefi's clock, some of the trading happens after the final play: by contracts traded, 8% (NBA), 32% (NHL) and 42% (MLB) of all volume in that window is in one-minute snapshots that end after ESPN's last play. Most of that after-the-game trading is at prices near 0 or 100 cents (the result is known), so it barely affects the long-shot numbers; Section 8 shows that under 1% of the 3-to-20-cent volume in Moshrefi's window is after the final play. (A snapshot that spans the final play can contain trades from before and after it, so these shares are approximate.)
 - The "everything earlier" column shows a negative gap of about 4 points in the NBA and NHL. This is the ordinary long-shot bias: across many betting markets, long shots tend to be slightly overpriced throughout. That bias is not what Moshrefi's late-game result is about.
 
 ## 6. College basketball
@@ -141,7 +141,7 @@ College basketball was not in Moshrefi's paper. We added it to see whether the p
 | Slope | 1.78 [1.39, 2.02] | 1.19 [1.03, 1.35] | 1.26 [1.20, 1.52] | 1.09 |
 | Long-shot gap | −6.6 [−8.2, −3.2] | −3.3 [−5.0, −0.8] | −3.4 [−6.4, −2.8] | −3.0 [−5.2, −1.0] |
 
-How to read this: college basketball does have a real long-shot bias of about 3 points, and it shows up in every part of the game, not just at the end. In the final stretch, the gap (−3.3) is about the same as earlier in the game (−3.4, −3.0). On her clock, the gap roughly doubles to −6.6. So in college basketball, part of the late-game number is real (the bias that is there all game) and part of it appears to come from the clock. As with Section 5, this table compares different sets of trades, so it does not prove the extra amount is selection on its own.
+How to read this: college basketball does have a real long-shot bias of about 3 points, and it shows up in every part of the game, not just at the end. In the final stretch, the gap (−3.3) is about the same as earlier in the game (−3.4, −3.0). On Moshrefi's clock, the gap roughly doubles to −6.6. So in college basketball, part of the late-game number is real (the bias that is there all game) and part of it appears to come from the clock. As with Section 5, this table compares different sets of trades, so it does not prove the extra amount is selection on its own.
 
 College markets also closed very soon after games ended (median about 1 to 1.5 minutes), so after-the-game trading plays almost no role here.
 
@@ -194,7 +194,7 @@ The reason is the one in Section 2.1. A team that comes back makes the rest of t
 - It does not show that late prices are perfectly calibrated. The checkpoint samples are small (59 to 377 games per row), and at the late checkpoint the professional gaps range from −0.8 to −3.0.
 - College basketball keeps a negative gap of about 3 points at the live checkpoints. That is the all-game bias from Section 6.
 - It does not show that every part of the pattern on Moshrefi's clock is selection.
-- We could only run this test cleanly with "within 10 minutes of the final play," not with her exact clock ("within 10 minutes of the market close"). In this period, Kalshi closed markets a median of 12 minutes after the final play in the NBA, 27 in the NHL, 7 in MLB, and about 1 in college. So very few checkpoint observations fall inside her exact window: 4 and 9 (NBA, early and late), 11 and 9 (NHL), 20 and 21 (MLB), 20 and 99 (college). In all professional leagues, none of the observations her window keeps is an eventual winner, which points the same way, but there are too few to measure much. Section 8 looks at her exact window in another way.
+- We could only run this test cleanly with "within 10 minutes of the final play," not with Moshrefi's exact clock ("within 10 minutes of the market close"). In this period, Kalshi closed markets a median of 12 minutes after the final play in the NBA, 27 in the NHL, 7 in MLB, and about 1 in college. So very few checkpoint observations fall inside Moshrefi's exact window: 4 and 9 (NBA, early and late), 11 and 9 (NHL), 20 and 21 (MLB), 20 and 99 (college). In all professional leagues, none of the observations Moshrefi's window keeps is an eventual winner, which points the same way, but there are too few to measure much. Section 8 looks at Moshrefi's exact window in anotMoshrefi's way.
 
 ### 7.6 Data checks for this test
 
@@ -202,9 +202,9 @@ No basketball or hockey play had a missing game clock. (Our code treats a missin
 
 ## 8. Inside Moshrefi's exact window
 
-Section 7 could test her exact window only on a handful of observations. This section looks at her window directly, using all the trades in it.
+Section 7 could test Moshrefi's exact window only on a handful of observations. This section looks at Moshrefi's window directly, using all the trades in it.
 
-### 8.1 What is in her window
+### 8.1 What is in Moshrefi's window
 
 We asked: of the long-shot trading (3 to 20 cents) in the last 10 minutes before the market closed, when in the game did it happen? Almost all of it was live play at the very end of games, not after the game ended:
 
@@ -213,24 +213,24 @@ We asked: of the long-shot trading (3 to 20 cents) in the last 10 minutes before
 - MLB: 81% in the 9th inning, 15% in extra innings.
 - College: 62% in the last minute, 22% with 1 to 5 minutes left, 13% in overtime.
 
-Under 1% came from after the final play. So in practice her window is "the last minutes of the games whose markets happened to close soon after they ended."
+Under 1% came from after the final play. So in practice Moshrefi's window is "the last minutes of the games whose markets happened to close soon after they ended."
 
 ### 8.2 Does the closing delay depend on who won?
 
-If Kalshi tended to close markets later when a long shot won, that alone could tilt her window. It does not appear to. For teams that traded at 3 to 20 cents in the final stretch, the median time between the final play and the market close was about the same whether that team went on to win or lose: NBA 8.4 vs 11.0 minutes, NHL 27.3 vs 27.4, MLB 8.3 vs 7.3, college 1.5 vs 1.5. The closing delay adds randomness to which games fall into her window, but not a tilt toward losers.
+If Kalshi tended to close markets later when a long shot won, that alone could tilt Moshrefi's window. It does not appear to. For teams that traded at 3 to 20 cents in the final stretch, the median time between the final play and the market close was about the same whether that team went on to win or lose: NBA 8.4 vs 11.0 minutes, NHL 27.3 vs 27.4, MLB 8.3 vs 7.3, college 1.5 vs 1.5. The closing delay adds randomness to which games fall into Moshrefi's window, but not a tilt toward losers.
 
-### 8.3 Which teams does her window keep?
+### 8.3 Which teams does Moshrefi's window keep?
 
-We took every team that traded between 3 and 20 cents during the final stretch. For each, we took its average price during the final stretch (one observation per team, counted equally), whether it won, and whether any of its cheap final-stretch trades fell inside her window.
+We took every team that traded between 3 and 20 cents during the final stretch. For each, we took its average price during the final stretch (one observation per team, counted equally), whether it won, and whether any of its cheap final-stretch trades fell inside Moshrefi's window.
 
-| | Teams cheap in the final stretch | Of those, eventual winners | Her window keeps, of winners | Her window keeps, of losers | Gap, all these teams | Gap, only the teams her window keeps | Difference [95% range] |
+| | Teams cheap in the final stretch | Of those, eventual winners | Moshrefi's window keeps, of winners | Moshrefi's window keeps, of losers | Gap, all these teams | Gap, only the teams Moshrefi's window keeps | Difference [95% range] |
 |---|---|---|---|---|---|---|---|
 | NBA | 195 | 19 | 0% | 15% | +0.7 | −9.0 (26 teams, 0 won) | −9.7 [−14.1, −6.0] |
 | NHL | 223 | 18 | 0% | 8% | −0.9 | −8.5 (17 teams, 0 won) | −7.6 [−11.8, −4.1] |
 | MLB | 362 | 29 | 10% | 59% | −0.1 | −6.6 (200 teams, 3 won) | −6.5 [−9.2, −3.9] |
 | College | 785 | 71 | 20% | 49% | 0.0 | −5.6 (364 teams, 14 won) | −5.6 [−7.6, −3.5] |
 
-How to read this: across all teams that were cheap in the final stretch, prices were about right (all gaps within 1 point of zero). Her window keeps losers at several times the rate of winners. The teams it keeps show gaps of about −6 to −9 points, the same size as the error on her clock in Section 4. A cheap team that comes back is no longer cheap by the time the game's last minutes arrive, and its comeback makes the game longer, so its cheap moments fall before her window opens.
+How to read this: across all teams that were cheap in the final stretch, prices were about right (all gaps within 1 point of zero). Moshrefi's window keeps losers at several times the rate of winners. The teams it keeps show gaps of about −6 to −9 points, the same size as the error on Moshrefi's clock in Section 4. A cheap team that comes back is no longer cheap by the time the game's last minutes arrive, and its comeback makes the game longer, so its cheap moments fall before Moshrefi's window opens.
 
 (A note on college: weighted by contracts traded, as in Section 6, the final-stretch gap is −3.3 points; with one observation per team, as here, it is 0.0. The weighted number is pulled by a few heavily traded games.)
 
@@ -257,11 +257,11 @@ Before running any of these checks, we wrote down what result would count agains
 
 **What it shows.** With fair prices, the game-clock measure stays near zero in every setting, as it should. The backward-counted measure turns negative once comebacks take longer in real time than non-comebacks, even though no price is wrong. Our pre-written test for failure was "the backward-counted gap is smaller than 2 points in the realistic setting"; it was not met.
 
-**Where it falls short.** The simulated gaps (about −3 to −4) are about half the size of the real ones (about −8), so our simple simulation does not explain the whole real effect. Real games have more ways for comebacks to stretch time than we built in. And in hockey, slow close finishes on their own push the gap the other way (+4.1), so the direction depends on which feature dominates. The simulation shows the mechanism is real; it does not pin down its exact size.
+**Where it falls short.** The simulated gaps (about −3 to −4) are about half the size of the real ones (about −8), so our simple simulation does not explain the whole real effect. Real games have more ways for comebacks to stretch time than we built in. And in hockey, slow close finishes on their own push the gap the otMoshrefi's way (+4.1), so the direction depends on which feature dominates. The simulation shows the mechanism is real; it does not pin down its exact size.
 
 ### 9.2 Fake end times that have nothing to do with who won
 
-**The question.** If the error on her clock comes from the link between "when the game ended" and "who won," then replacing each game's real end with a fake end time that has no link to the result should make the error disappear. If instead late-game prices are simply bad, the error should stay.
+**The question.** If the error on Moshrefi's clock comes from the link between "when the game ended" and "who won," then replacing each game's real end with a fake end time that has no link to the result should make the error disappear. If instead late-game prices are simply bad, the error should stay.
 
 **What we did.** For each game, we made a fake end time: the game's actual start time plus the length of a randomly chosen other game from the same league. We then took the 10 minutes before that fake end and computed the long-shot gap. We repeated this 200 times with different random draws.
 
@@ -280,7 +280,7 @@ Before running any of these checks, we wrote down what result would count agains
 
 **The question.** In a two-team game, the favorite's price is roughly 100 cents minus the long shot's price, so checking "are favorites underpriced?" just repeats the long-shot check and adds no new evidence. A better test: if the error comes from losing comebacks, it should be biggest for cheap teams (which need a comeback to win) and close to zero for teams priced near 50 cents (which do not need a comeback; they just need to win a close game).
 
-**What we did.** For each team in her window, we took its average price there, grouped teams by price, and computed the gap in each group. One observation per team, counted equally. The number of teams is in brackets.
+**What we did.** For each team in Moshrefi's window, we took its average price there, grouped teams by price, and computed the gap in each group. One observation per team, counted equally. The number of teams is in brackets.
 
 | League | 3–10 cents | 10–20 cents | 20–40 cents | 40–60 cents |
 |---|---|---|---|---|
@@ -289,26 +289,26 @@ Before running any of these checks, we wrote down what result would count agains
 | MLB | −4.6 (188) | −12.1 (99) | −21.6 (61) | −9.0 (23) |
 | College | −4.5 (380) | −8.5 (248) | −6.9 (229) | −1.3 (180) |
 
-**What it shows.** The prediction holds for the NBA and college: the 40-to-60-cent group is close to zero. It does not hold for the NHL and MLB, where the 40-to-60-cent teams in her window also won less often than their prices said (−6.1 and −9.0). Those groups are small (21 and 23 teams), so the numbers are noisy, but this check only partly supports our explanation.
+**What it shows.** The prediction holds for the NBA and college: the 40-to-60-cent group is close to zero. It does not hold for the NHL and MLB, where the 40-to-60-cent teams in Moshrefi's window also won less often than their prices said (−6.1 and −9.0). Those groups are small (21 and 23 teams), so the numbers are noisy, but this check only partly supports our explanation.
 
 ### 9.4 Every individual trade instead of one-minute snapshots
 
 **The question.** Our main tables use one-minute snapshots and weight by contracts traded. Moshrefi uses every individual trade and weights each trade equally. Could that difference matter?
 
-**What we did.** We downloaded every individual Kalshi trade in the same 1,461 games, 8.3 million trades in all, from 5 minutes before the final period (MLB: the 7th inning) until the earlier of the market close and 2 minutes after the final play. We then repeated the main comparison, counting each trade once as she does.
+**What we did.** We downloaded every individual Kalshi trade in the same 1,461 games, 8.3 million trades in all, from 5 minutes before the final period (MLB: the 7th inning) until the earlier of the market close and 2 minutes after the final play. We then repeated the main comparison, counting each trade once as Moshrefi does.
 
-| | Her clock (last 10 min before close): slope | Her clock: long-shot gap | Final stretch on the game clock: slope | Final stretch: long-shot gap |
+| | Moshrefi's clock (last 10 min before close): slope | Moshrefi's clock: long-shot gap | Final stretch on the game clock: slope | Final stretch: long-shot gap |
 |---|---|---|---|---|
 | NBA | 1.72 [1.24, 3.28] | −8.5 [−10.2, −6.8] | 0.87 [0.64, 1.19] | +4.2 [−2.4, +12.4] |
 | NHL | 4.33 [2.49, 12.06] | −8.6 [−10.0, −7.2] | 1.13 [0.92, 1.44] | −1.7 [−5.9, +3.3] |
 | MLB | 2.12 [1.61, 3.37] | −8.0 [−10.2, −5.0] | 1.01 [0.83, 1.23] | −0.5 [−4.2, +4.2] |
 | All three | 1.91 [1.49, 2.92] | −8.3 [−9.7, −6.6] | 0.92 [0.77, 1.18] | +2.3 [−2.8, +6.9] |
 
-**What it shows.** Counting individual trades gives almost the same numbers as the one-minute snapshots, and our slopes on her clock are close to her published ones (1.62, 4.56, 2.05). Weighting each trade by contracts instead of counting each trade once gives the same picture (all three leagues: 1.96 on her clock, 0.90 in the final stretch). Our pre-written failure test was "the pooled final-stretch gap's range lies entirely below −3"; it was not met.
+**What it shows.** Counting individual trades gives almost the same numbers as the one-minute snapshots, and our slopes on Moshrefi's clock are close to Moshrefi's published ones (1.62, 4.56, 2.05). Weighting each trade by contracts instead of counting each trade once gives the same picture (all three leagues: 1.96 on Moshrefi's clock, 0.90 in the final stretch). Our pre-written failure test was "the pooled final-stretch gap's range lies entirely below −3"; it was not met.
 
-We also repeated Section 8.3 on individual trades. Her window kept 9% of eventual winners vs 19% of eventual losers in the NBA (difference −7.6 [−15.0, +0.5], weaker than with snapshots: the range now just includes zero), 0% vs 8% in the NHL (−10.3 [−14.1, −6.7]) and 15% vs 65% in MLB (−7.2 [−9.9, −4.6]).
+We also repeated Section 8.3 on individual trades. Moshrefi's window kept 9% of eventual winners vs 19% of eventual losers in the NBA (difference −7.6 [−15.0, +0.5], weaker than with snapshots: the range now just includes zero), 0% vs 8% in the NHL (−10.3 [−14.1, −6.7]) and 15% vs 65% in MLB (−7.2 [−9.9, −4.6]).
 
-**A limitation.** We did not download trades made more than 2 minutes after the final play, so her window is slightly cut short in this check. Section 8.1 found that under 1% of the long-shot volume in her window comes after the final play, so this should not matter much.
+**A limitation.** We did not download trades made more than 2 minutes after the final play, so Moshrefi's window is slightly cut short in this check. Section 8.1 found that under 1% of the long-shot volume in Moshrefi's window comes after the final play, so this should not matter much.
 
 ### 9.5 More games
 
@@ -316,24 +316,24 @@ We also repeated Section 8.3 on individual trades. Her window kept 9% of eventua
 
 **What we did.** We repeated the main comparison on 3,657 games from other periods: NBA and NHL from October 2025 through February 2026 (932 and 976 games) and MLB from May 16 to September 30, 2026 (1,749 games). This time we only accepted an ESPN match when both teams' abbreviations agreed; 3,682 of 3,716 games matched (the ones that did not were mostly postponed games and doubleheaders).
 
-| | Her clock: slope | Her clock: long-shot gap | Final stretch: slope | Final stretch: long-shot gap |
+| | Moshrefi's clock: slope | Moshrefi's clock: long-shot gap | Final stretch: slope | Final stretch: long-shot gap |
 |---|---|---|---|---|
 | NBA | 1.70 [1.29, 3.00] | −4.3 [−8.4, +3.2] | 1.17 [1.00, 1.39] | −2.7 [−5.0, +1.5] |
 | NHL | 5.03 [4.99, 15.16] | −8.8 [−9.1, −5.5] | 0.86 [0.72, 0.96] | +2.6 [−0.2, +7.5] |
 | MLB | 1.82 [1.63, 2.13] | −6.8 [−7.9, −5.8] | 0.99 [0.93, 1.16] | +0.6 [−2.3, +2.4] |
 | All three | 1.81 [1.71, 2.41] | −6.7 [−8.3, −6.2] | 1.07 [1.01, 1.15] | −1.0 [−2.7, −0.2] |
 
-**What it shows.** The same pattern: steep slopes and gaps of −4 to −9 on her clock, slopes near 1 on the game clock. Our pre-written failure test was "the pooled final-stretch gap's range lies entirely below −2"; it was not met.
+**What it shows.** The same pattern: steep slopes and gaps of −4 to −9 on Moshrefi's clock, slopes near 1 on the game clock. Our pre-written failure test was "the pooled final-stretch gap's range lies entirely below −2"; it was not met.
 
-**What is new.** With about three times as many games, the pooled final-stretch gap is now measurably below zero: about −1 point, with the NBA the most negative (−2.7). So prices at the end of games, measured on the live clock, are not perfect. They carry a small long-shot bias, similar in size to the bias earlier in games. What does not survive is the large late-game error on her clock.
+**What is new.** With about three times as many games, the pooled final-stretch gap is now measurably below zero: about −1 point, with the NBA the most negative (−2.7). So prices at the end of games, measured on the live clock, are not perfect. They carry a small long-shot bias, similar in size to the bias earlier in games. What does not survive is the large late-game error on Moshrefi's clock.
 
-**Her window is thinner in this period.** Kalshi closed markets later after the final play in these months (median 14 minutes in the NBA and 33 in the NHL, versus 12 and 27 in March to May). So her window contains much less live play: only 359 NBA games and 118 NHL games have any trading in it, and the NHL number rests on just 614 one-minute snapshots. For the same reason, the Section 8.3 test tells us little for these two leagues (her window keeps 26 NBA teams and only 1 NHL team). For MLB it repeats: her window keeps 16% of eventual winners vs 71% of eventual losers, and the teams it keeps show a gap 6.6 points [−8.2, −5.1] below all cheap final-stretch teams. Again the closing delay does not depend on who won (median for winners vs losers: NBA 14.2 vs 14.8 minutes, NHL 32.8 vs 33.0, MLB 5.9 vs 6.1).
+**Moshrefi's window is thinner in this period.** Kalshi closed markets later after the final play in these months (median 14 minutes in the NBA and 33 in the NHL, versus 12 and 27 in March to May). So Moshrefi's window contains much less live play: only 359 NBA games and 118 NHL games have any trading in it, and the NHL number rests on just 614 one-minute snapshots. For the same reason, the Section 8.3 test tells us little for these two leagues (Moshrefi's window keeps 26 NBA teams and only 1 NHL team). For MLB it repeats: Moshrefi's window keeps 16% of eventual winners vs 71% of eventual losers, and the teams it keeps show a gap 6.6 points [−8.2, −5.1] below all cheap final-stretch teams. Again the closing delay does not depend on who won (median for winners vs losers: NBA 14.2 vs 14.8 minutes, NHL 32.8 vs 33.0, MLB 5.9 vs 6.1).
 
 **The direct test (Section 7) on these games.** This test counts back from the final play, not the market close, so it does not depend on Kalshi's closing delay. It repeats in all three leagues. At the early checkpoint (3:00 left; top of the 9th), cheap teams were about right overall (NBA −0.5, NHL +0.5, MLB +0.2). The "within 10 minutes of the final play" filter kept winners at 19%, 23% and 0% and losers at 48%, 91% and 46%, and moved the gap by −3.9 [−7.8, −0.3], −7.0 [−9.5, −4.6] and −8.8 [−10.8, −6.9]. One exception to "about right at the checkpoint": in the NBA at the late checkpoint (1:00 left), cheap teams were overpriced by 5.4 points (182 games, 8 won), which fits the small negative NBA final-stretch gap above.
 
 ### 9.6 What the checks add up to
 
-The checks aimed at the explanation itself all point the same way. A window counted back from the end keeps losers and drops winners, even in a simulated market where every price is fair (9.1). The error goes away in the professional leagues when the end time is replaced with one that has no link to the result (9.2). Counting individual trades reproduces her published numbers on her own sample (9.4). And more games reproduce the pattern (9.5).
+The checks aimed at the explanation itself all point the same way. A window counted back from the end keeps losers and drops winners, even in a simulated market where every price is fair (9.1). The error goes away in the professional leagues when the end time is replaced with one that has no link to the result (9.2). Counting individual trades reproduces Moshrefi's published numbers on Moshrefi's own sample (9.4). And more games reproduce the pattern (9.5).
 
 The weaker spots:
 
@@ -347,7 +347,7 @@ So the best statement of the finding is: most of the late-game price error measu
 ## 10. What this note does and does not cover
 
 - Overtime and extra innings are kept separate from all "final stretch" numbers.
-- This note does not test Moshrefi's results on parlays (combined bets on several outcomes), only her late-game calibration result.
+- This note does not test Moshrefi's results on parlays (combined bets on several outcomes), only Moshrefi's late-game calibration result.
 - It does not test whether any of these prices could be traded profitably.
 - Measuring Kalshi NBA calibration by the game clock is not new on its own: [Angelini and De Angelis (Figure 2)](https://arxiv.org/html/2606.07811v1#S5) already plot it by game-clock minutes remaining. What this note adds is showing that a window counted back from the finish changes the measured calibration of prices that were observed at the same live moment, and why.
 - [Page (2012)](https://doi.org/10.1080/00036846.2010.498578) reports that late comebacks are overpriced in betting markets. We have not yet checked which clock that study used.

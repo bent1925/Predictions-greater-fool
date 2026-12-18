@@ -118,11 +118,11 @@ What these slopes mean in plain terms: on this clock, an NBA team priced at 10 c
 
 Now we take the same trades and sort them by where the game was on the scoreboard when they happened, instead of by the time left before the market closed.
 
-| League | Our data, timed Moshrefi's way (last 10 min before the market closed) | Our data, timed by the scoreboard (last 5 min of the game; MLB 9th inning) |
+| League | Our data, timed Moshrefi's way (last 10 min before the market closed) [95% range] | Our data, timed by the scoreboard (last 5 min of the game; MLB 9th inning) [95% range] |
 |---|---|---|
-| NBA | 1.61 | 0.88 |
-| NHL | 5.33 | 1.14 |
-| MLB | 1.97 | 0.99 |
+| NBA | 1.61 [1.21, 2.78] | 0.88 [0.64, 1.23] |
+| NHL | 5.33 [2.80, 11.01] | 1.14 [0.88, 1.48] |
+| MLB | 1.97 [1.48, 2.98] | 0.99 [0.81, 1.20] |
 
 Timed Moshrefi's way, the slopes are well above 1 in all three leagues. Timed by the scoreboard, the slopes are close to 1 in all three leagues, and each league's 95% range includes 1. In plain terms: on the scoreboard clock, a team priced at 10 cents in the last five minutes wins about 13% of the time in the NBA, 8% in the NHL and 10% in MLB, close to what the price says. The large late-game error appears only when time is counted backward from the market close.
 

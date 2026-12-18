@@ -33,7 +33,7 @@ We use two numbers to summarize calibration:
 - **The long-shot gap.** Take every trade where a contract was priced between 3 and 20 cents. For each, compute "did it win (1 or 0)" minus "the price (as a fraction of a dollar)." Average these over trades, counting each trade once, and multiply by 100. The result is in percentage points. A gap of 0 means long shots won exactly as often as their prices said. A gap of −8 means they won 8 percentage points less often than their prices said: for example, contracts that cost an average of 10 cents won only 2% of the time. Equivalently, a buyer lost about 8 cents per contract on average.
 - **The slope (called a "Platt slope" in the paper).** This summarizes calibration across all prices at once, not just the cheap ones. We fit a curve that predicts "did the team win" from the price (technically, a logistic regression of the win/loss outcome on the log-odds of the price). If prices are right, the fitted slope is 1. A slope above 1 means real outcomes are more lopsided than the prices: cheap teams win even less often than their price says and expensive teams win even more often. In the forecaster analogy, a slope above 1 is a forecaster who says "10%" when the real chance is 3%, and "90%" when the real chance is 97%: not confident enough. A slope of 2 is a large error; a slope of 4 or 5 is extreme.
 
-Both numbers count each trade once, the way Moshrefi does. As a check, we also recompute them with each trade weighted by the number of contracts in it; Section 5 reports that this changes nothing important.
+Both numbers count each trade once, the way Moshrefi does. As a check, we also recompute them with each trade weighted by the number of contracts in it; this changes nothing important (the numbers are in the saved results file).
 
 ### 1.3 What Moshrefi found
 
@@ -102,43 +102,31 @@ Numbers in square brackets, like −7.7 [−9.1, −5.7], are 95% ranges that sh
 
 ## 4. Step one: reproducing Moshrefi's numbers
 
-Before changing anything, we repeated Moshrefi's approach: group trades by minutes before the exchange closed the market, and compute the slope in each group.
+Before changing anything, we repeated Moshrefi's approach on our own copy of the data: group trades by minutes before the exchange closed the market, and compute the slope for trades in the last 10 minutes before close.
 
-| Minutes before the market closed | NBA | NHL | MLB | All three |
-|---|---|---|---|---|
-| 0 to 10 (Moshrefi: NBA 1.62, NHL 4.56, MLB 2.05) | 1.61 | 5.33 | 1.97 | 1.77 |
-| 10 to 20 | 1.29 | 3.44 | 1.58 | 1.40 |
-| 20 to 30 | 0.96 | 1.61 | 1.17 | 1.04 |
-| 30 to 90 | 0.99 | 1.04 | 0.96 | 0.98 |
-| More than 90 | 1.05 | 0.96 | 0.74 | 0.95 |
-| Long-shot gap, 0 to 10 minutes | −7.5 | −9.0 | −7.7 | −7.7 |
+| League | Moshrefi's published slope | Our slope, same method [95% range] |
+|---|---|---|
+| NBA | 1.62 | 1.61 [1.21, 2.78] |
+| NHL | 4.56 | 5.33 [2.80, 11.01] |
+| MLB | 2.05 | 1.97 [1.48, 2.98] |
 
-How to read this: each cell is the slope for trades made that many minutes before Kalshi closed the market. In the last 10 minutes before close, our slopes are close to the published ones in all three leagues (Moshrefi labels this group by its midpoint, 5 minutes). Contracts priced 3 to 20 cents in that window won 7.5 to 9 percentage points less often than their prices said. Further back, 30 to 90 minutes before close, the slopes are near 1, which also matches the original pattern. The high slopes still visible 10 to 20 minutes before close in the NHL and MLB fit the fact that Kalshi often closed those markets well after the game ended (a median of 27 minutes in the NHL), so the end of play often falls in that group. So we start from the same result Moshrefi reports.
+Our slopes are close to the published ones, and each published slope falls inside our 95% range. (Moshrefi reports no ranges.) Our numbers are not identical because we rebuilt the sample ourselves from Kalshi's records for the same period; we do not have Moshrefi's exact game list or code. So we start from the same result Moshrefi reports.
 
-## 5. Step two: the same data on the game clock
+What these slopes mean in plain terms: on this clock, an NBA team priced at 10 cents wins about 3% of the time, an MLB team about 1% of the time, and an NHL team almost never.
 
-Now we take the same trades and sort them by where the game was on the scoreboard when they happened.
+## 5. Step two: the same trades on the game clock
 
-| | Last 10 min before market close (Moshrefi's clock) | Final stretch of regulation (last 5 min; MLB 9th inning) | Rest of final period (MLB 7th–8th) | Everything earlier, including before the game |
-|---|---|---|---|---|
-| NBA, slope | 1.61 [1.21, 2.78] | 0.88 [0.64, 1.23] | 1.10 [0.85, 1.46] | 1.08 [0.86, 1.28] |
-| NBA, long-shot gap | −7.5 [−9.7, −4.6] | +3.6 [−3.0, +10.6] | −0.5 [−5.8, +5.6] | −3.0 [−6.8, +1.1] |
-| NHL, slope | 5.33 [2.80, 11.01] | 1.14 [0.88, 1.48] | 0.95 [0.75, 1.23] | 1.07 [0.89, 1.33] |
-| NHL, long-shot gap | −9.0 [−10.2, −7.6] | −1.2 [−5.8, +5.0] | +0.4 [−4.9, +5.8] | −2.3 [−6.8, +1.7] |
-| MLB, slope | 1.97 [1.48, 2.98] | 0.99 [0.81, 1.20] | 1.03 [0.89, 1.18] | 0.92 [0.77, 1.08] |
-| MLB, long-shot gap | −7.7 [−9.8, −4.2] | −0.2 [−4.4, +4.6] | −0.5 [−3.2, +3.0] | −0.2 [−4.0, +3.4] |
-| All three leagues, slope | 1.77 [1.42, 2.49] | 0.93 [0.75, 1.18] | 1.05 [0.91, 1.19] | 1.03 [0.90, 1.19] |
-| All three leagues, long-shot gap | −7.7 [−9.1, −5.7] | +2.2 [−2.7, +7.1] | −0.3 [−2.8, +3.1] | −2.4 [−4.8, +0.8] |
-| Games / trades in the column | 877 / 0.64 million | 1,479 / 3.1 million | 1,480 / 4.2 million | 1,482 / 15.7 million |
+Now we take the same trades and sort them by where the game was on the scoreboard when they happened, instead of by the time left before the market closed.
 
-How to read this: the first column is Moshrefi's clock. The large slopes and the −7.5 to −9 point gaps are there. The second column covers the last 5 minutes of the game by the scoreboard, which is the "end of the game" as a trader would experience it. There, the slopes are close to 1 and the long-shot gaps are not clearly different from zero. Pooled across the three leagues, the slope is 0.93 in the final stretch versus 1.77 on Moshrefi's clock.
+| League | Our data, timed Moshrefi's way (last 10 min before the market closed) | Our data, timed by the scoreboard (last 5 min of the game; MLB 9th inning) |
+|---|---|---|
+| NBA | 1.61 | 0.88 |
+| NHL | 5.33 | 1.14 |
+| MLB | 1.97 | 0.99 |
 
-Things to keep in mind when reading this table:
+Timed Moshrefi's way, the slopes are well above 1 in all three leagues. Timed by the scoreboard, the slopes are close to 1 in all three leagues, and each league's 95% range includes 1. In plain terms: on the scoreboard clock, a team priced at 10 cents in the last five minutes wins about 13% of the time in the NBA, 8% in the NHL and 10% in MLB, close to what the price says. The large late-game error appears only when time is counted backward from the market close.
 
-- The columns do not contain the same trades or even exactly the same games. The pooled "Moshrefi's clock" column has trades from 877 games; the final-stretch column has trades from 1,479 games. That is because many games have no trades in the last 10 minutes before close (for example, if the market closed 30 minutes after the game ended). So this table on its own does not prove that the difference between columns comes from selection; Section 7 tests that directly.
-- If each trade is weighted by the number of contracts in it instead of counted once, the pooled slope is 1.86 on Moshrefi's clock and 0.91 in the final stretch, the same picture.
-- The ranges for the final stretch in single leagues are wide. For the NHL, the range still allows a gap as negative as −5.8 points. So we cannot say each league's final stretch is perfectly priced; we can say it does not show the large error that Moshrefi's clock shows.
-- The "everything earlier" column shows a negative gap of about 2 to 3 points in the NBA and NHL. This is the ordinary long-shot bias: across many betting markets, long shots tend to be slightly overpriced throughout. That bias is not what Moshrefi's late-game result is about.
+One caution: the two columns do not contain exactly the same trades, because many games have no trades at all in the last 10 minutes before the market closed. So this table alone does not prove that the difference comes from selection. Section 7 tests that directly.
 
 ## 6. College basketball
 

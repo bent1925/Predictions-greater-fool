@@ -128,6 +128,8 @@ Timed Moshrefi's way, the slopes are well above 1 in all three leagues. Timed by
 
 One caution: the two columns do not contain exactly the same trades, because many games have no trades at all in the last 10 minutes before the market closed. So this table alone does not prove that the difference comes from selection. Section 7 tests that directly.
 
+**Does the choice of five minutes matter?** The two windows cannot cover exactly the same trades, because the two clocks measure different things. To check that the five-minute window is not hiding an error that is concentrated in the very last moments of games, we narrowed it. In the last minute of regulation, the slope is 0.73 [0.49, 1.26] in the NBA and 1.34 [1.00, 2.62] in the NHL; in the bottom of the ninth inning in MLB it is 0.87 [0.68, 1.15]. With two or three minutes left, the NHL slope is about 1.24, slightly above 1, but far below the 5.33 measured Moshrefi's way. None of the narrower windows comes close to the slopes in the first column. ([code and full results](../browser/narrow_game_clock_windows.js))
+
 ## 6. College basketball
 
 College basketball was not in Moshrefi's paper. We added it to see whether the pattern holds in another league.

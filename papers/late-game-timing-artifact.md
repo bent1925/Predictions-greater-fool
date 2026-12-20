@@ -106,29 +106,32 @@ Before changing anything, we repeated Moshrefi's approach on our own copy of the
 
 | League | Moshrefi's published slope | Our slope, same method [95% range] |
 |---|---|---|
-| NBA | 1.62 | 1.61 [1.21, 2.78] |
-| NHL | 4.56 | 5.33 [2.80, 11.01] |
-| MLB | 2.05 | 1.97 [1.48, 2.98] |
+| NBA | 1.62 | 1.61 [1.22, 3.03] |
+| NHL | 4.56 | 5.33 [2.58, 12.79] |
+| MLB | 2.05 | 2.00 [1.55, 3.15] |
 
-Our slopes are close to the published ones, and each published slope falls inside our 95% range. (Moshrefi reports no ranges.) Our numbers are not identical because we rebuilt the sample ourselves from Kalshi's records for the same period; we do not have Moshrefi's exact game list or code. So we start from the same result Moshrefi reports.
+Our slopes are close to the published ones, and each published slope falls inside our 95% range. (Moshrefi reports no ranges.) Our numbers are not identical because we rebuilt the sample ourselves from Kalshi's records for the same period; we do not have Moshrefi's exact game list or code. The NHL number is the least stable: only 66 NHL games have any trading in this window, and leaving out six late-season games whose Kalshi listing times needed a looser match lowers our NHL slope to 4.33. So we start from the same result Moshrefi reports.
 
 What these slopes mean in plain terms: on this clock, an NBA team priced at 10 cents wins about 3% of the time, an MLB team about 1% of the time, and an NHL team almost never.
 
-## 5. Step two: the same trades on the game clock
+## 5. Step two: the same trades on the game clock (main results)
 
-Now we take the same trades and sort them by where the game was on the scoreboard when they happened, instead of by the time left before the market closed.
+Now we take the same trades and sort them by where the game was on the scoreboard when they happened, instead of by the time left before the market closed. Every number in this table comes from one pull of the data: every trade in each game from shortly before the last five minutes of regulation (or the ninth inning) until the market closed, in 1,511 professional games (409 NBA, 442 NHL, 660 MLB) and 1,676 men's college basketball games.
 
-| League | Our data, timed Moshrefi's way (last 10 min before the market closed) [95% range] | Our data, timed by the scoreboard (last 5 min of the game; MLB 9th inning) [95% range] |
-|---|---|---|
-| NBA | 1.61 [1.21, 2.78] | 0.88 [0.64, 1.23] |
-| NHL | 5.33 [2.80, 11.01] | 1.14 [0.88, 1.48] |
-| MLB | 1.97 [1.48, 2.98] | 0.99 [0.81, 1.20] |
+**Main results: slopes [95% range]**
 
-Timed Moshrefi's way, the slopes are well above 1 in all three leagues. Timed by the scoreboard, the slopes are close to 1 in all three leagues, and each league's 95% range includes 1. In plain terms: on the scoreboard clock, a team priced at 10 cents in the last five minutes wins about 13% of the time in the NBA, 8% in the NHL and 10% in MLB, close to what the price says. The large late-game error appears only when time is counted backward from the market close.
+| League | Timed Moshrefi's way (last 10 min before the market closed) | Scoreboard: last 5 min of regulation (MLB: whole 9th inning) | Scoreboard: last 1 min of regulation (MLB: bottom of the 9th) |
+|---|---|---|---|
+| NBA | 1.61 [1.22, 3.03] | 0.88 [0.65, 1.19] | 0.75 [0.48, 1.27] |
+| NHL | 5.33 [2.58, 12.79] | 1.15 [0.96, 1.53] | 1.53 [1.03, 3.88] |
+| MLB | 2.00 [1.55, 3.15] | 0.99 [0.80, 1.17] | 0.85 [0.65, 1.12] |
+| Men's college basketball | 1.64 [1.41, 1.95] | 1.15 [0.99, 1.34] | 1.13 [0.98, 1.33] |
 
-One caution: the two columns do not contain exactly the same trades, because many games have no trades at all in the last 10 minutes before the market closed. So this table alone does not prove that the difference comes from selection. Section 7 tests that directly.
+Timed Moshrefi's way, the slopes are well above 1 in all four leagues. Timed by the scoreboard, over the last five minutes, they are close to 1, and the professional leagues' 95% ranges include 1. In plain terms: on the scoreboard clock, an NBA team priced at 10 cents in the last five minutes wins about 13% of the time, an NHL team about 7% and an MLB team about 10%, close to what the price says. College basketball sits at about 1.15 throughout, the small long-shot bias that college markets show all game (Section 6).
 
-**Does the choice of five minutes matter?** The two windows cannot cover exactly the same trades, because the two clocks measure different things. To check that the five-minute window is not hiding an error that is concentrated in the very last moments of games, we narrowed it. In the last minute of regulation, the slope is 0.73 [0.49, 1.26] in the NBA and 1.34 [1.00, 2.62] in the NHL; in the bottom of the ninth inning in MLB it is 0.87 [0.68, 1.15]; and in men's college basketball it is 1.13 [0.98, 1.33], the same as over the last five minutes (1.15) and well below the 1.64 measured Moshrefi's way. With two or three minutes left, the NHL slope is about 1.24, slightly above 1, but far below the 5.33 measured Moshrefi's way. None of the narrower windows comes close to the slopes in the first column. ([code and full results](../browser/narrow_game_clock_windows.js))
+The last column narrows the scoreboard window to the final minute, to check that the five-minute window is not hiding an error concentrated in the very last moments. The NBA, MLB and college slopes do not rise. The NHL slope rises to 1.53, with a range that just excludes 1, so there may be a small real lean against NHL long shots in the final minute (a 10-cent team winning about 3% of the time instead of 10%). That is still far from the 5.33 measured Moshrefi's way, which implies such teams essentially never win.
+
+One caution: the columns do not contain exactly the same trades, because many games have no trades at all in the last 10 minutes before the market closed. So this table alone does not prove that the difference comes from selection. Section 7 tests that directly. ([code](../browser/main_results_one_run.js))
 
 ## 6. College basketball
 

@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.20)  20 DEC 2026 08:39
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.20)  20 DEC 2026 08:45
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -453,14 +453,14 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <7> on input line 125.
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <5> on input line 125.
- [5] (./main.bbl
+ [5]
 LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 1
-4.
+50.
  (/usr/share/texmf/tex/latex/lm/t1lmtt.fd
 File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 ) [6{/usr/share/texmf/fonts/enc/dvips/lm/lm-rm.enc}{/usr/share/texmf/fonts/enc/
-dvips/lm/lm-mathit.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathsy.enc}]) [7
-] (./main.aux)
+dvips/lm/lm-mathit.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathsy.enc}] (./
+main.bbl) [7] (./main.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
@@ -469,13 +469,13 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: 6DDC58779BE5761F6E66656D91FAEE45;1373.
  ) 
 Here is how much of TeX's memory you used:
- 9728 strings out of 476182
- 148190 string characters out of 5795594
- 1936975 words of memory out of 5000000
+ 9729 strings out of 476182
+ 148200 string characters out of 5795594
+ 1937975 words of memory out of 5000000
  31568 multiletter control sequences out of 15000+600000
  631900 words of font info for 75 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 75i,11n,79p,1061b,555s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,11n,79p,1061b,468s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texmf/fonts/type1/public/lm/lmbx10.pfb></usr/share/texmf/fonts/ty
 pe1/public/lm/lmbx12.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi10.pfb></u
 sr/share/texmf/fonts/type1/public/lm/lmr10.pfb></usr/share/texmf/fonts/type1/pu
@@ -484,10 +484,10 @@ blic/lm/lmr12.pfb></usr/share/texmf/fonts/type1/public/lm/lmr17.pfb></usr/share
 mri10.pfb></usr/share/texmf/fonts/type1/public/lm/lmri12.pfb></usr/share/texmf/
 fonts/type1/public/lm/lmri9.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy10.
 pfb></usr/share/texmf/fonts/type1/public/lm/lmtt10.pfb>
-Output written on main.pdf (7 pages, 268556 bytes).
+Output written on main.pdf (7 pages, 270376 bytes).
 PDF statistics:
- 210 PDF objects out of 1000 (max. 8388607)
- 174 compressed objects within 2 object streams
- 29 named destinations out of 1000 (max. 500000)
+ 215 PDF objects out of 1000 (max. 8388607)
+ 179 compressed objects within 2 object streams
+ 30 named destinations out of 1000 (max. 500000)
  81 words of extra memory for PDF output out of 10000 (max. 10000000)
 

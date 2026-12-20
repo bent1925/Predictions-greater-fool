@@ -147,6 +147,8 @@ One possible objection is that Kalshi might close markets later when a long shot
 
 To summarize our findings, we first point out that up to this point, work on prediction-market calibration that conditions on time-to-expiry (TTE) largely relies on a backward-looking metric that can systematically remove trades from consideration that were properly calibrated at the time they were placed. We then test this hypothesis using a new definition of time-to-expiry that we call \emph{ex ante} TTE (eaTTE), and find that the heavy favorite--long-shot bias toward the end of matches is substantially reduced when using only forward-looking information. This main result holds in every market and under multiple eaTTE windows. It is important to note that we do not show that there is \emph{no} favorite--long-shot bias; just that it is substantially different from, and lower than, previously documented biases. In many cases, the results are consistent with correctly calibrated market prices.
 
+\paragraph{Data and code.} The per-game data behind every table, a Python script that rebuilds Tables~\ref{tab:replication}--\ref{tab:selection} from it, and the code used to download the trades are available at \url{https://github.com/bent1925/Predictions-greater-fool/tree/research/replication}.
+
 \bibliographystyle{plainnat}
 \bibliography{refs}
 

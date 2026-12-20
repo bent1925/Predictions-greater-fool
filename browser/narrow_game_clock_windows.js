@@ -22,3 +22,4 @@ window.pullNarrow = async function (t) {
 // NBA last 1:00 0.73 [0.49, 1.26] gap +10.0 [-3.2, 23.2] (385 games) | last 2:00 0.81 [0.57, 1.30] | last 3:00 0.83 [0.58, 1.25] | last 5:00 0.87 [0.62, 1.20]
 // NHL last 1:00 1.34 [1.00, 2.62] gap -1.2 [-4.8, 2.3] (388 games) | last 2:00 1.24 [1.01, 1.55] gap -2.2 | last 3:00 1.24 [1.02, 1.59] gap -3.1 | last 5:00 1.13 [0.95, 1.51]
 // MLB bottom of 9th 0.87 [0.68, 1.15] gap +3.0 [-3.3, 11.1] (349 games) | whole 9th 1.02 [0.85, 1.26]
+// CBB (men's college basketball, Nov 3 - Dec 10 2026; live /markets/trades, paced): last 1:00 1.13 [0.98, 1.33] gap -2.5 [-5.2, -0.2] (1,259 games) | last 2:00 1.14 [0.97, 1.33] | last 3:00 1.16 [1.00, 1.35] | last 5:00 1.15 [1.00, 1.36] gap -2.8 [-4.9, -0.7]

@@ -1,0 +1,121 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{setspace}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage[round,authoryear]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\onehalfspacing
+
+\title{Time-to-Expiry in Prediction Market Calibration:\\ \emph{ex ante} vs.\ \emph{ex post}}
+\author{Benjamin Thompson\\ Independent Researcher}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+% DRAFT ABSTRACT -- for Ben to review or rewrite.
+Recent work finds that sports prediction markets become badly miscalibrated near the end of games: cheap contracts traded in the final minutes win far less often than their prices imply. That work measures time-to-expiry by counting backward from when the market closed. We argue this measure uses information traders did not have. A comeback by the trailing team makes a game run longer in real time, so counting back a fixed number of minutes from the end tends to leave out exactly the cheap contracts that went on to win. We call this \emph{ex post} time-to-expiry (epTTE) and contrast it with an \emph{ex ante} measure (eaTTE) based on the game clock, or the inning in baseball, at the moment of the trade. Using individual Kalshi trades matched to ESPN play-by-play data for NBA, NHL, and MLB games from March 1 to May 15, 2026, we reproduce the earlier calibration slopes under epTTE (1.61, 5.33, and 2.00, against a calibrated value of 1). Measured by the game clock, the same leagues' final-stretch slopes are 0.88, 1.15, and 0.99. Men's college basketball shows a smaller remaining bias. Much of the documented late-game favorite--long-shot bias appears to come from how time-to-expiry is measured.
+\end{abstract}
+
+\section{Introduction}
+
+\citet{moshrefi2026} argues that time-to-expiry (TTE) should be taken into account when determining how far off prediction markets can be from true probabilities of events (i.e.\ whether they are ``calibrated''). The study examines trades from Kalshi across several sports markets, finding that as TTE falls, calibration deteriorates at predictable rates: lower-priced contracts win less often than their prices entail. This paper argues this relationship needs an additional qualification: \emph{ex ante} time-to-expiry (or eaTTE), which we proxy by the game clock at the time the trade was made. Trades are made on information available at the time, which may not include the knowledge that a team that was losing may come back and time-to-expiry might be extended. Looking backward in real time from the end of a game with a hard cutoff (say, 5 or 10 minutes) does not take into account that at the time these trades were made, they may have been fairly priced.
+
+An example may help illustrate the point. Suppose 100 well-calibrated trades in a contract on Team A vs.\ Team B are made on Team A at \$0.05, with 30 seconds left on the game clock; suppose also that in 5 of them, Team A will win. Now, in 2 of the winning cases, the losing team comes back and forces the opposing team to call a time out, meaning that another 30 seconds elapses outside of the game clock (so time-to-expiry is extended by 30 seconds). In every other case, no team calls a timeout, and the time elapsed on the clock reflects actual time-to-expiry. If we look backward from the end of the game, then we will consider only 98 cases, of which 3 win, all priced at \$0.05 with a ``real'' probability of 3.1\%. The contracts then look miscalibrated, even though there was no miscalibration at the time they were placed. The difference between game clock and actual time elapsed can therefore matter quite a lot in determining calibration, \emph{specifically when games are extended because of longshots coming back to win.}
+
+Empirically, we find that this does matter: in other words, much of the miscalibration seems to disappear when we swap TTE (or, in reality, \emph{ex post} TTE, or epTTE for short) for eaTTE. The rest of the paper proceeds as follows: Section~\ref{sec:background} provides some background on prediction markets and \citet{moshrefi2026}, Section~\ref{sec:data} provides an overview of the data and estimation strategy, and Section~\ref{sec:results} provides the main results, including a direct comparison of epTTE and eaTTE as conditioning variables in calibration exercises. Section~\ref{sec:conclusion} concludes.
+
+\section{Background}\label{sec:background}
+
+Prediction markets are markets in which contracts pay off \$1 if a specified event occurs and \$0 if the event does not occur. The market price can, under some conditions, reflect the probability that the event occurs \citep{wolfers2006}. Interest and activity in prediction markets has grown considerably over the last few years as firms such as Kalshi and Polymarket have started to allow widespread trading of these contracts in the United States; recent evidence points to trading in prediction markets displacing other forms of investment \citep{baker2026}.
+
+The extent to which implied prices reflect true probabilities has drawn increasing interest as platforms add more features to markets, such as stacked combination trades and ``cashout'' opportunities that automatically sell once the price reaches a certain level. \citet{moshrefi2026} explores an interesting dimension of prediction markets based on sporting events, specifically how the time-to-expiry affects whether a market price reflects a ``correct'' probability. In-game trades can be made closer and closer to the event resolution (i.e.\ the end of the game), and the study finds that trades made closer to the end do not reflect probabilities as well as those made with more time left, consistent with previous findings on favorite--long-shot bias.
+
+\citet{moshrefi2026} measures time-to-expiry as the difference between when the trade was made and when the event resolved. This choice of time-to-expiry can systematically remove trades for contracts that eventually resolved in such a way that the time-to-expiry was extended as the cheaper contract looked increasingly profitable. To put things more simply, this backward-looking choice of time-to-expiry, which we call \emph{ex post} TTE, or epTTE, can remove from consideration winning long-shot trades that were priced fairly at the time they were placed. As explanations for bias largely rest on behavioral factors, trades should arguably be grouped according to an \emph{ex ante} measure of time-to-expiry, such as how much time was left on the game clock. For brevity we refer to \emph{ex post} TTE as epTTE and \emph{ex ante} TTE as eaTTE. We can now turn to the data and to how we test the idea that conditioning on eaTTE can remove an apparent favorite--long-shot bias induced by conditioning on epTTE.
+
+\section{Data and Methodology}\label{sec:data}
+
+\subsection{Data Sources and Samples}
+
+Our data come from two main sources.
+
+\paragraph{Kalshi.} Kalshi publishes a record of every individual trade in every market, including the exact time (in seconds), the price, and the number of contracts. These prices are publicly available via Kalshi's Market Data API \citep{kalshiapi}.
+
+\paragraph{ESPN.} Kalshi does not contain data on what was happening \emph{in-game} for each game, so we get these details from ESPN for each game-market \citep{espn}. The most important data here is the game clock. The time of the final play and the score are also used in robustness checks described later in the study. These game data are matched to Kalshi trade data using team abbreviations, league name, and scheduled start time.
+
+Our main sample includes NBA, NHL, and MLB game-winner markets that closed between March 1 and May 15, 2026 (for ease of comparison with results in \citealp{moshrefi2026}). This includes 1,511 games available on Kalshi and matched to ESPN: 409 NBA, 442 NHL, and 660 MLB games.
+
+As an addendum to our main sample, we also include 1,676 men's college basketball games from November 3 through December 10, 2026 (which includes 9.6 million trades), in addition to 1,918 more games from the NBA and NHL from October 2025 through February 2026, and 1,766 MLB games from May 16 through September 30, 2026. For all of these, we downloaded trades from 5 minutes before the final period (for MLB, this was the 7th inning) until the market closed.
+
+We compare several game periods throughout this analysis, including (1) regulation, which is the normal length of a game; (2) the ``final stretch,'' which is the last 5 minutes of a game clock in regulation or the 9th inning in baseball; (3) the rest of the final period, which is the earlier part of the final quarter (i.e.\ the first 7 minutes of the 4th quarter of an NBA game); and (4) ``earlier,'' which means everything before that, including pre-game trading. Note that the final stretch does not include overtime and extra innings.
+
+\subsection{Methodology}
+
+We measure calibration in two ways. The first is the long-shot gap: for contracts priced between 3 and 20 cents, the average difference between whether the contract won (1 or 0) and its price, in percentage points. A negative gap means cheap contracts win less often than their prices imply. The second, following \citet{moshrefi2026}, summarizes calibration across all prices: we regress whether a contract won on the log-odds of its price (a logistic regression), and report the slope. If prices are well calibrated, plotting win rates against prices traces the 45-degree line, and the slope is 1 (with an intercept of 0). A slope above 1 means win rates rise faster than prices: cheap contracts win less often than their prices imply and expensive contracts win more often, the pattern known as the ``favorite--long-shot bias.''
+
+\section{Results}\label{sec:results}
+
+\subsection{Main Results}
+
+\begin{table}[ht]
+\centering
+\caption{Computed slopes under epTTE compared to \citet{moshrefi2026}}
+\label{tab:replication}
+\begin{tabular}{lcc}
+\toprule
+League & Computed slope under epTTE (95\% C.I.) & \citet{moshrefi2026} \\
+\midrule
+NBA & 1.61 (1.22, 3.03) & 1.62 \\
+NHL & 5.33 (2.58, 12.79) & 4.56 \\
+MLB & 2.00 (1.55, 3.15) & 2.05 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We start by calculating the slopes found in \citet{moshrefi2026} based on our data (Table~\ref{tab:replication}). We call this epTTE as TTE is calculated backward from when the game was known to end; this is to be contrasted with results under eaTTE, calculated below. 95\% confidence intervals are computed by bootstrapping across games in each league. We find that Moshrefi's estimates fall within our confidence intervals and are reasonably close to our medians. Furthermore, Moshrefi's trade totals are 13.0 million for the NBA, 7.1 million for the MLB, and 2.8 million for the NHL, and ours are 13.0M, 7.5M, and 3.5M respectively.
+
+Again, to be clear about what these slopes mean: these slopes essentially summarize the difference between contract prices and real win rates. Under a slope of 1, an event priced at \$0.10 should win around 10\% of the time. However, if a team only wins around 3\% of the time instead, we say the contract is \emph{overpriced}. Over many contracts with multiple price levels, we can calculate this imbalance and a new slope. A \$0.10 contract that wins only 3\% of the time is consistent with a slope of 1.6; the greater the slope, the less the prices reflect the actual probability of the event.
+
+\begin{table}[ht]
+\centering
+\caption{Computed slopes under epTTE and eaTTE (95\% C.I. in parentheses)}
+\label{tab:main}
+\begin{tabular}{l>{\centering\arraybackslash}p{3.4cm}>{\centering\arraybackslash}p{3.4cm}>{\centering\arraybackslash}p{3.4cm}}
+\toprule
+League & epTTE: last 10 minutes before market close & eaTTE: last 5 minutes (MLB: 9th inning) & eaTTE: last minute (MLB: bottom of 9th) \\
+\midrule
+NBA & 1.61 (1.22, 3.03) & 0.88 (0.65, 1.19) & 0.75 (0.48, 1.27) \\
+NHL & 5.33 (2.58, 12.79) & 1.15 (0.96, 1.53) & 1.53 (1.03, 3.88) \\
+MLB & 2.00 (1.55, 3.15) & 0.99 (0.80, 1.17) & 0.85 (0.65, 1.12) \\
+NCAA men's basketball & 1.64 (1.41, 1.95) & 1.15 (0.99, 1.34) & 1.13 (0.98, 1.33) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:main} recalculates the slope using a different measure of TTE: \emph{ex ante} time-to-expiry, or eaTTE. As noted above, this measure of TTE reflects the game clock, or, in leagues without a game clock, where the game was on the scoreboard when the trade happened. The computed slopes under epTTE use trades made in the last 10 minutes of the Kalshi market being open. The eaTTE column uses a different time: specifically, it uses trades in the last 5 minutes of regulation on the game clock (in the NBA 4th quarter or the NHL 3rd period), or in the case of MLB, in the 9th inning. Here, overtime and extra-inning situations are excluded. 95\% confidence intervals are computed via bootstrapping across games. We also compute the results using an even tighter interval for eaTTE (1 minute, or the bottom of the 9th inning in MLB).
+
+Note that these two clocks are not directly comparable by virtue of how they are designed, and in fact, the difference between them is part of the ``selection'' issue with the data that this paper is pointing out. As a result, these two columns do not contain the same trades or even the same games.
+
+\subsection{Discussion}
+
+When slopes are calculated in this way under eaTTE, they are, in every case, much smaller in magnitude and much closer to 1. With little time left on the clock \emph{at the time the trade was placed}, we can see that these slopes are all consistent with 1, implying that the documented favorite--long-shot bias could be an artifact of how TTE is calculated. \citet{moshrefi2026} does not look at college basketball, but we include this market for (1) completeness, since the data is available, and (2) to highlight that there \emph{may} still be favorite--long-shot bias observed even under eaTTE. Our results are consistent with a slope slightly higher than 1. However, as with the results from other leagues, the computed bias is not nearly as high.
+
+To be clear, we do not mean to imply in these results that no favorite--long-shot bias exists. We simply call attention to the fact that when examining calibration through the lens of time to expiry, only the information available at the time the trade was placed should be used. Calculated potential biases can be much smaller under these constraints, and in most cases are consistent with market prices calibrated to prediction probabilities.
+
+\section{Conclusion}\label{sec:conclusion}
+
+To summarize our findings, we first point out that up to this point, work on prediction-market calibration that conditions on time-to-expiry (TTE) largely relies on a backward-looking metric that can systematically remove trades from consideration that were properly calibrated at the time they were placed. We then test this hypothesis using a new definition of time-to-expiry that we call \emph{ex ante} TTE (eaTTE), and find that the heavy favorite--long-shot bias toward the end of matches is substantially reduced when using only forward-looking information. This main result holds in every market and under multiple eaTTE windows. It is important to note that we do not show that there is \emph{no} favorite--long-shot bias; just that it is substantially different from, and lower than, previously documented biases. In many cases, the results are consistent with correctly calibrated market prices.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}

@@ -1,0 +1,42 @@
+\begin{thebibliography}{5}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Baker et~al.(2026)Baker, Balthrop, Johnson, Kotter, and
+  Pisciotta]{baker2026}
+Scott~R. Baker, Justin Balthrop, Mark~J. Johnson, Jason~D. Kotter, and Kevin
+  Pisciotta.
+\newblock Retail betting markets.
+\newblock NBER Working Paper 35520, National Bureau of Economic Research, 2026.
+\newblock URL \url{https://www.nber.org/papers/w35520}.
+
+\bibitem[{ESPN}(2026)]{espn}
+{ESPN}.
+\newblock Game summary and play-by-play data.
+\newblock \url{https://www.espn.com}, 2026.
+\newblock Accessed December 2026.
+
+\bibitem[{Kalshi}(2026)]{kalshiapi}
+{Kalshi}.
+\newblock Market data {API} quick start.
+\newblock
+  \url{https://docs.kalshi.com/getting_started/quick_start_market_data}, 2026.
+\newblock Accessed December 2026.
+
+\bibitem[Moshrefi(2026)]{moshrefi2026}
+Niusha Moshrefi.
+\newblock Prices, probabilities, and parlays: Systematic bias in sports
+  prediction markets.
+\newblock Preprint 2607.14430, arXiv, 2026.
+\newblock URL \url{https://arxiv.org/abs/2607.14430}.
+
+\bibitem[Wolfers and Zitzewitz(2006)]{wolfers2006}
+Justin Wolfers and Eric Zitzewitz.
+\newblock Interpreting prediction market prices as probabilities.
+\newblock NBER Working Paper 12200, National Bureau of Economic Research, 2006.
+\newblock URL \url{https://www.nber.org/papers/w12200}.
+
+\end{thebibliography}

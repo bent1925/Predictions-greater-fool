@@ -31,7 +31,7 @@ Recent work exploring how in-game timing affects prediction market pricing finds
 
 An example may help illustrate the point. Suppose 100 well-calibrated trades in a contract on Team A vs.\ Team B are made on Team A at \$0.05, with 30 seconds left on the game clock; suppose also that in 5 of them, Team A will win. Now, in 2 of the winning cases, the losing team comes back and forces the opposing team to call a time out, meaning that another 30 seconds elapses outside of the game clock (so time-to-expiry is extended by 30 seconds). In every other case, no team calls a timeout, and the time elapsed on the clock reflects actual time-to-expiry. If we look backward from the end of the game, then we will consider only 98 cases, of which 3 win, all priced at \$0.05 with a ``real'' probability of 3.1\%. The contracts then look miscalibrated, even though there was no miscalibration at the time they were placed. The difference between game clock and actual time elapsed can therefore matter quite a lot in determining calibration, \emph{specifically when games are extended because of longshots coming back to win.}
 
-Empirically, we find that this does matter: in other words, much of the miscalibration seems to disappear when we swap TTE (or, in reality, \emph{ex post} TTE, or epTTE for short) for eaTTE. The rest of the paper proceeds as follows: Section~\ref{sec:background} provides some background on prediction markets and \citet{moshrefi2026}, Section~\ref{sec:data} provides an overview of the data and estimation strategy, and Section~\ref{sec:results} provides the main results, including a direct comparison of epTTE and eaTTE as conditioning variables in calibration exercises. Section~\ref{sec:conclusion} concludes.
+Empirically, we find that this does matter: in other words, much of the miscalibration seems to disappear when we swap TTE (or, in reality, \emph{ex post} TTE, or epTTE for short) for eaTTE. The rest of the paper proceeds as follows: Section~\ref{sec:background} provides some background on prediction markets and \citet{moshrefi2026}, Section~\ref{sec:data} provides an overview of the data and estimation strategy, Section~\ref{sec:results} provides the main results, including a direct comparison of epTTE and eaTTE as conditioning variables in calibration exercises, and Section~\ref{sec:selection} shows directly which contracts a backward-looking window keeps and which it leaves out. Section~\ref{sec:conclusion} concludes.
 
 \section{Background}\label{sec:background}
 
@@ -109,6 +109,39 @@ Note that these two clocks are not directly comparable by virtue of how they are
 When slopes are calculated in this way under eaTTE, they are, in every case, much smaller in magnitude and much closer to 1. With little time left on the clock \emph{at the time the trade was placed}, we can see that these slopes are all consistent with 1, implying that the documented favorite--long-shot bias could be an artifact of how TTE is calculated. \citet{moshrefi2026} does not look at college basketball, but we include this market for (1) completeness, since the data is available, and (2) to highlight that there \emph{may} still be favorite--long-shot bias observed even under eaTTE. Our results are consistent with a slope slightly higher than 1. However, as with the results from other leagues, the computed bias is not nearly as high.
 
 To be clear, we do not mean to imply in these results that no favorite--long-shot bias exists. We simply call attention to the fact that when examining calibration through the lens of time to expiry, only the information available at the time the trade was placed should be used. Calculated potential biases can be much smaller under these constraints, and in most cases are consistent with market prices calibrated to prediction probabilities.
+
+
+\section{Which Contracts Does the Backward-Looking Window Keep?}\label{sec:selection}
+
+The two clocks in Table~\ref{tab:main} do not contain the same trades, so a reader could ask whether the slopes differ for some other reason, such as a different mix of games or prices. This section answers that question by starting from one fixed group of contracts and asking which of them Moshrefi's window keeps.
+
+We take every team whose contract traded between 3 and 20 cents during the final stretch (the last 5 minutes of regulation, or the 9th inning in MLB). These are the long shots that a trader watching the game could see were cheap. For each team we record its average price over those trades, whether it went on to win, and whether any of those cheap trades also fell inside the last 10 minutes before the market closed, which is the window used under epTTE. Each team counts once.
+
+\begin{table}[ht]
+\centering
+\caption{Long shots in the final stretch, and which of them the epTTE window keeps}
+\label{tab:selection}
+\small
+\begin{tabular}{l>{\centering\arraybackslash}p{1.6cm}>{\centering\arraybackslash}p{1.6cm}>{\centering\arraybackslash}p{1.6cm}>{\centering\arraybackslash}p{1.6cm}>{\centering\arraybackslash}p{3.3cm}}
+\toprule
+League & Share of eventual winners kept & Share of eventual losers kept & Gap, all long shots & Gap, long shots kept & Difference (95\% C.I.) \\
+\midrule
+NBA & 9\% & 19\% & $+5.3$ & $-2.7$ & $-8.0$ ($-15.2$, $-0.2$) \\
+NHL & 0\% & 9\% & $+2.1$ & $-8.5$ & $-10.6$ ($-14.3$, $-7.0$) \\
+MLB & 14\% & 65\% & $+2.1$ & $-5.6$ & $-7.7$ ($-10.4$, $-5.2$) \\
+NCAA men's basketball & 22\% & 52\% & $+3.8$ & $-3.3$ & $-7.0$ ($-9.0$, $-5.1$) \\
+\bottomrule
+\end{tabular}
+
+\vspace{4pt}
+\parbox{0.92\textwidth}{\footnotesize\emph{Notes:} The gap is the long-shot gap from Section~\ref{sec:data}: the average of (won minus price), in percentage points. A negative gap means the long shots won less often than their prices implied. The confidence interval is from bootstrapping across games.}
+\end{table}
+
+Table~\ref{tab:selection} shows two things. First, across all the teams that were cheap in the final stretch, long shots did not do worse than their prices implied: every gap in the ``all long shots'' column is zero or positive. Second, the epTTE window keeps the teams that went on to lose at two or more times the rate of the teams that went on to win; in the NHL it keeps none of the winners. As a result, the long shots it keeps look overpriced by 3 to 9 points, even though the full group was priced fairly. The difference between the two gaps, 7 to 11 points, is about the same size as the long-shot gap of all trades in the epTTE window itself (7.5 to 9 points in the professional leagues).
+
+The reason is the one in the introduction's example. A team that comes back makes the rest of the game take longer in real time: the trailing team fouls to stop the clock, teams call timeouts, the game goes to overtime, or in baseball the home team bats in the bottom of the 9th. All of this pushes the comeback team's cheap trades back before the window that counts from the end of the game. A team that does not come back usually loses quickly, so its cheap trades stay inside the window.
+
+One possible objection is that Kalshi might close markets later when a long shot wins, which by itself could change which games fall in the window. It does not appear to: the median time between the final play and the market close is about the same whether the long shot won or lost (for example, 26.0 versus 27.4 minutes in the NHL).
 
 \section{Conclusion}\label{sec:conclusion}
 
